@@ -18,9 +18,11 @@
 |---|---|
 | `tests/sql/10_minicex_workflow.sql` | 44 / 44 checks passed |
 | `tests/sql/20_modules.sql` | 49 / 49 checks passed |
+| `tests/sql/30_live.sql` | 32 / 32 checks passed (time zone, so-far counts, activity scope, live signals, who may listen) |
 | `tests/e2e/vertical_slice.py` | 15 / 15 checks passed |
 | `tests/e2e/modules.py` | 8 / 8 checks passed |
 | `tests/e2e/print_forms.py` | 37 / 37 checks passed |
+| `tests/e2e/live.py` | 4 / 4 checks passed (dev server: 30-second fallback) |
 
 ### Print on the original form
 
@@ -38,15 +40,22 @@ contract, were printed to real PDFs with Chromium. pdfplumber then checked each 
 
 ### CI on GitHub (real Supabase stack)
 
-CI run 3 on `main` passed. It started a real local Supabase stack with real GoTrue sign-in and PostgREST, applied all
-migrations and the demo seed, and ran:
+The CI run for commit `cda2007` on `main` passed. It started a real local Supabase stack (GoTrue sign-in, PostgREST,
+Realtime), applied all migrations and the demo seed, and ran:
 
 | Suite | Result |
 |---|---|
-| Database checks | 93 / 93 |
+| Database checks | 125 / 125 |
 | Browser: vertical slice | 15 / 15 |
 | Browser: print on the original form | 37 / 37 |
 | Browser: modules | 8 / 8 |
+| Browser: live dashboard over real Realtime | 4 / 4 — another user's request appeared in Recent activity, and a changed grid cell updated and was highlighted, each in under a second, without reloading |
+
+### Hosted project (after every deploy)
+
+`scripts/smoke_hosted.py` ran against the live site and the hosted Supabase project: 14 / 14 checks passed. They cover
+sign-in, roles, the officer grid and activity feed, refusal of public sign-up, and the live channel: the Training Officer
+may join `dept`, and a resident is refused.
 
 This confirms that the local API emulator behaves like the real Supabase API for everything these tests use. The logs
 and screenshots are on the `ci-results` branch.
