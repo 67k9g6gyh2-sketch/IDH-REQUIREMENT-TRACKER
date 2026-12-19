@@ -1,7 +1,8 @@
 // Training Officer (department) and Training Core (assigned residents): requirement grid with drill-down,
 // workload, unassigned requests, delays, configuration review and exports.
 import { rpc } from './api.js';
-import { esc, fmtDate, fmtDateTime, toast, sheet, empty, statusLabel, badge, outcomeBadge } from './dom.js';
+import { esc, fmtDate, fmtDateTime, fmtTime, todayManila, toast, sheet, empty, statusLabel, badge, outcomeBadge } from './dom.js';
+import { liveState, onLiveState, type LiveState } from './live.js';
 import type { Ctx } from './app.js';
 
 const ROMAN = ['', 'I', 'II', 'III'];
@@ -15,9 +16,49 @@ export async function mentees(ctx: Ctx) { return grid(ctx, 'mentees'); }
 
 function cellHtml(c: any): string {
   if (!c) return '<span class="muted">—</span>';
-  const tone = c.overdue ? 'bad' : c.done_due >= c.due && c.due > 0 ? 'ok' : 'neutral';
-  return `<span class="cell cell-${tone}" title="${c.done_due} of ${c.due} due to date completed · ${c.done} of ${c.year} for the year${c.overdue ? ` · ${c.overdue} overdue` : ''}${c.exempt ? ` · ${c.exempt} exempt` : ''}">
-    <b>${c.done_due}/${c.due}</b><small>to date</small><small>${c.done}/${c.year} yr</small>${c.overdue ? `<em>${c.overdue} late</em>` : ''}</span>`;
+  // "so far" = windows opened by today (this month included) plus anything done ahead of time. Older API: due to date.
+  const soFar = c.so_far ?? c.due, doneSoFar = c.done_so_far ?? c.done_due;
+  const tone = c.overdue ? 'bad' : c.this_month_open ? 'pending' : soFar > 0 && doneSoFar >= soFar ? 'ok' : 'neutral';
+  const tip = `${doneSoFar} of ${soFar} required so far are complete (this month counts once it opens) · ${c.done} of ${c.year} for the year`
+    + `${c.overdue ? ` · ${c.overdue} overdue` : ''}${c.this_month_open ? ' · due this month' : ''}${c.exempt ? ` · ${c.exempt} exempt` : ''}`;
+  return `<span class="cell cell-${tone}" title="${esc(tip)}"><b>${doneSoFar}/${soFar}</b><small>so far</small><small>${c.done}/${c.year} year</small>`
+    + `${c.overdue ? `<em>${c.overdue} late</em>` : c.this_month_open ? '<em class="due">due this month</em>' : ''}</span>`;
+}
+
+const VERB: Record<string, string> = {
+  requested: 'requested', accepted: 'accepted', declined: 'declined', started: 'started', returned: 'returned',
+  resubmitted: 'resubmitted', signed: 'signed', released: 'released feedback on', acknowledged: 'acknowledged',
+  reopened: 'reopened', reassigned: 'reassigned', cancelled: 'cancelled', expired: 'let expire', submitted: 'submitted',
+  reviewed: 'reviewed', certified: 'certified entries in', exam_entered: 'entered a result for',
+};
+
+function ago(at: string, now = Date.now()): string {
+  const s = Math.max(0, Math.round((now - new Date(at).getTime()) / 1000));
+  if (s < 45) return 'just now';
+  if (s < 3600) return `${Math.round(s / 60)} min ago`;
+  if (s < 86400) return `${Math.round(s / 3600)} h ago`;
+  return fmtDateTime(at);
+}
+
+function activityHtml(list: any[], seen: Set<string>): string {
+  if (!list.length) return '<p class="muted">No activity in the last 30 days.</p>';
+  return `<ul class="activity">${list.map((x) => {
+    const key = `${x.at}|${x.kind}|${x.action}|${x.request_code ?? x.title}`;
+    const fresh = seen.size > 0 && !seen.has(key);
+    const actor = x.actor ?? 'System';
+    const what = `${esc(x.title)}${x.request_code ? ` <span class="code">${esc(x.request_code)}</span>` : ''}`;
+    const whom = x.resident && x.resident !== x.actor ? ` · <span class="muted">${esc(x.resident)}</span>` : '';
+    const body = `<b>${esc(actor)}</b> ${esc(VERB[x.action] ?? x.action)} ${what}${whom}`;
+    return `<li class="${fresh ? 'fresh' : ''}" data-key="${esc(key)}"><time datetime="${esc(x.at)}" title="${esc(fmtDateTime(x.at))}">${esc(ago(x.at))}</time>
+      <span>${x.link ? `<a href="${esc(x.link)}">${body}</a>` : body}</span></li>`;
+  }).join('')}</ul>`;
+}
+
+function liveText(st: LiveState): [string, string] {
+  if (st === 'live') return ['live', 'Live'];
+  if (st === 'connecting') return ['connecting', 'Connecting…'];
+  if (st === 'offline') return ['offline', 'Offline — last update shown'];
+  return ['polling', 'Auto-refresh every 30 s'];
 }
 
 async function grid(ctx: Ctx, scope: string) {
@@ -25,29 +66,81 @@ async function grid(ctx: Ctx, scope: string) {
   const filters: Record<string, string> = {};
   for (const k of ['year_level', 'month_no', 'area_code', 'evaluator_id']) { const v = p.get(k); if (v) filters[k] = v; }
   const onlyOverdue = p.get('status') === 'overdue';
-  const [g, ref] = await Promise.all([rpc('officer_grid', filters), rpc('reference_data')]);
-  const residents = onlyOverdue ? g.residents.filter((r: any) => Object.values(r.cells).some((c: any) => c.overdue)) : g.residents;
-  const needSupport = g.residents.filter((r: any) => r.below_mpl > 0 || Object.values(r.cells).reduce((n: number, c: any) => n + c.overdue, 0) >= 3);
+  const [g0, ref, act0] = await Promise.all([rpc('officer_grid', filters), rpc('reference_data'),
+    rpc<any[]>('officer_activity', { limit: 20 }).catch(() => null)]);
   const LBL: Record<string, string> = { year_level: 'Year level', month_no: 'Training month', area_code: 'Rotation', evaluator_id: 'Evaluator', status: 'Status' };
   const sel = (name: string, opts: [string, string][]) => `<label class="field inline"><span class="label">${LBL[name]}</span><select name="${name}"><option value="">All</option>${opts.map(([v, l]) => `<option value="${esc(v)}" ${p.get(name) === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
-  ctx.main.innerHTML = `<h2 class="section-title">${scope === 'mentees' ? 'My residents' : 'Department'} <small class="muted">${esc(g.academic_year?.label ?? '')}</small></h2>
-    <p class="hint">Each cell: completed / due to date, then completed / full year. No ranking is shown. Draft rules await departmental confirmation.</p>
+  const month = g0.training_month ? ` · M${g0.training_month}` : '';
+  const active = ['year_level', 'month_no', 'area_code', 'evaluator_id', 'status'].filter((k) => p.get(k)).length;
+  ctx.main.innerHTML = `<div class="title-line"><h2 class="section-title">${scope === 'mentees' ? 'My residents' : 'Department'} <small class="muted">${esc(g0.academic_year?.label ?? '')}${month}</small></h2>
+      <p class="live-line" aria-live="polite"><span class="live-pill" data-live-pill></span> <span class="muted" data-updated></span></p></div>
+    <div class="kpis" data-kpis></div>
+    <details class="filter-panel" ${active || window.innerWidth >= 900 ? 'open' : ''}><summary>Filters${active ? ` <span class="badge badge-info">${active} active</span>` : ''}</summary>
     <form class="filters" id="filters">
       ${sel('year_level', [['1', 'YL I'], ['2', 'YL II'], ['3', 'YL III']])}
       ${sel('month_no', Array.from({ length: 12 }, (_, i) => [String(i + 1), `M${i + 1}`] as [string, string]))}
       ${sel('area_code', ref.areas.map((a: any) => [a.code, a.name]))}
-      ${scope === 'department' ? sel('evaluator_id', g.workload.map((w: any) => [w.evaluator_id, w.evaluator])) : ''}
+      ${scope === 'department' ? sel('evaluator_id', g0.workload.map((w: any) => [w.evaluator_id, w.evaluator])) : ''}
       ${sel('status', [['overdue', 'Has overdue items']])}
-    </form>
-    <section class="grid-wrap">
+    </form></details>
+    ${act0 ? `<section class="card activity-card"><div class="title-row"><h3>Recent activity</h3><button class="link" data-more hidden>Show more</button></div><div data-activity></div></section>` : ''}
+    <p class="hint">Cells: <b>done / required so far</b> (a month counts once it opens) · done / year.
+      <span class="legend"><span class="cell-bad">late</span> <span class="cell-pending">due this month</span> <span class="cell-ok">✓ up to date</span></span>
+      No ranking. Draft rules await departmental confirmation.<span data-unresolved></span></p>
+    <section class="grid-wrap" data-grid></section>
+    <div data-dept></div>`;
+
+  const pill = ctx.main.querySelector('[data-live-pill]') as HTMLElement;
+  const showState = (st: LiveState) => { const [cls, txt] = liveText(st); pill.className = `live-pill ${cls}`; pill.textContent = txt; };
+  showState(liveState());
+  const off = onLiveState((st) => { if (!document.body.contains(pill)) { off(); return; } showState(st); });
+
+  let prevCells = new Map<string, string>();
+  let seen = new Set<string>();
+  let lastAct: any[] = act0 ?? [];
+  let updatedAt = Date.now();
+
+  let showAll = false;
+  const paintActivity = () => {
+    const box = ctx.main.querySelector('[data-activity]');
+    if (box) box.innerHTML = activityHtml(showAll ? lastAct : lastAct.slice(0, 4), seen);
+    const more = ctx.main.querySelector('[data-more]') as HTMLElement | null;
+    if (more) { more.hidden = lastAct.length <= 4; more.textContent = showAll ? 'Show less' : `Show all ${lastAct.length}`; }
+  };
+  ctx.main.querySelector('[data-more]')?.addEventListener('click', () => { showAll = !showAll; paintActivity(); });
+
+  const paint = (g: any, act: any[] | null) => {
+    const residents = onlyOverdue ? g.residents.filter((r: any) => Object.values(r.cells).some((c: any) => c.overdue)) : g.residents;
+    const needSupport = g.residents.filter((r: any) => r.below_mpl > 0 || Object.values(r.cells).reduce((n: number, c: any) => n + c.overdue, 0) >= 3);
+    const un = ctx.main.querySelector('[data-unresolved]') as HTMLElement;
+    un.innerHTML = (g.unresolved_rules ?? []).length ? ` Not tracked until the department sets the rule: ${g.unresolved_rules.map((r: any) => esc(r.label)).join(', ')}.` : '';
+    const cells = residents.flatMap((r: any) => Object.values(r.cells)) as any[];
+    const late = cells.reduce((n, c) => n + (c.overdue ?? 0), 0);
+    const dueNow = cells.reduce((n, c) => n + (c.this_month_open ?? 0), 0);
+    const upToDate = residents.filter((r: any) => Object.values(r.cells).every((c: any) => !c.overdue)).length;
+    const waiting = (g.workload ?? []).reduce((n: number, w: any) => n + w.pending + w.in_progress, 0);
+    (ctx.main.querySelector('[data-kpis]') as HTMLElement).innerHTML = `
+      <div class="kpi ${late ? 'bad' : 'ok'}"><b>${late}</b><span>late items</span></div>
+      <div class="kpi ${dueNow ? 'warn' : ''}"><b>${dueNow}</b><span>due this month</span></div>
+      <div class="kpi"><b>${upToDate}/${residents.length}</b><span>residents with nothing late</span></div>
+      ${scope === 'department' ? `<div class="kpi"><b>${waiting}</b><span>with evaluators</span></div>` : ''}`;
+    const cellBtn = (r: any, rule: any, cls: string, inner: string) => {
+      const key = `${r.id}|${rule.code}`; const sig = JSON.stringify(r.cells[rule.code] ?? null);
+      const changed = prevCells.size > 0 && prevCells.get(key) !== sig;
+      return `<button class="${cls}${changed ? ' flash' : ''}" data-cell="${esc(key)}" aria-label="${esc(r.name)} ${esc(rule.label)}">${inner}</button>`;
+    };
+    const sub = (r: any) => `YL ${ROMAN[r.year_level] ?? '—'}${r.rotation ? ' · ' + esc(r.rotation) : ''}${r.below_mpl ? ' · ' + r.below_mpl + ' below MPL' : ''}`;
+    (ctx.main.querySelector('[data-grid]') as HTMLElement).innerHTML = `
       <table class="grid"><thead><tr><th scope="col">Resident</th>${g.rules.map((r: any) => `<th scope="col">${esc(r.label)}${r.status !== 'confirmed' ? '<sup title="draft rule">*</sup>' : ''}</th>`).join('')}</tr></thead>
-      <tbody>${residents.map((r: any) => `<tr><th scope="row"><a href="#/o/resident?id=${esc(r.id)}" data-resident="${esc(r.id)}">${esc(r.name)}</a><small>YL ${ROMAN[r.year_level] ?? '—'}${r.rotation ? ' · ' + esc(r.rotation) : ''}${r.below_mpl ? ' · ' + r.below_mpl + ' below MPL' : ''}</small></th>
-        ${g.rules.map((rule: any) => `<td><button class="cell-btn" data-cell="${esc(r.id)}|${esc(rule.code)}" aria-label="${esc(r.name)} ${esc(rule.label)}">${cellHtml(r.cells[rule.code])}</button></td>`).join('')}</tr>`).join('')}</tbody></table>
-      <ul class="grid-cards">${residents.map((r: any) => `<li class="card"><div class="title-row"><b>${esc(r.name)}</b><span class="muted">YL ${ROMAN[r.year_level] ?? '—'}${r.rotation ? ' · ' + esc(r.rotation) : ''}</span></div>
-        <div class="chips">${g.rules.map((rule: any) => `<button class="chip-btn" data-cell="${esc(r.id)}|${esc(rule.code)}"><span>${esc(rule.label)}</span>${cellHtml(r.cells[rule.code])}</button>`).join('')}</div></li>`).join('')}</ul>
-      ${residents.length ? '' : empty('No residents match these filters.')}
-    </section>
-    ${scope === 'department' ? `
+      <tbody>${residents.map((r: any) => `<tr><th scope="row"><a href="#/o/resident?id=${esc(r.id)}" data-resident="${esc(r.id)}">${esc(r.name)}</a><small>${sub(r)}</small>${r.last_activity_at ? `<small class="muted">active ${esc(ago(r.last_activity_at))}</small>` : ''}</th>
+        ${g.rules.map((rule: any) => `<td>${cellBtn(r, rule, 'cell-btn', cellHtml(r.cells[rule.code]))}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      <ul class="grid-cards">${residents.map((r: any) => `<li class="card"><div class="title-row"><a href="#/o/resident?id=${esc(r.id)}" data-resident="${esc(r.id)}"><b>${esc(r.name)}</b></a><span class="muted">${sub(r)}</span></div>
+        ${r.last_activity_at ? `<p class="muted small">Last activity ${esc(ago(r.last_activity_at))}</p>` : ''}
+        <div class="chips">${g.rules.map((rule: any) => cellBtn(r, rule, 'chip-btn', `<span>${esc(rule.label)}</span>${cellHtml(r.cells[rule.code])}`)).join('')}</div></li>`).join('')}</ul>
+      ${residents.length ? '' : empty('No residents match these filters.')}`;
+    prevCells = new Map(g.residents.flatMap((r: any) => g.rules.map((rule: any) => [`${r.id}|${rule.code}`, JSON.stringify(r.cells[rule.code] ?? null)] as [string, string])));
+
+    (ctx.main.querySelector('[data-dept]') as HTMLElement).innerHTML = scope === 'department' ? `
     <div class="two-col">
       <section class="card"><h3>Residents needing support</h3>${needSupport.length ? `<ul class="plain">${needSupport.map((r: any) => `<li>${esc(r.name)} — ${r.below_mpl ? r.below_mpl + ' below MPL' : ''} ${Object.values(r.cells).reduce((n: number, c: any) => n + c.overdue, 0)} overdue</li>`).join('')}</ul>` : '<p class="muted">None flagged.</p>'}</section>
       <section class="card"><h3>Who is delaying</h3><p>Evaluator-side: <b>${g.delays.evaluator}</b> · Resident-side: <b>${g.delays.resident}</b></p></section>
@@ -56,31 +149,47 @@ async function grid(ctx: Ctx, scope: string) {
       `<tr><td>${esc(w.evaluator)}</td><td>${w.pending}</td><td>${w.in_progress}</td><td>${w.overdue}</td><td>${w.oldest_days ?? 0} d</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No open work.</p>'}</section>
     <section class="card"><h3>Unassigned requests</h3>${g.unassigned.length ? `<ul class="rows">${g.unassigned.map((u: any) => `<li class="row"><div class="row-main"><div class="row-title">${esc(u.resident)} — ${esc(u.title)} <span class="code">${esc(u.request_code)}</span></div>
       <div class="row-meta">${badge(statusLabel(u.status), 'warn')} ${u.reason ? '“' + esc(u.reason) + '”' : ''}</div></div><div class="row-action"><button class="btn" data-reassign="${esc(u.id)}" data-rv="${u.row_version}">Reassign</button></div></li>`).join('')}</ul>` : '<p class="muted">None.</p>'}</section>
-    <section class="card"><h3>Overdue signatures</h3>${g.overdue_signatures.length ? `<ul class="plain">${g.overdue_signatures.map((o: any) => `<li><a href="#/item/${esc(o.id)}">${esc(o.request_code)}</a> · ${esc(o.evaluator)} → ${esc(o.resident)} · due ${fmtDate(o.due_on)} (${esc(statusLabel(o.status))})</li>`).join('')}</ul>` : '<p class="muted">None.</p>'}</section>` : ''}`;
+    <section class="card"><h3>Overdue signatures</h3>${g.overdue_signatures.length ? `<ul class="plain">${g.overdue_signatures.map((o: any) => `<li><a href="#/item/${esc(o.id)}">${esc(o.request_code)}</a> · ${esc(o.evaluator)} → ${esc(o.resident)} · due ${fmtDate(o.due_on)} (${esc(statusLabel(o.status))})</li>`).join('')}</ul>` : '<p class="muted">None.</p>'}</section>` : '';
+
+    if (act) { lastAct = act; paintActivity(); seen = new Set(act.map((x) => `${x.at}|${x.kind}|${x.action}|${x.request_code ?? x.title}`)); }
+    updatedAt = Date.now();
+    const up = ctx.main.querySelector('[data-updated]'); if (up) up.textContent = `Updated ${fmtTime(new Date(updatedAt))}`;
+
+    ctx.main.querySelectorAll<HTMLElement>('[data-cell]').forEach((b) => b.addEventListener('click', () => {
+      const [rid, rule] = b.dataset.cell!.split('|'); drill(ctx, rid, rule, g.residents.find((x: any) => x.id === rid)?.name ?? '', refresh);
+    }));
+    ctx.main.querySelectorAll<HTMLElement>('[data-resident]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); residentSheet(a.dataset.resident!); }));
+    ctx.main.querySelectorAll<HTMLElement>('[data-reassign]').forEach((b) => b.addEventListener('click', () => reassign(ctx, b.dataset.reassign!, Number(b.dataset.rv), refresh)));
+  };
+
+  const refresh = async () => {
+    const [g, act] = await Promise.all([rpc('officer_grid', filters), act0 ? rpc<any[]>('officer_activity', { limit: 20 }).catch(() => null) : Promise.resolve(null)]);
+    paint(g, act);
+  };
+
+  paint(g0, act0);
+  // keep "2 min ago" honest between updates
+  const tick = window.setInterval(() => { if (!document.body.contains(pill)) { window.clearInterval(tick); return; } paintActivity(); }, 30000);
 
   ctx.main.querySelector('#filters')!.addEventListener('change', (e) => {
     const f = new FormData(e.currentTarget as HTMLFormElement); const qs = new URLSearchParams();
     f.forEach((v, k) => { if (v) qs.set(k, String(v)); });
     ctx.go(`${scope === 'mentees' ? '#/c/mentees' : '#/o/dept'}?${qs}`);
   });
-  ctx.main.querySelectorAll<HTMLElement>('[data-cell]').forEach((b) => b.addEventListener('click', () => {
-    const [rid, rule] = b.dataset.cell!.split('|'); drill(ctx, rid, rule, g.residents.find((x: any) => x.id === rid)?.name ?? '');
-  }));
-  ctx.main.querySelectorAll<HTMLElement>('[data-resident]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); residentSheet(a.dataset.resident!); }));
-  ctx.main.querySelectorAll<HTMLElement>('[data-reassign]').forEach((b) => b.addEventListener('click', () => reassign(ctx, b.dataset.reassign!, Number(b.dataset.rv))));
+  ctx.live(refresh);
 }
 
-async function drill(ctx: Ctx, residentId: string, rule: string, name: string) {
+async function drill(ctx: Ctx, residentId: string, rule: string, name: string, after: () => Promise<void>) {
   const rows = await rpc<any[]>('officer_cell', { resident_id: residentId, rule_code: rule });
   await sheet(`${name} — ${rule}`, rows.length ? `<ul class="rows">${rows.map((q) => `<li class="row"><div class="row-main">
-      <div class="row-title">M${q.month_no}${q.slot > 1 ? ' #' + q.slot : ''} · due ${fmtDate(q.due_on)} ${badge(statusLabel(q.status), q.status === 'completed' ? 'ok' : q.status === 'open' && q.due_on < new Date().toISOString().slice(0, 10) ? 'bad' : 'neutral')}</div>
+      <div class="row-title">M${q.month_no}${q.slot > 1 ? ' #' + q.slot : ''} · due ${fmtDate(q.due_on)} ${badge(statusLabel(q.status), q.status === 'completed' ? 'ok' : q.status === 'open' && q.due_on < todayManila() ? 'bad' : 'neutral')}</div>
       ${q.exemption_reason ? `<div class="row-meta">Exempt: ${esc(q.exemption_reason)}</div>` : ''}
       ${q.attempts.map((a: any) => `<div class="row-meta"><a href="#/item/${esc(a.id)}" data-close>${esc(a.request_code)}</a> · ${esc(a.evaluator)} · ${esc(statusLabel(a.status))} ${outcomeBadge(a.outcome)} ${a.credited ? badge('Credited', 'ok') : ''}</div>`).join('') || '<div class="row-meta muted">No attempts yet.</div>'}
     </div>${q.status === 'open' && ctx.ws === 'officer' ? `<div class="row-action"><button class="btn btn-ghost" data-exempt="${esc(q.requirement_id)}">Exempt…</button></div>` : ''}</li>`).join('')}</ul>` : empty('No requirement instances.'),
     (root, close) => root.querySelectorAll<HTMLElement>('[data-exempt]').forEach((b) => b.addEventListener('click', async () => {
       const reason = prompt('Document the reason for this exemption (it is kept with the record):');
       if (!reason) return;
-      try { await rpc('exempt_requirement', { id: b.dataset.exempt, reason }); toast('Exemption recorded.'); close(); await grid(ctx, 'department'); } catch (x) { toast((x as Error).message, 'error'); }
+      try { await rpc('exempt_requirement', { id: b.dataset.exempt, reason }); toast('Exemption recorded.'); close(); await after(); } catch (x) { toast((x as Error).message, 'error'); }
     })));
 }
 
@@ -111,14 +220,14 @@ async function residentSheet(id: string) {
   });
 }
 
-async function reassign(ctx: Ctx, id: string, rv: number) {
+async function reassign(ctx: Ctx, id: string, rv: number, after: () => Promise<void>) {
   const a = await rpc('get_assessment', { id });
   const evs = await rpc<any[]>('eligible_evaluators', { resident_id: a.resident.id, on: a.encounter_date });
   await sheet(`Reassign ${a.request_code}`, `<form id="ra">${evs.filter((e) => e.id !== a.evaluator.id).map((e, i) => `<label class="radio-card"><input type="radio" name="ev" value="${esc(e.id)}" ${i === 0 ? 'checked' : ''}><span><b>${esc(e.full_name)}</b></span></label>`).join('') || '<p>No other assigned evaluator for this resident.</p>'}
     <label class="field"><span class="label">Reason</span><input name="reason" required></label><button class="btn btn-primary btn-block">Reassign</button></form>`, (root, close) => {
     root.querySelector('#ra')!.addEventListener('submit', async (e) => {
       e.preventDefault(); const f = new FormData(e.target as HTMLFormElement);
-      try { await rpc('reassign_assessment', { id, row_version: rv, evaluator_id: f.get('ev'), reason: f.get('reason') }); toast('Reassigned.'); close(); await grid(ctx, 'department'); }
+      try { await rpc('reassign_assessment', { id, row_version: rv, evaluator_id: f.get('ev'), reason: f.get('reason') }); toast('Reassigned.'); close(); await after(); }
       catch (x) { toast((x as Error).message, 'error'); }
     });
   });

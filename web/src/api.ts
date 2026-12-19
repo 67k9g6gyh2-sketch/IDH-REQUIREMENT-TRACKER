@@ -2,7 +2,7 @@
 // The anon key is public by design; every rule is enforced in the database for the signed-in user.
 
 declare global {
-  interface Window { PORTFOLIO_CONFIG?: { supabaseUrl: string; anonKey: string; demo?: boolean } }
+  interface Window { PORTFOLIO_CONFIG?: { supabaseUrl: string; anonKey: string; demo?: boolean; realtime?: boolean } }
 }
 
 const cfg = window.PORTFOLIO_CONFIG ?? { supabaseUrl: location.origin, anonKey: 'local-dev' };
@@ -31,6 +31,11 @@ function store(s: Session | null) {
 export function onSession(f: (s: Session | null) => void) { listeners.add(f); }
 export function currentSession() { return session; }
 export const isDemo = () => cfg.demo !== false;
+/** Where the Realtime websocket lives, or null when this backend has none (the local dev server). */
+export function realtimeEndpoint(): string | null {
+  if (cfg.realtime === false || cfg.anonKey === 'local-dev') return null;
+  return `${BASE.replace(/^http/, 'ws')}/realtime/v1/websocket?apikey=${encodeURIComponent(cfg.anonKey)}&vsn=1.0.0`;
+}
 
 async function http(path: string, init: RequestInit & { auth?: boolean } = {}): Promise<Response> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json', apikey: cfg.anonKey };
@@ -79,6 +84,14 @@ async function refresh(): Promise<boolean> {
   if (!r.ok) { store(null); return false; }
   store(withExpiry(await r.json()));
   return true;
+}
+
+/** Renew the sign-in shortly before it expires, so live channels never sit on an expired token. */
+let renewing: Promise<boolean> | null = null;
+export async function keepFresh(marginSeconds = 120) {
+  if (!session || session.expires_at - marginSeconds > Date.now() / 1000 || renewing) return;
+  renewing = refresh().finally(() => { renewing = null; });
+  await renewing;
 }
 
 export async function signOut() {

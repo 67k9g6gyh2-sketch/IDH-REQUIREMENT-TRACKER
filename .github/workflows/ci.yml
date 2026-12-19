@@ -39,6 +39,14 @@ jobs:
           set -a; source /tmp/supabase.env; set +a
           echo "API_URL=${API_URL}" >> "$GITHUB_ENV"
           echo "ANON_KEY=${ANON_KEY:-$PUBLISHABLE_KEY}" >> "$GITHUB_ENV"
+          # Realtime creates realtime.messages itself; (re)install the listen policy once the stack is up, as deploys do.
+          sudo apt-get install -y -qq postgresql-client > /dev/null
+          for i in $(seq 1 30); do
+            r=$(PGPASSWORD=postgres psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -tAc "select app.install_live_policy()" 2>/dev/null || true)
+            [ "$r" = t ] && break; sleep 2
+          done
+          echo "live policy installed: ${r:-no}" | tee -a ci-logs/supabase-start.log
+          [ "$r" = t ]
 
       - name: Database tests (separate throwaway database on the same server)
         env: { PGPASSWORD: postgres }
@@ -59,6 +67,7 @@ jobs:
           python tests/e2e/vertical_slice.py http://127.0.0.1:3000 2>&1 | tee ci-logs/e2e-vertical.log
           PGPASSWORD=postgres python tests/e2e/print_forms.py http://127.0.0.1:3000 "-h 127.0.0.1 -p 54322 -U postgres -d postgres" 2>&1 | tee ci-logs/e2e-print.log
           python tests/e2e/modules.py http://127.0.0.1:3000 2>&1 | tee ci-logs/e2e-modules.log
+          python tests/e2e/live.py http://127.0.0.1:3000 2>&1 | tee ci-logs/e2e-live.log
 
       - name: Publish logs and screenshots to the ci-results branch
         if: always()

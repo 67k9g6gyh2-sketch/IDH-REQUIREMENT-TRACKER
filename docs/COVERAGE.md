@@ -60,3 +60,16 @@ Status as of 19 Dec 2026, from the code in this repository and the tests in [TES
 | Autosave on the server with last-saved time; no loss on failed save | Built (draft kept on the device until the server confirms). Autosave is **tested**; failed-save recovery is not. |
 | Private file storage | Not used: no uploads were built |
 | Audit trail | Built (`assessment_events`, `audit_log`). *Missing:* audit viewer. |
+
+## Live dashboard (added 19 Dec 2026)
+
+| Item | Status | Notes |
+|---|---|---|
+| Training Officer grid updates without reloading | **Built, tested** | Realtime Broadcast on private channel `dept`; changed cells are highlighted. CI checks it on the real Supabase stack; the dev server checks the 30-second fallback. |
+| Recent activity feed (who did what, when) | **Built, tested** | Assessment events, submissions, contract certification, exam entry; last 30 days. Never scores, feedback, notes, reasons or case codes. Training Core sees assigned residents only. |
+| Personal live updates (resident home, evaluator queue, bell) | **Built** | Channel `person:<id>`; covered by SQL tests of who receives which signal, not by a dedicated browser test. |
+| Grid counts "so far" | **Built, tested** | Required so far = windows opened by today (current month included) + anything done ahead of time. Replaces "due to date", which showed 0/0 beside a completed item. |
+| Grid columns in program order; unresolved rules listed | **Built, tested** | DOPS and short exam are named as "not tracked until the department sets the rule". |
+| Manila time zone for all date logic | **Built, tested** | Database, `authenticated` and `anon` roles set to Asia/Manila. |
+| Section tabs pinned on phones | **Built, tested** | The header scrolls away; the tabs stay at the top. |
+

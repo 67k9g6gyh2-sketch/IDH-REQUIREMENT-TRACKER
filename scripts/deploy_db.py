@@ -96,14 +96,22 @@ def main():
             "disable_signup": True, "external_email_enabled": True, "password_min_length": 10})
         print("auth settings: sign-up off, email provider on, site URL", site)
 
-    db.sql("notify pgrst, 'reload schema'")
+    db.sql("notify pgrst, 'reload schema'; notify pgrst, 'reload config'")
+    # Realtime owns realtime.messages; the listen policy is (re)installed on every deploy so live updates keep working.
+    live = db.sql("select app.install_live_policy()::text as v")
     check = db.sql("""select concat_ws(' | ',
         'migrations recorded: ' || (select count(*) from supabase_migrations.schema_migrations),
         'people: ' || (select count(*) from app.people),
         'template versions: ' || (select count(*) from app.template_versions),
-        'api ready: ' || (to_regprocedure('public.whoami(jsonb)') is not null)) as v""")
+        'api ready: ' || (to_regprocedure('public.whoami(jsonb)') is not null),
+        'time zone: ' || coalesce((select array_to_string(setconfig, ',') from pg_db_role_setting
+                                   where setrole = 0 and setdatabase = (select oid from pg_database where datname = current_database())),
+                                  current_setting('TimeZone'))) as v""")
     summary = check[0].get("v") if check else ""
-    print("check:", summary)
+    live_ok = bool(live) and live[0].get("v") == "true"
+    print("check:", summary, f"| live policy: {'installed' if live_ok else 'not installed'}")
+    if isinstance(db, Api) and not live_ok:
+        print("::warning::Realtime is not available yet; screens fall back to refreshing every 30 seconds.")
     if "api ready: true" not in summary:
         raise SystemExit("The API functions are missing after the deploy.")
 

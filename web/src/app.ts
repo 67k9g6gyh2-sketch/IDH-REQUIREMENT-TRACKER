@@ -1,14 +1,17 @@
 // Boot, routing, the app shell with the workspace (role) switcher, and the sign-in screens.
-import { rpc, signIn, signOut, currentSession, onSession, requestPasswordReset, takeSessionFromUrl, setPassword, isDemo, ApiError, backendStatus } from './api.js';
+import { rpc, signIn, signOut, currentSession, onSession, requestPasswordReset, takeSessionFromUrl, setPassword, isDemo, ApiError, backendStatus, keepFresh } from './api.js';
 import { esc, $, toast, loading, errorBox } from './dom.js';
 import * as resident from './resident.js';
 import * as evaluator from './evaluator.js';
 import * as officer from './officer.js';
 import * as admin from './admin.js';
 import * as modules from './modules.js';
+import { startLive, stopLive, onSignal, liveState, nudgeLive } from './live.js';
 
 export type Workspace = 'resident' | 'evaluator' | 'core' | 'officer' | 'admin';
-export interface Ctx { me: any; ws: Workspace; workspaces: Workspace[]; route: string; params: URLSearchParams; main: HTMLElement; go: (h: string) => void; refreshShell: () => void }
+export interface Ctx { me: any; ws: Workspace; workspaces: Workspace[]; route: string; params: URLSearchParams; main: HTMLElement; go: (h: string) => void; refreshShell: () => void;
+  /** Register how this screen re-reads itself when a live signal arrives (or on the fallback timer). */
+  live: (refresh: () => Promise<void> | void) => void }
 
 const WS_LABEL: Record<Workspace, string> = { resident: 'Resident', evaluator: 'Consultant / Evaluator', core: 'Training Core Faculty',
   officer: 'Training Officer', admin: 'Account administration' };
@@ -74,7 +77,10 @@ function shell(): HTMLElement {
   ${isDemo() ? '<div class="demo-banner" role="note">DEMO — fictional records only. Not an official PCP document. Production data is disabled pending departmental privacy and access review.</div>' : ''}
   <nav class="tabs" aria-label="Sections">${nav.map(([h, l]) => `<a href="${h}" data-nav="${h}">${esc(l)}</a>`).join('')}</nav>
   <main id="main" tabindex="-1"></main>`;
-  app.querySelector('[data-act="signout"]')!.addEventListener('click', async () => { await signOut(); location.hash = '#/login'; });
+  app.querySelector('[data-act="signout"]')!.addEventListener('click', async () => { stopLive(); await signOut(); location.hash = '#/login'; });
+  const bar = app.querySelector('.topbar') as HTMLElement;
+  const setH = () => document.documentElement.style.setProperty('--topbar-h', `${bar.offsetHeight}px`);
+  setH(); if ('ResizeObserver' in window) new ResizeObserver(setH).observe(bar);
   app.querySelector('[data-act="switch"]')!.addEventListener('click', () => switchWorkspace(list));
   app.querySelector('[data-act="notifications"]')!.addEventListener('click', () => resident.notifications());
   return $('#main')!;
@@ -100,6 +106,9 @@ async function loadMe(): Promise<boolean> {
     if (!list.length) { $('#app')!.innerHTML = `<main class="center-card"><h1>No role assigned yet</h1><p>Your account is active but no role has been approved for it. Ask the Training Officer or account administrator.</p><button class="btn" id="so">Sign out</button></main>`; $('#so')!.addEventListener('click', async () => { await signOut(); location.hash = '#/login'; }); return false; }
     const saved = (localStorage.getItem('idh-ws') as Workspace) || list[0];
     ws = list.includes(saved) ? saved : list[0];
+    const roles = new Set<string>((me.roles ?? []).map((r: any) => r.role));
+    const watchDept = ['training_officer', 'assistant_training_officer', 'training_core'].some((r) => roles.has(r));
+    if (me.person?.id) startLive([`person:${me.person.id}`, ...(watchDept ? ['dept'] : [])]);
     return true;
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) { location.hash = '#/login'; return false; }
@@ -131,8 +140,10 @@ async function route(forceShell = false) {
   const nav = ++navSeq;
   const view = document.createElement('div');
   view.className = 'view';
+  viewRefresh = null;
   const ctx: Ctx = { me, ws, workspaces: workspacesFor(me), route: path, params: new URLSearchParams(query ?? ''), main: view,
-    go: (h) => { if (location.hash === h) route(); else location.hash = h; }, refreshShell: () => route(true) };
+    go: (h) => { if (location.hash === h) route(); else location.hash = h; }, refreshShell: () => route(true),
+    live: (fn) => { if (nav === navSeq) { viewRefresh = fn; lastRefresh = Date.now(); } } };
   mainEl!.innerHTML = loading();
   const show = () => { if (nav === navSeq && mainEl && !mainEl.contains(view)) mainEl.replaceChildren(view); };
   try {
@@ -152,6 +163,13 @@ async function route(forceShell = false) {
     else if (seg[0] === 'msf') await modules.msfScreen(ctx, seg[1]);
     else location.hash = HOME[ws];
     show();
+    // Lists re-read themselves on live signals; screens with their own live logic registered it already.
+    if (nav === navSeq && !viewRefresh) {
+      const t = seg[1] ?? '';
+      if (seg[0] === 'r' && ['today', 'requirements', 'evaluations', 'portfolio'].includes(t)) viewRefresh = () => resident.screen(ctx, t);
+      else if (seg[0] === 'e' && (t === 'queue' || t === '')) viewRefresh = () => evaluator.screen(ctx, 'queue');
+      else if (seg[0] === 'item' && seg[1]) viewRefresh = () => resident.item(ctx, seg[1]);
+    }
     if (nav === navSeq) mainEl!.focus({ preventScroll: true });
   } catch (e) {
     if (nav !== navSeq) return;
@@ -162,6 +180,52 @@ async function route(forceShell = false) {
   }
   pollNotifications();
 }
+
+// ---------------------------------------------------------------- live refresh of the current screen
+let viewRefresh: (() => Promise<void> | void) | null = null;
+let lastRefresh = Date.now();
+let refreshTimer: number | undefined;
+let refreshing = false;
+let pending = false;
+
+function editing(): boolean {
+  const a = document.activeElement as HTMLElement | null;
+  if (!a || !mainEl?.contains(a)) return false;
+  return a.matches('input:not([type=button]):not([type=submit]), textarea, select, [contenteditable="true"]');
+}
+
+async function runRefresh() {
+  if (!viewRefresh || refreshing) return;
+  if (document.visibilityState === 'hidden' || editing() || document.querySelector('.sheet-wrap')) { pending = true; return; }
+  refreshing = true; pending = false;
+  const fn = viewRefresh;
+  try { await fn(); } catch { /* keep the last good screen; the next signal or tick retries */ }
+  finally { refreshing = false; lastRefresh = Date.now(); }
+}
+
+function scheduleRefresh(delay = 600) {
+  window.clearTimeout(refreshTimer);
+  refreshTimer = window.setTimeout(runRefresh, delay);
+}
+
+onSignal((s) => {
+  if (s.topic.startsWith('person:')) pollNotifications();
+  scheduleRefresh();
+});
+// Fallback and safety net: re-read every 30 s without a live connection, every 2 min with one.
+window.setInterval(() => {
+  if (currentSession()) void keepFresh().catch(() => undefined);
+  let fallback = 30000;
+  try { fallback = Number(localStorage.getItem('idh-poll-ms')) || 30000; } catch { /* default */ }
+  const every = liveState() === 'live' ? 120000 : fallback;
+  if (pending || Date.now() - lastRefresh >= every) runRefresh();
+}, 5000);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  nudgeLive();
+  if (pending || Date.now() - lastRefresh > 5000) { scheduleRefresh(100); pollNotifications(); }
+});
+document.addEventListener('focusout', () => { if (pending) scheduleRefresh(800); });
 
 let pollTimer: number | undefined;
 async function pollNotifications() {

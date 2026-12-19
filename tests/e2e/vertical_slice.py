@@ -164,7 +164,7 @@ with sync_playwright() as p:
         row = page.locator("table.grid tr", has_text="Dr. Ben Villanueva (DEMO)")
         expect(row).to_be_visible()
         cell = row.locator('[data-cell$="|MINICEX"]')
-        expect(cell).to_contain_text("1/12 yr")
+        expect(cell).to_contain_text("1/12 year")
         cell.click()
         expect(page.locator(".sheet")).to_contain_text(req_code)
         page.screenshot(path=str(OUT / "06-officer-grid-desktop.png"), full_page=True)

@@ -14,6 +14,7 @@ assessments, learning contracts, multi-source feedback and the department requir
 | Resident MSF (Form 8), faculty MSF (Form 18, section E rule) | Built and tested (confidentiality, minimum group size, N/A handling) |
 | 20 learning contracts (Form 13), reported vs certified counts | Built and tested (Cardiology example) |
 | **PDF on the original form**: signed records printed on the actual PCP/IDH form pages (scores, circles, ticks, feedback, sign-offs) | Built and tested for Forms 3, 4, 5, 6, 7, 9, 10, 11 and all 20 learning contracts |
+| **Live Training Officer dashboard**: grid, activity feed and counts update by themselves within seconds when anyone acts (Supabase Realtime, private channels); falls back to refreshing every 30 s | Built and tested (CI on the real Supabase stack) |
 | Small Group Discussion (Form 12), conferences, exam-result screens, Annex A mapping, rotation summaries | **Not built** — see [docs/COVERAGE.md](docs/COVERAGE.md) |
 
 Full matrix: [docs/COVERAGE.md](docs/COVERAGE.md) · what was actually tested: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
@@ -31,6 +32,13 @@ Full matrix: [docs/COVERAGE.md](docs/COVERAGE.md) · what was actually tested: [
   * every `app` table has RLS forced on;
   * the browser holds no privileged key.
 * **Edge Function** `admin-invite` sends invitation emails with the service key, server-side only.
+* **Live updates**: database triggers send a change *signal* over Supabase Realtime Broadcast on private channels —
+  `dept` (Training Officer and Training Core) and `person:<id>` (each person's own queue, home and bell). Who may listen
+  is decided by RLS on `realtime.messages`. A signal holds no record content (only "this kind of record changed for this
+  resident"); the screen then re-reads through the normal permission-checked API. An MSF response never signals the
+  person being rated. Without a connection the screens refresh every 30 seconds.
+* **Dates** follow the department's time zone (Asia/Manila) in the database, so "today", due and overdue are Manila
+  dates, not UTC.
 * **Templates** are data. Wording, items, scales, anchors and signers come from the PDFs (`scripts/build_templates.py`,
   `scripts/extract_contracts.py`). Doubtful fields carry review flags, and a template with open flags cannot be
   *published*. In demo mode, unpublished templates may be used.
