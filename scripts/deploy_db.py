@@ -4,7 +4,8 @@ Supabase Management API, so the only credential needed is a personal access toke
 SUPABASE_ACCESS_TOKEN). Applied versions are recorded in supabase_migrations.schema_migrations, the same table the
 Supabase CLI uses, so `supabase db push` stays consistent with it. Safe to run repeatedly.
 
-Also sets the hosted Auth settings the app needs (sign-up off, email provider on, site URL and redirect).
+Also sets the hosted Auth settings the app needs (sign-up off, email provider on, site URL and redirect), creates the
+push keys once (VAPID key pair and the dispatch secret, kept in Supabase Vault) and (re)installs the schedules.
 
 Usage:
   SUPABASE_ACCESS_TOKEN=... python3 scripts/deploy_db.py            # hosted project from deploy/hosted.json
@@ -13,6 +14,8 @@ Usage:
 import argparse
 import json
 import os
+import re
+import secrets
 import shlex
 import subprocess
 import sys
@@ -55,10 +58,71 @@ class Psql:
         return [{"v": line.split("\t")[0]} for line in p.stdout.splitlines() if line.strip()]
 
 
+def gen_vapid():
+    """P-256 key pair for VAPID with openssl: (public 65-byte point, private 32-byte scalar), both base64url."""
+    pem = subprocess.run(["openssl", "ecparam", "-name", "prime256v1", "-genkey", "-noout"], capture_output=True, check=True).stdout
+    txt = subprocess.run(["openssl", "ec", "-text", "-noout"], input=pem, capture_output=True, check=True).stdout.decode()
+    block = lambda name: bytes.fromhex("".join(re.search(name + r":\s*\n((?:\s+[0-9a-f:]+\n)+)", txt).group(1).split()).replace(":", ""))
+    priv, pub = block("priv"), block("pub")
+    priv = priv.lstrip(b"\x00").rjust(32, b"\x00")
+    assert len(pub) == 65 and pub[0] == 4 and len(priv) == 32
+    b64u = lambda b: __import__("base64").urlsafe_b64encode(b).rstrip(b"=").decode()
+    return b64u(pub), b64u(priv)
+
+
+def secret_sql(name):
+    return f"select app.secret('{name}') as v"
+
+
+def ensure_push(db, hosted):
+    """Vault secrets (created once) and the public push settings."""
+    has_vault = (db.sql("select (to_regclass('vault.secrets') is not null)::text as v") or [{}])[0].get("v") == "true"
+    def get(name):
+        r = db.sql(secret_sql(name))
+        return r[0].get("v") if r else None
+    def put(name, value):
+        if has_vault:
+            db.sql(f"select vault.create_secret($s${value}$s$, '{name}', 'IDH IM portfolio push')")
+        else:
+            db.sql(f"insert into app.local_secrets values ('{name}', $s${value}$s$) on conflict (name) do nothing")
+    if not get("portfolio_dispatch_secret"):
+        put("portfolio_dispatch_secret", secrets.token_urlsafe(32))
+        print("push: dispatch secret created")
+    pub = get("portfolio_vapid_public")
+    if not pub or not get("portfolio_vapid_private"):
+        pub, priv = gen_vapid()
+        put("portfolio_vapid_public", pub)
+        put("portfolio_vapid_private", priv)
+        print("push: VAPID key pair created")
+    url = (CFG["supabase_url"].rstrip("/") + "/functions/v1/push-dispatch") if hosted else None
+    cfg = {"public_key": pub, "subject": CFG["site_url"], **({"dispatch_url": url} if url else {})}
+    db.sql(f"update app.settings set value = $j${json.dumps(cfg)}$j$::jsonb where key = 'push'")
+    print("push: settings updated", "(dispatch URL " + url + ")" if url else "(no dispatch URL locally)")
+
+
+def check_push(db):
+    """Calls the deployed push-dispatch function with the real secret (expects 200) and a wrong one (expects 403)."""
+    sec = db.sql(secret_sql("portfolio_dispatch_secret"))[0].get("v")
+    url = CFG["supabase_url"].rstrip("/") + "/functions/v1/push-dispatch"
+    def call(secret):
+        req = urllib.request.Request(url, method="POST", data=b"{}", headers={"Content-Type": "application/json", "x-dispatch-secret": secret})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.status, r.read().decode()[:200]
+        except urllib.error.HTTPError as e:
+            return e.code, e.read().decode()[:200]
+    ok, body = call(sec)
+    bad, _ = call("wrong-" + secrets.token_hex(4))
+    print(f"push-dispatch with the secret: HTTP {ok} {body} | with a wrong secret: HTTP {bad}")
+    if ok != 200 or bad != 403:
+        raise SystemExit("push-dispatch check failed")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--psql", help="apply to a local database instead of the hosted project (for testing)")
     ap.add_argument("--no-seed", action="store_true")
+    ap.add_argument("--check-push", action="store_true", help="only check the deployed push-dispatch function")
     a = ap.parse_args()
     if a.psql:
         db = Psql(a.psql)
@@ -67,6 +131,8 @@ def main():
         if not token:
             raise SystemExit("SUPABASE_ACCESS_TOKEN is not set")
         db = Api(token, CFG["project_ref"])
+    if a.check_push:
+        return check_push(db)
 
     db.sql("""create schema if not exists supabase_migrations;
               create table if not exists supabase_migrations.schema_migrations (version text primary key, statements text[], name text);""")
@@ -96,6 +162,9 @@ def main():
             "disable_signup": True, "external_email_enabled": True, "password_min_length": 10})
         print("auth settings: sign-up off, email provider on, site URL", site)
 
+    ensure_push(db, isinstance(db, Api))
+    sched = db.sql("select app.install_schedules() as v")
+    print("schedules:", sched[0].get("v") if sched else "?")
     db.sql("notify pgrst, 'reload schema'; notify pgrst, 'reload config'")
     # Realtime owns realtime.messages; the listen policy is (re)installed on every deploy so live updates keep working.
     live = db.sql("select app.install_live_policy()::text as v")

@@ -55,6 +55,11 @@ jobs:
       - name: Compile the front end (TypeScript, strict)
         run: npx --yes -p typescript@5.8 tsc -p web 2>&1 | tee ci-logs/tsc.log
 
+      - name: Web Push encryption and VAPID signing (checked against an independent implementation)
+        run: |
+          pip install --quiet cryptography
+          TSC="npx --yes -p typescript@5.8 tsc" python tests/push/webpush_roundtrip.py 2>&1 | tee ci-logs/webpush.log
+
       - name: End-to-end tests against the real local Supabase API (phone + desktop)
         run: |
           printf "window.PORTFOLIO_CONFIG = { supabaseUrl: '%s', anonKey: '%s', demo: true };\n" "$API_URL" "$ANON_KEY" > web/config.js
@@ -68,6 +73,7 @@ jobs:
           PGPASSWORD=postgres python tests/e2e/print_forms.py http://127.0.0.1:3000 "-h 127.0.0.1 -p 54322 -U postgres -d postgres" 2>&1 | tee ci-logs/e2e-print.log
           python tests/e2e/modules.py http://127.0.0.1:3000 2>&1 | tee ci-logs/e2e-modules.log
           python tests/e2e/live.py http://127.0.0.1:3000 2>&1 | tee ci-logs/e2e-live.log
+          python tests/e2e/actions.py http://127.0.0.1:3000 2>&1 | tee ci-logs/e2e-actions.log
 
       - name: Publish logs and screenshots to the ci-results branch
         if: always()

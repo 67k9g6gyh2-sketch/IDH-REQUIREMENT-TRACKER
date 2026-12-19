@@ -1,7 +1,7 @@
 // Reflection and self-assessment (resident-authored), reviewer screen, learning contracts, DOPS record, MSF surveys
 // (respondent), MSF reports (independent reviewer / released summary) and MSF set-up for officers.
 import { rpc, newToken } from './api.js';
-import { esc, fmtDate, fmtDateTime, fmtTime, toast, sheet, empty, badge } from './dom.js';
+import { esc, fmtDate, fmtDateTime, fmtTime, toast, sheet, empty, badge, todayManila } from './dom.js';
 import { renderForm, collect, type Responses } from './form.js';
 import type { Ctx } from './app.js';
 
@@ -141,69 +141,209 @@ export async function reviewScreen(ctx: Ctx, id: string) {
 
 // ---------------------------------------------------------------- learning contract
 export async function contractScreen(ctx: Ctx, id: string) {
-  const c = await rpc('get_contract', { id });
+  let c = await rpc('get_contract', { id });
   const isResident = c.resident_id === ctx.me.person.id;
-  let tableNo = 0;
-  const blocks = (c.blocks as any[]).map((b) => {
-    if (b.type === 'text') return `<p class="lc-text">${esc(b.text)}</p>`;
-    if (b.type === 'table') return `<details class="card"><summary>Schedule / table (page ${b.page})</summary><table class="simple">${b.rows.map((r: string[]) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></details>`;
-    tableNo++;
-    return `<section class="card lc-table"><div class="muted small">${esc(b.columns.slice(0, 2).join(' · '))}</div><ul class="rows">${b.rows.map((r: any) => {
-      if (r.kind === 'subheading') return `<li class="group-head">${esc(r.label)}</li>`;
-      const st = c.rows[r.key];
-      const min = r.recommended_min ?? null;
-      const status = !st ? badge('Unrecorded', 'neutral') : `${st.read_only ? badge('Read only', 'info') + ' ' : ''}${st.no_idea ? badge('No idea', 'warn') + ' ' : ''}${st.reported ? `<b>${st.certified}/${min ?? r.raw_min ?? '—'} certified</b> · ${st.reported} reported` : ''}`;
-      return `<li class="row lc-row"><div class="row-main"><div class="row-title">${esc(r.no)}. ${esc(r.label)}</div>
-        <div class="row-meta">Recommended minimum: <b>${esc(r.raw_min || '—')}</b>${r.flags?.length ? ' ' + badge('Check against PDF', 'warn') : ''} · ${status}</div>
-        ${st ? `<div class="row-meta">${st.entries.filter((e: any) => e.mark === 'encountered').map((e: any) => `<span class="role-chip">${esc(e.encounter_ref)} ${e.certified ? '✓ certified' : 'not certified'}
-          ${c.can.certify && !e.certified ? `<label class="small"><input type="checkbox" data-cert="${esc(e.id)}"> certify</label>` : ''}${isResident && !e.certified ? `<button class="link small" data-del="${esc(e.id)}">remove</button>` : ''}</span>`).join(' ')}</div>` : ''}</div>
-        ${c.can.log ? `<div class="row-action"><button class="btn btn-ghost" data-log="${esc(r.key)}" data-label="${esc(r.label)}">Log</button></div>` : ''}</li>`;
-    }).join('')}</ul></section>`;
-  }).join('');
-  const sig = (stage: string) => {
-    const tpl = (c.signoffs_template as any[]).find((s) => s.stage === stage);
-    if (!tpl) return '';
-    return `<section class="card"><h3>${esc(tpl.date_label)}</h3><ul class="plain">${tpl.signers.map((label: string, i: number) => {
-      const done = (c.signoffs as any[]).find((s) => s.stage === stage && s.slot === i + 1);
-      return `<li>${esc(label)}: ${done ? `<b>${esc(done.name)}</b> · ${fmtDate(done.discussed_on)}` : `<button class="btn btn-ghost" data-sign="${stage}|${i + 1}">Sign as ${esc(label)}</button>`}</li>`;
-    }).join('')}</ul></section>`;
-  };
-  ctx.main.innerHTML = `<a class="back" href="javascript:history.back()">← Back</a>
-    <section class="card"><h2>${esc(c.title)}</h2><p class="muted">${esc(c.resident)} · ${esc(c.rotation.area)} · ${fmtDate(c.rotation.starts_on)} – ${fmtDate(c.rotation.ends_on)} · ${badge(String(c.review_status).replace(/_/g, ' '), 'warn')}</p>
-      <p class="hint">Recommended minima are shown as printed; they are not mandatory rules. Reported = cases you logged; certified = confirmed by an assigned consultant. “Read only” and “No idea” never count as cases.</p>
-      <div class="actions">${c.can.certify ? '<button class="btn btn-primary" data-act="certify">Certify ticked entries</button>' : ''}
-      <a class="btn" href="print.html#contract=${esc(id)}" target="_blank" rel="noopener">PDF on the original form</a></div></section>
-    ${blocks}
-    <section class="card"><h3>Additional cases, topics and procedures</h3>${isResident && c.can.log ? `<textarea id="goals" rows="3">${esc(c.additional_goals ?? '')}</textarea><button class="btn" data-act="goals">Save</button>` : `<div class="ro-text">${esc(c.additional_goals ?? '—')}</div>`}</section>
-    ${sig('initial')}${sig('final')}`;
-  const reload = () => contractScreen(ctx, id);
-  ctx.main.querySelectorAll<HTMLElement>('[data-log]').forEach((b) => b.addEventListener('click', () => sheet(`Log: ${b.dataset.label}`, `<form id="lg">
-    <div class="choice-row">${[['encountered', '(#) Actually encountered'], ['read_only', '(X) Read only'], ['no_idea', '(⊗) No idea']].map(([v, l], i) =>
-      `<label class="pill pill-wide"><input type="radio" name="mark" value="${v}" ${i === 0 ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
-    <label class="field"><span class="label">Case code (for encountered cases)</span><input name="ref" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9._-]{1,39}"></label>
-    <label class="field"><span class="label">Date</span><input type="date" name="date"></label><p class="hint privacy">${esc(ID_WARNING)}</p>
-    <button class="btn btn-primary btn-block">Save</button></form>`, (root, close) => {
-    root.querySelector('#lg')!.addEventListener('submit', async (e) => {
-      e.preventDefault(); const f = new FormData(e.target as HTMLFormElement);
-      try { await rpc('log_contract_entry', { contract_id: id, row_key: b.dataset.log, mark: f.get('mark'), encounter_ref: f.get('ref') || null, encounter_date: f.get('date') || null }); close(); toast('Logged.'); await reload(); }
-      catch (x) { toast((x as Error).message, 'error'); }
+  // every loggable row, with the sub-heading it sits under
+  interface LcRow { key: string; no: string; label: string; min: number | null; raw_min: string; flags?: string[]; group: string }
+  const rows: LcRow[] = [];
+  for (const blk of c.blocks as any[]) {
+    if (blk.type !== 'case_table') continue;
+    let group = '';
+    for (const r of blk.rows) { if (r.kind === 'subheading') group = r.label; else rows.push({ key: r.key, no: r.no, label: r.label, min: r.recommended_min ?? null, raw_min: r.raw_min ?? '', flags: r.flags, group }); }
+  }
+  const stKey = `idh-lc:${id}`;
+  let st: { q: string; f: string } = { q: '', f: 'all' };
+  try { st = { ...st, ...JSON.parse(sessionStorage.getItem(stKey) || '{}') }; } catch { /* default */ }
+  const saveSt = () => { try { sessionStorage.setItem(stKey, JSON.stringify(st)); } catch { /* ignore */ } };
+  const pending = () => Object.values(c.rows as Record<string, any>).reduce((n, r: any) => n + (r.reported - r.certified), 0);
+  const words = (q: string) => q.toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = (r: LcRow, q: string) => words(q).every((w) => `${r.no} ${r.label} ${r.group}`.toLowerCase().includes(w));
+  const minOf = (r: LcRow) => r.min ?? (Number.parseInt(r.raw_min, 10) || null);
+
+  function rowHtml(r: LcRow): string {
+    const s = c.rows[r.key]; const min = minOf(r); const rep = s?.reported ?? 0; const cert = s?.certified ?? 0;
+    const pct = min ? Math.min(100, Math.round((rep / min) * 100)) : rep ? 100 : 0;
+    return `<li class="lc-row${min && rep >= min ? ' met' : ''}" data-key="${esc(r.key)}">
+      <button class="lc-main" data-detail="${esc(r.key)}" aria-label="Details for ${esc(r.label)}">
+        <span class="lc-title">${esc(r.no)}. ${esc(r.label)}${r.flags?.length ? ' <span class="badge badge-warn">check PDF</span>' : ''}</span>
+        <span class="lc-meta"><b>${rep}</b>/${min ?? '—'} logged · ${cert} ✓${rep > cert ? ` · <span class="pend">${rep - cert} to certify</span>` : ''}${s?.read_only ? ' · read' : ''}${s?.no_idea ? ' · no idea' : ''}</span>
+        <span class="lc-bar" aria-hidden="true"><span style="width:${pct}%"></span></span>
+      </button>
+      ${c.can.log ? `<button class="btn lc-plus" data-plus="${esc(r.key)}" aria-label="Log one case for ${esc(r.label)}">＋1</button>` : ''}</li>`;
+  }
+
+  function listHtml(): string {
+    const q = st.q.trim();
+    const pick = rows.filter((r) => {
+      const s = c.rows[r.key]; const min = minOf(r); const rep = s?.reported ?? 0;
+      if (q && !matches(r, q)) return false;
+      if (st.f === 'none') return !s;
+      if (st.f === 'below') return min != null && rep < min;
+      if (st.f === 'pending') return !!s && s.reported > s.certified;
+      if (st.f === 'logged') return !!s;
+      return true;
     });
-  })));
-  ctx.main.querySelectorAll<HTMLElement>('[data-del]').forEach((b) => b.addEventListener('click', async () => {
-    try { await rpc('remove_contract_entry', { id: b.dataset.del }); await reload(); } catch (x) { toast((x as Error).message, 'error'); }
-  }));
-  ctx.main.querySelector('[data-act="certify"]')?.addEventListener('click', async () => {
-    const ids = Array.from(ctx.main.querySelectorAll<HTMLInputElement>('[data-cert]:checked')).map((i) => i.dataset.cert);
-    if (!ids.length) { toast('Tick the entries to certify first.', 'error'); return; }
-    try { const out = await rpc('certify_contract_entries', { contract_id: id, entry_ids: ids }); toast(`${out.certified} certified.`); await reload(); } catch (x) { toast((x as Error).message, 'error'); }
-  });
-  ctx.main.querySelector('[data-act="goals"]')?.addEventListener('click', async () => {
-    try { await rpc('update_contract_goals', { contract_id: id, additional_goals: (ctx.main.querySelector('#goals') as HTMLTextAreaElement).value }); toast('Saved.'); } catch (x) { toast((x as Error).message, 'error'); }
-  });
-  ctx.main.querySelectorAll<HTMLElement>('[data-sign]').forEach((b) => b.addEventListener('click', async () => {
-    const [stage, slot] = b.dataset.sign!.split('|');
-    try { await rpc('sign_contract', { contract_id: id, stage, slot: Number(slot) }); toast('Signed.'); await reload(); } catch (x) { toast((x as Error).message, 'error'); }
-  }));
+    if (!pick.length) return empty(q ? `No rows match “${q}”.` : 'No rows in this view.');
+    let last = ''; const out: string[] = [];
+    for (const r of pick) {
+      if (!q && r.group && r.group !== last) { out.push(`<li class="group-head">${esc(r.group)}</li>`); last = r.group; }
+      out.push(rowHtml(r));
+    }
+    return `<ul class="lc-list">${out.join('')}</ul>`;
+  }
+
+  function signHtml(): string {
+    const lines = c.open_lines as any[];
+    const done = c.signoffs as any[];
+    const tpl = c.signoffs_template as any[];
+    const stage = c.status === 'open' ? 'initial' : c.status === 'initial_signed' ? 'final' : null;
+    return `<section class="card"><h3>Sign-off</h3>
+      ${tpl.map((t: any) => `<div class="signoff"><b>${t.stage === 'initial' ? 'Initial discussion (start of rotation)' : 'Final discussion (end of rotation)'}</b>
+        <ul class="plain">${t.signers.map((label: string, i: number) => {
+          const d = done.find((x) => x.stage === t.stage && x.slot === i + 1);
+          const open = lines.find((l) => l.stage === t.stage && l.slot === i + 1);
+          const earlier = lines.some((l) => l.stage === t.stage && l.slot < i + 1 && l.slot <= 2);
+          return `<li>${esc(label)}: ${d ? `<b>${esc(d.name)}</b> · ${fmtDate(d.discussed_on)}`
+            : open && open.mine && !earlier ? `<button class="btn btn-primary" data-sign="${t.stage}|${i + 1}">Sign as ${esc(label)}</button>`
+            : open && open.mine ? `<span class="muted">after ${esc(t.signers[0])}${i + 1 > 2 ? ' and ' + esc(t.signers[1]) : ''}</span>`
+            : `<span class="muted">${t.stage === 'final' && stage === 'initial' ? 'after the initial discussion' : t.stage === 'final' && !open && c.status === 'initial_signed' ? `opens ${fmtDate(c.final_opens_on)}` : 'waiting'}</span>`}</li>`;
+        }).join('')}</ul></div>`).join('')}</section>`;
+  }
+
+  const p = () => c.progress ?? { rows: rows.length, rows_met: 0, cases: 0, entries: 0, certified: 0 };
+  const FILTERS: [string, string][] = [['all', 'All'], ['none', 'Not yet'], ['below', 'Below minimum'], ['pending', 'To certify'], ['logged', 'Logged']];
+  const draw = () => {
+    const pr = p();
+    ctx.main.innerHTML = `<a class="back" href="javascript:history.back()">← Back</a>
+    <section class="card lc-head"><h2>${esc(c.title)}</h2>
+      <p class="muted">${esc(c.resident)} · ${esc(c.rotation.area)} · ${fmtDate(c.rotation.starts_on)} – ${fmtDate(c.rotation.ends_on)} · ${badge(c.status === 'final_signed' ? 'Completed' : c.status === 'initial_signed' ? 'In progress' : 'Open', c.status === 'final_signed' ? 'ok' : 'info')}</p>
+      <div class="lc-stats"><div><b>${pr.rows_met}/${pr.rows}</b><span>rows at minimum</span></div><div><b>${pr.cases}</b><span>cases</span></div>
+        <div><b>${pr.certified}/${pr.entries}</b><span>certified</span></div></div>
+      <div class="lc-bar big" aria-hidden="true"><span style="width:${pr.rows ? Math.round((pr.rows_met / pr.rows) * 100) : 0}%"></span></div>
+      <div class="actions">${c.can.log ? '<button class="btn btn-primary" data-act="logcase">＋ Log a case</button>' : ''}
+        ${c.can.certify && pending() ? `<button class="btn btn-primary" data-act="certall">Certify all ${pending()}</button>` : ''}
+        <a class="btn btn-ghost" href="print.html#contract=${esc(id)}" target="_blank" rel="noopener">PDF on the original form</a></div>
+      <p class="hint">Tap <b>＋1</b> to log a case on a row (case code and today’s date are filled in), or <b>Log a case</b> to put one case on several rows.
+        Recommended minima are printed guidance, not rules. Reported = logged; ✓ = certified by an assigned consultant. “Read only” and “No idea” never count as cases.</p></section>
+    ${c.can.log || c.signoffs.length || (c.open_lines as any[]).some((l: any) => l.mine) ? signHtml() : ''}
+    <div class="lc-tools"><input type="search" class="lc-search" placeholder="Search rows (e.g. pneumonia, chest pain)" value="${esc(st.q)}" aria-label="Search rows">
+      <div class="segmented small">${FILTERS.map(([k, l]) => `<button type="button" class="${st.f === k ? 'active' : ''}" data-f="${k}">${l}</button>`).join('')}</div></div>
+    <section class="lc-rows" aria-live="polite">${listHtml()}</section>
+    <details class="card"><summary>Additional cases, topics and procedures</summary>${isResident && c.can.log ? `<textarea id="goals" rows="3">${esc(c.additional_goals ?? '')}</textarea><button class="btn" data-act="goals">Save</button>` : `<div class="ro-text">${esc(c.additional_goals ?? '—')}</div>`}</details>
+    <details class="card"><summary>About this contract (text and schedule from the form)</summary>${(c.blocks as any[]).filter((b) => b.type !== 'case_table').map((b) =>
+      b.type === 'text' ? `<p class="lc-text">${esc(b.text)}</p>` : `<table class="simple">${b.rows.map((r: string[]) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`).join('')}</details>`;
+    bind();
+  };
+
+  const reload = async () => {
+    const y = window.scrollY;
+    c = await rpc('get_contract', { id });
+    draw(); window.scrollTo(0, y);
+  };
+  const paintList = () => { const box = ctx.main.querySelector('.lc-rows') as HTMLElement; box.innerHTML = listHtml(); bindRows(); };
+
+  async function logRows(keys: string[], extra: Record<string, unknown> = {}) {
+    const out = await rpc('log_contract_entries', { contract_id: id, row_keys: keys, ...extra });
+    await reload();
+    const label = keys.length === 1 ? rows.find((r) => r.key === keys[0])?.label ?? '' : `${out.logged} rows`;
+    const msg = out.logged ? `Logged ${out.encounter_ref ? out.encounter_ref + ' ' : ''}to ${keys.length === 1 ? '“' + label + '”' : label}${out.skipped ? ` (${out.skipped} already had it)` : ''}`
+      : 'Already logged there — nothing added.';
+    toast(msg, 'ok', out.ids?.length ? { label: 'Undo', run: async () => {
+      try { for (const eid of out.ids) await rpc('remove_contract_entry', { id: eid }); toast('Undone.'); await reload(); } catch (x) { toast((x as Error).message, 'error'); }
+    } } : undefined);
+  }
+
+  function detailSheet(key: string) {
+    const r = rows.find((x) => x.key === key)!; const s = c.rows[key];
+    const entries = (s?.entries ?? []) as any[];
+    sheet(`${r.no}. ${r.label}`, `<p class="muted">Recommended minimum: <b>${esc(r.raw_min || '—')}</b>${r.group ? ' · ' + esc(r.group) : ''}</p>
+      ${entries.length ? `<ul class="rows">${entries.map((e) => `<li class="row"><div class="row-main"><div class="row-title">${e.mark === 'encountered' ? esc(e.encounter_ref) : e.mark === 'read_only' ? 'Read only (X)' : 'No idea (⊗)'}</div>
+        <div class="row-meta">${e.encounter_date ? fmtDate(e.encounter_date) + ' · ' : ''}${e.mark !== 'encountered' ? 'not counted' : e.certified ? '✓ certified by ' + esc(e.certified_by) : 'not certified yet'}</div></div>
+        <div class="row-action">${c.can.certify && e.mark === 'encountered' && !e.certified ? `<button class="btn" data-cert1="${esc(e.id)}">Certify</button>` : ''}${isResident && !e.certified ? `<button class="btn btn-ghost" data-rm="${esc(e.id)}">Remove</button>` : ''}</div></li>`).join('')}</ul>` : empty('Nothing logged on this row yet.')}
+      ${c.can.log ? `<form id="one" class="card"><h3>Log on this row</h3>
+        <div class="choice-row">${[['encountered', '(#) Encountered'], ['read_only', '(X) Read only'], ['no_idea', '(⊗) No idea']].map(([v, l], i) =>
+          `<label class="pill pill-wide"><input type="radio" name="mark" value="${v}" ${i === 0 ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
+        <div class="two-fields"><label class="field"><span class="label">Case code</span><input name="ref" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9._-]{1,39}" placeholder="${esc(c.next_code)} (auto)"></label>
+        <label class="field"><span class="label">Date</span><input type="date" name="date" value="${todayManila()}" max="${todayManila()}"></label></div>
+        <p class="hint privacy">${esc(ID_WARNING)} Leave the code blank to get the next one automatically; reuse a code to count the same patient on another row.</p>
+        <button class="btn btn-primary btn-block">Save</button></form>` : ''}`, (root, close) => {
+      root.querySelector('#one')?.addEventListener('submit', async (e) => {
+        e.preventDefault(); const f = new FormData(e.target as HTMLFormElement);
+        try { close(); await logRows([key], { mark: f.get('mark'), encounter_ref: f.get('ref') || null, encounter_date: f.get('date') || null }); }
+        catch (x) { toast((x as Error).message, 'error'); }
+      });
+      root.querySelectorAll<HTMLElement>('[data-rm]').forEach((b) => b.addEventListener('click', async () => {
+        try { await rpc('remove_contract_entry', { id: b.dataset.rm }); close(); toast('Removed.'); await reload(); } catch (x) { toast((x as Error).message, 'error'); }
+      }));
+      root.querySelectorAll<HTMLElement>('[data-cert1]').forEach((b) => b.addEventListener('click', async () => {
+        try { await rpc('certify_contract_entries', { contract_id: id, entry_ids: [b.dataset.cert1] }); close(); toast('Certified.'); await reload(); } catch (x) { toast((x as Error).message, 'error'); }
+      }));
+    });
+  }
+
+  function logCaseSheet() {
+    const chosen = new Set<string>();
+    sheet('Log a case', `<form id="lc">
+      <div class="two-fields"><label class="field"><span class="label">Case code</span><input name="ref" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9._-]{1,39}" placeholder="${esc(c.next_code)} (auto)"></label>
+      <label class="field"><span class="label">Date seen</span><input type="date" name="date" value="${todayManila()}" max="${todayManila()}"></label></div>
+      <p class="hint privacy">${esc(ID_WARNING)}</p>
+      <label class="field"><span class="label">Rows this case counts for — tick all that apply</span><input type="search" class="lc-search" id="lcq" placeholder="Search (e.g. sepsis, AKI)"></label>
+      <div class="lc-chosen" aria-live="polite"></div>
+      <ul class="lc-pick"></ul>
+      <div class="sticky-actions"><button class="btn btn-primary" id="lcsave" disabled>Log case</button></div></form>`, (root, close) => {
+      const list = root.querySelector('.lc-pick') as HTMLElement; const q = root.querySelector('#lcq') as HTMLInputElement;
+      const chosenBox = root.querySelector('.lc-chosen') as HTMLElement; const save = root.querySelector('#lcsave') as HTMLButtonElement;
+      const paint = () => {
+        const hits = rows.filter((r) => !q.value.trim() || matches(r, q.value)).slice(0, 60);
+        list.innerHTML = hits.map((r) => `<li><label class="check"><input type="checkbox" value="${esc(r.key)}" ${chosen.has(r.key) ? 'checked' : ''}>
+          <span>${esc(r.no)}. ${esc(r.label)} <small class="muted">${c.rows[r.key]?.reported ?? 0}/${minOf(r) ?? '—'}</small></span></label></li>`).join('') || `<li class="muted">No rows match.</li>`;
+        chosenBox.innerHTML = chosen.size ? `${chosen.size} row${chosen.size > 1 ? 's' : ''}: ${[...chosen].map((k) => `<span class="role-chip">${esc(rows.find((r) => r.key === k)?.label ?? k)}</span>`).join(' ')}` : '';
+        save.disabled = chosen.size === 0; save.textContent = chosen.size > 1 ? `Log case on ${chosen.size} rows` : 'Log case';
+      };
+      list.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.checked) chosen.add(i.value); else chosen.delete(i.value); paint(); });
+      q.addEventListener('input', paint);
+      paint();
+      root.querySelector('#lc')!.addEventListener('submit', async (e) => {
+        e.preventDefault(); const f = new FormData(e.target as HTMLFormElement);
+        try { close(); await logRows([...chosen], { encounter_ref: f.get('ref') || null, encounter_date: f.get('date') || null }); }
+        catch (x) { toast((x as Error).message, 'error'); }
+      });
+    });
+  }
+
+  function bindRows() {
+    ctx.main.querySelectorAll<HTMLElement>('[data-plus]').forEach((b) => b.addEventListener('click', async () => {
+      b.setAttribute('disabled', ''); try { await logRows([b.dataset.plus!]); } catch (x) { toast((x as Error).message, 'error'); b.removeAttribute('disabled'); }
+    }));
+    ctx.main.querySelectorAll<HTMLElement>('[data-detail]').forEach((b) => b.addEventListener('click', () => detailSheet(b.dataset.detail!)));
+  }
+
+  function bind() {
+    bindRows();
+    const search = ctx.main.querySelector('.lc-search') as HTMLInputElement;
+    let t: number | undefined;
+    search.addEventListener('input', () => { window.clearTimeout(t); t = window.setTimeout(() => { st.q = search.value; saveSt(); paintList(); }, 150); });
+    ctx.main.querySelectorAll<HTMLElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
+      st.f = b.dataset.f!; st.q = search.value; saveSt(); ctx.main.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('active', x === b)); paintList();
+    }));
+    ctx.main.querySelector('[data-act="logcase"]')?.addEventListener('click', logCaseSheet);
+    ctx.main.querySelector('[data-act="certall"]')?.addEventListener('click', async () => {
+      if (!confirm(`Certify all ${pending()} logged cases for ${c.resident}? Certify only cases you can confirm.`)) return;
+      try { const out = await rpc('certify_contract_entries', { contract_id: id, all: true }); toast(`${out.certified} certified.`); await reload(); } catch (x) { toast((x as Error).message, 'error'); }
+    });
+    ctx.main.querySelector('[data-act="goals"]')?.addEventListener('click', async () => {
+      try { await rpc('update_contract_goals', { contract_id: id, additional_goals: (ctx.main.querySelector('#goals') as HTMLTextAreaElement).value }); toast('Saved.'); } catch (x) { toast((x as Error).message, 'error'); }
+    });
+    ctx.main.querySelectorAll<HTMLElement>('[data-sign]').forEach((b) => b.addEventListener('click', async () => {
+      const [stage, slot] = b.dataset.sign!.split('|');
+      if (!confirm(`Sign the ${stage} discussion of this learning contract as ${b.textContent?.replace('Sign as ', '')}?`)) return;
+      try { await rpc('sign_contract', { contract_id: id, stage, slot: Number(slot) }); toast('Signed.'); await reload(); } catch (x) { toast((x as Error).message, 'error'); }
+    }));
+  }
+
+  draw();
+  if (ctx.params.get('log') === '1' && c.can.log) { history.replaceState(null, '', `#/contract/${id}`); logCaseSheet(); }
+  ctx.live(reload);
 }
 
 // ---------------------------------------------------------------- DOPS record

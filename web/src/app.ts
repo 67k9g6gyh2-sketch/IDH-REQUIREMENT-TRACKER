@@ -7,6 +7,8 @@ import * as officer from './officer.js';
 import * as admin from './admin.js';
 import * as modules from './modules.js';
 import { startLive, stopLive, onSignal, liveState, nudgeLive } from './live.js';
+import * as inbox from './inbox.js';
+import { registerWorker } from './notify.js';
 
 export type Workspace = 'resident' | 'evaluator' | 'core' | 'officer' | 'admin';
 export interface Ctx { me: any; ws: Workspace; workspaces: Workspace[]; route: string; params: URLSearchParams; main: HTMLElement; go: (h: string) => void; refreshShell: () => void;
@@ -70,19 +72,19 @@ function shell(): HTMLElement {
     <div class="who">
       <button class="role-btn" data-act="switch" aria-haspopup="true" ${list.length < 2 ? 'disabled' : ''}>
         <span class="role-name">${esc(WS_LABEL[ws])}</span><span class="role-scope">${esc(scopeText(me, ws))}</span>${list.length > 1 ? '<span aria-hidden="true">▾</span>' : ''}</button>
-      <button class="icon-btn" data-act="notifications" aria-label="Notifications"><span aria-hidden="true">🔔</span><span class="dot" hidden></span></button>
+      <button class="icon-btn bell" data-act="notifications" aria-label="To do and notifications"><span aria-hidden="true">🔔</span><span class="count-badge" hidden></span><span class="dot" hidden></span></button>
       <button class="link" data-act="signout">Sign out</button>
     </div>
   </header>
   ${isDemo() ? '<div class="demo-banner" role="note">DEMO — fictional records only. Not an official PCP document. Production data is disabled pending departmental privacy and access review.</div>' : ''}
   <nav class="tabs" aria-label="Sections">${nav.map(([h, l]) => `<a href="${h}" data-nav="${h}">${esc(l)}</a>`).join('')}</nav>
   <main id="main" tabindex="-1"></main>`;
-  app.querySelector('[data-act="signout"]')!.addEventListener('click', async () => { stopLive(); await signOut(); location.hash = '#/login'; });
+  app.querySelector('[data-act="signout"]')!.addEventListener('click', async () => { stopLive(); inbox.resetInbox(); document.querySelector('#toasts')?.replaceChildren(); await signOut(); location.hash = '#/login'; });
   const bar = app.querySelector('.topbar') as HTMLElement;
   const setH = () => document.documentElement.style.setProperty('--topbar-h', `${bar.offsetHeight}px`);
   setH(); if ('ResizeObserver' in window) new ResizeObserver(setH).observe(bar);
   app.querySelector('[data-act="switch"]')!.addEventListener('click', () => switchWorkspace(list));
-  app.querySelector('[data-act="notifications"]')!.addEventListener('click', () => resident.notifications());
+  app.querySelector('[data-act="notifications"]')!.addEventListener('click', () => { void inbox.openInbox(); });
   return $('#main')!;
 }
 
@@ -109,6 +111,8 @@ async function loadMe(): Promise<boolean> {
     const roles = new Set<string>((me.roles ?? []).map((r: any) => r.role));
     const watchDept = ['training_officer', 'assistant_training_officer', 'training_core'].some((r) => roles.has(r));
     if (me.person?.id) startLive([`person:${me.person.id}`, ...(watchDept ? ['dept'] : [])]);
+    void registerWorker();
+    window.setTimeout(() => { void inbox.nudge(); }, 1500);
     return true;
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) { location.hash = '#/login'; return false; }
@@ -161,6 +165,7 @@ async function route(forceShell = false) {
     else if (seg[0] === 'dops') await modules.dopsScreen(ctx);
     else if (seg[0] === 'survey') await modules.surveyScreen(ctx);
     else if (seg[0] === 'msf') await modules.msfScreen(ctx, seg[1]);
+    else if (seg[0] === 'todo') await inbox.todoScreen(ctx);
     else location.hash = HOME[ws];
     show();
     // Lists re-read themselves on live signals; screens with their own live logic registered it already.
@@ -209,8 +214,14 @@ function scheduleRefresh(delay = 600) {
 }
 
 onSignal((s) => {
-  if (s.topic.startsWith('person:')) pollNotifications();
+  if (s.topic.startsWith('person:')) void inbox.refreshInbox();
   scheduleRefresh();
+});
+// The service worker tells an open window about pushes and taps on notifications.
+navigator.serviceWorker?.addEventListener('message', (e: MessageEvent) => {
+  const m = e.data ?? {};
+  if (m.type === 'open' && typeof m.url === 'string') { const u = new URL(m.url); if (u.origin === location.origin) location.hash = u.hash || '#/todo'; }
+  if (m.type === 'push') void inbox.refreshInbox(false);
 });
 // Fallback and safety net: re-read every 30 s without a live connection, every 2 min with one.
 window.setInterval(() => {
@@ -218,7 +229,7 @@ window.setInterval(() => {
   let fallback = 30000;
   try { fallback = Number(localStorage.getItem('idh-poll-ms')) || 30000; } catch { /* default */ }
   const every = liveState() === 'live' ? 120000 : fallback;
-  if (pending || Date.now() - lastRefresh >= every) runRefresh();
+  if (pending || Date.now() - lastRefresh >= every) { runRefresh(); if (currentSession()) void inbox.refreshInbox(); }
 }, 5000);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
@@ -230,13 +241,16 @@ document.addEventListener('focusout', () => { if (pending) scheduleRefresh(800);
 let pollTimer: number | undefined;
 async function pollNotifications() {
   window.clearTimeout(pollTimer);
-  try {
-    const list = await rpc<any[]>('my_notifications');
-    const dot = document.querySelector('.topbar .dot') as HTMLElement | null;
-    if (dot) dot.hidden = !list.some((n) => !n.read);
-  } catch { /* offline: try later */ }
-  pollTimer = window.setTimeout(pollNotifications, 60000);
+  await inbox.refreshInbox();
+  pollTimer = window.setTimeout(pollNotifications, liveState() === 'live' ? 120000 : 45000);
 }
+
+// Demo databases only (the login page shows these only when the site is in demo mode). The password is the
+// published demo password from the README; production sites never render this.
+const DEMO_ACCOUNTS: [string, string][] = [['res1@demo.idh.test', 'Resident (YL I)'], ['res2@demo.idh.test', 'Resident (YL II)'],
+  ['consultant@demo.idh.test', 'Consultant'], ['core@demo.idh.test', 'Training Core'], ['to@demo.idh.test', 'Training Officer'],
+  ['chair@demo.idh.test', 'Chair'], ['admin@demo.idh.test', 'Account admin']];
+const DEMO_PASSWORD = 'Demo-Portfolio-2027!';
 
 function loginScreen() {
   me = null; shellWs = null;
@@ -254,6 +268,8 @@ function loginScreen() {
         <button class="btn btn-primary btn-block" type="submit">Sign in</button>
       </form>
       <button class="link" data-act="reset">Forgot password?</button>
+      ${isDemo() ? `<div class="demo-pick"><p class="hint">Try the demo (fictional people) — tap a role to sign in:</p><div class="chips">${DEMO_ACCOUNTS.map(([e, l]) =>
+        `<button type="button" class="chip-btn demo-chip" data-demo="${esc(e)}">${esc(l)}</button>`).join('')}</div></div>` : ''}
       <p class="hint">Accounts are created by invitation only. Your roles come from approved assignments.</p>
     </div></main>`;
   const form = $('#login') as HTMLFormElement;
@@ -280,6 +296,11 @@ function loginScreen() {
     } catch (x) { err.textContent = (x as Error).message; err.hidden = false; }
     finally { btn.disabled = false; btn.textContent = 'Sign in'; }
   });
+  app.querySelectorAll<HTMLElement>('[data-demo]').forEach((b) => b.addEventListener('click', () => {
+    (form.elements.namedItem('email') as HTMLInputElement).value = b.dataset.demo!;
+    (form.elements.namedItem('password') as HTMLInputElement).value = DEMO_PASSWORD;
+    form.requestSubmit();
+  }));
   app.querySelector('[data-act="reset"]')!.addEventListener('click', async () => {
     const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
     if (!email) { err.textContent = 'Enter your email first, then tap “Forgot password?”.'; err.hidden = false; return; }

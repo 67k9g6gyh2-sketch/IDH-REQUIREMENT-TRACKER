@@ -24,14 +24,18 @@ export function todayManila(): string {
   return new Date().toLocaleDateString('en-CA', { timeZone: TZ });
 }
 
-export function toast(msg: string, kind: 'ok' | 'error' = 'ok') {
+export function toast(msg: string, kind: 'ok' | 'error' = 'ok', action?: { label: string; run: () => void }) {
   let box = $('#toasts');
   if (!box) { box = document.createElement('div'); box.id = 'toasts'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); document.body.append(box); }
   const t = document.createElement('div');
   t.className = `toast toast-${kind}`;
-  t.textContent = msg;
+  const span = document.createElement('span'); span.textContent = msg; t.append(span);
+  if (action) {
+    const b = document.createElement('button'); b.className = 'toast-action'; b.textContent = action.label;
+    b.addEventListener('click', () => { t.remove(); action.run(); }); t.append(b);
+  }
   box.append(t);
-  setTimeout(() => t.remove(), kind === 'error' ? 7000 : 3500);
+  setTimeout(() => t.remove(), kind === 'error' ? 7000 : action ? 6500 : 3500);
 }
 
 export function loading(label = 'Loading…') {

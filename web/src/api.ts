@@ -50,7 +50,7 @@ async function http(path: string, init: RequestInit & { auth?: boolean } = {}): 
 /** Is the database behind this site set up? A missing API function (PostgREST 404) means the migrations never ran. */
 export async function backendStatus(): Promise<'ready' | 'not_deployed' | 'unreachable'> {
   try {
-    const r = await fetch(BASE + '/rest/v1/rpc/whoami', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.anonKey }, body: JSON.stringify({ p: {} }) });
+    const r = await fetch(BASE + '/rest/v1/rpc/app_status', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.anonKey }, body: JSON.stringify({ p: {} }) });
     if (r.status !== 404) return 'ready';
     let body: any = {};
     try { body = await r.json(); } catch { /* not json */ }
@@ -78,20 +78,23 @@ function withExpiry(s: any): Session {
   return { ...s, expires_at: s.expires_at ?? Math.floor(Date.now() / 1000) + (s.expires_in ?? 3600) };
 }
 
-async function refresh(): Promise<boolean> {
-  if (!session?.refresh_token) return false;
-  const r = await http('/auth/v1/token?grant_type=refresh_token', { method: 'POST', auth: false, body: JSON.stringify({ refresh_token: session.refresh_token }) });
-  if (!r.ok) { store(null); return false; }
-  store(withExpiry(await r.json()));
-  return true;
+// One refresh at a time: parallel calls share it (refresh tokens rotate, so a second refresh would race the first).
+let refreshing: Promise<boolean> | null = null;
+function refresh(): Promise<boolean> {
+  refreshing ??= (async () => {
+    if (!session?.refresh_token) return false;
+    const r = await http('/auth/v1/token?grant_type=refresh_token', { method: 'POST', auth: false, body: JSON.stringify({ refresh_token: session.refresh_token }) });
+    if (!r.ok) { store(null); return false; }
+    store(withExpiry(await r.json()));
+    return true;
+  })().finally(() => { refreshing = null; });
+  return refreshing;
 }
 
 /** Renew the sign-in shortly before it expires, so live channels never sit on an expired token. */
-let renewing: Promise<boolean> | null = null;
 export async function keepFresh(marginSeconds = 120) {
-  if (!session || session.expires_at - marginSeconds > Date.now() / 1000 || renewing) return;
-  renewing = refresh().finally(() => { renewing = null; });
-  await renewing;
+  if (!session || session.expires_at - marginSeconds > Date.now() / 1000) return;
+  await refresh();
 }
 
 export async function signOut() {

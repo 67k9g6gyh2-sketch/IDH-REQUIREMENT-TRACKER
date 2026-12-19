@@ -15,6 +15,8 @@ assessments, learning contracts, multi-source feedback and the department requir
 | 20 learning contracts (Form 13), reported vs certified counts | Built and tested (Cardiology example) |
 | **PDF on the original form**: signed records printed on the actual PCP/IDH form pages (scores, circles, ticks, feedback, sign-offs) | Built and tested for Forms 3, 4, 5, 6, 7, 9, 10, 11 and all 20 learning contracts |
 | **Live Training Officer dashboard**: grid, activity feed and counts update by themselves within seconds when anyone acts (Supabase Realtime, private channels); falls back to refreshing every 30 s | Built and tested (CI on the real Supabase stack) |
+| **To do lists, notifications and reminders**: per-person To do list (bell count and Home Screen badge), notices that name who and what and clear themselves, a banner when something arrives, phone/desktop push alerts (Web Push), daily reminders until the work is done, an escalation digest for the Training Officer, nightly request expiry | Built and tested (push sending tested against the standards; delivery to a real phone is checked by the user) |
+| **Faster learning-contract logging**: ＋1 per row, one case on several rows, automatic case codes, search and filters, Undo, certify-all, sign-off lines in order | Built and tested |
 | Small Group Discussion (Form 12), conferences, exam-result screens, Annex A mapping, rotation summaries | **Not built** — see [docs/COVERAGE.md](docs/COVERAGE.md) |
 
 Full matrix: [docs/COVERAGE.md](docs/COVERAGE.md) · what was actually tested: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
@@ -68,9 +70,43 @@ attached page; scores, names and sign-offs are never cut. Each page carries a sm
 MSF (Forms 8 and 18) is never printed per respondent, by design. Form 12 is not built, and Forms 2 and 14 are reference
 only.
 
+## Notifications and reminders
+
+* **To do.** Each person has one list of what is waiting for them, worked out from the records: requests to answer,
+  evaluations to finish/sign/release, feedback to acknowledge, corrections, reviews, contract cases to certify,
+  contract sign-offs, surveys and requirements due within a week. It empties itself as items are done. It is on the bell
+  (with a count), at the top of the resident's Today screen and the evaluator's queue, and at `#/todo`.
+* **Notices** name who and what ("Dr. Ana Dela Cruz requests a Mini-CEX") and stop counting as unread once the thing
+  they asked for has happened. A banner appears when one arrives while the app is open.
+* **Alerts on the phone** (Web Push). Each person turns them on once per device (bell → *Alerts on this device* →
+  *Turn on alerts*). On **iPhone**, add the site to the Home Screen first (Share → Add to Home Screen) and turn alerts on
+  from the Home Screen app; Apple allows web push only there (iOS 16.4 or later). Android Chrome and desktop browsers work
+  directly. Alerts arrive within about a minute, outside quiet hours (21:00–07:00 Manila), and show only who and what —
+  never scores, feedback or patient details. The Home Screen icon shows the To do count.
+* **Reminders** (setting `reminder_policy`, *proposed* — confirm thresholds): at 08:00 and 13:00 Manila, one reminder per
+  person and kind per day while items stay open past their threshold (requests 24 h, unsigned evaluations 48 h, feedback
+  to acknowledge 24 h, cases to certify 48 h, requirements due within 3 days …). The Training Officer gets a daily digest
+  of requests waiting more than 3 days. Requests past their grace period expire every night and the resident is told.
+* **How it runs:** pg_cron schedules the reminders, expiry and a once-a-minute push check; a database trigger wakes the
+  `push-dispatch` Edge Function through pg_net when a notice is created. The VAPID key pair and the dispatch secret are
+  created by the deploy and kept in Supabase Vault.
+* **Email** is not sent yet: it needs the department's own email service (custom SMTP or an email API key).
+
+## Learning contracts: logging cases
+
+* **＋1** on a row logs one encountered case with today's date and the next case code (C261219-01, C261219-02, …).
+  A toast offers **Undo**.
+* **＋ Log a case** puts one case on several rows at once (search, tick every row it counts for). Reuse a code to count
+  the same patient on another row later; a row that already has that case is skipped.
+* Search box and filters (Not yet, Below minimum, To certify, Logged) stay at the top while scrolling; progress shows rows
+  at minimum, distinct cases and certified entries. The Today screen has a one-tap **Log a case** for the current rotation.
+* Consultants see "Certify N logged cases" on their To do list and can **Certify all** (or one at a time from a row).
+* Sign-off lines appear only to the person who can sign them, in order (rotator → consultant → section chief), and the
+  final discussion opens in the rotation's last week.
+
 ## Demo accounts (fictional — demo databases only)
 
-Password for all: `Demo-Portfolio-2027!`
+Password for all: `Demo-Portfolio-2027!` — or tap a role under the sign-in form (demo mode only).
 
 | Email | Roles |
 |---|---|

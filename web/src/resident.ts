@@ -4,6 +4,7 @@ import { esc, fmtDate, fmtDateTime, toast, sheet, empty, statusLabel, actorLabel
 import { renderForm } from './form.js';
 import type { Ctx } from './app.js';
 import { logHub } from './modules.js';
+import { todoCard, type Action } from './inbox.js';
 
 const ROMAN = ['', 'I', 'II', 'III'];
 const REQUESTABLE: Record<string, string> = { 'F05-MINICEX': 'Mini-CEX', 'F06-CBD': 'Case-Based Discussion (CbD)', 'F10-OMT': 'One-Minute Teacher',
@@ -36,32 +37,40 @@ function itemRow(it: any): string {
 }
 
 async function today(ctx: Ctx) {
-  const h = await rpc('resident_home');
+  const [h, act] = await Promise.all([rpc('resident_home'), rpc('my_actions').catch(() => ({ items: [] }))]);
   const rot = h.rotation;
   const t = h.progress?.totals ?? {};
-  const youAct = h.items.filter((i: any) => i.next_actor === 'resident' || i.overdue);
+  // feedback to acknowledge, corrections and declined requests are on the To do card; requirements stay below
+  const onTodo = new Set((act.items as Action[]).map((a) => a.link));
+  const youAct = h.items.filter((i: any) => (i.next_actor === 'resident' || i.overdue) && !onTodo.has(`#/item/${i.id}`));
   const waiting = h.items.filter((i: any) => !(i.next_actor === 'resident' || i.overdue));
   ctx.main.innerHTML = `
     <section class="hero card">
       <div><div class="muted">Current rotation</div><h2>${rot ? esc(rot.area) : 'No rotation assigned today'}</h2>
         ${rot ? `<div class="muted">${fmtDate(rot.starts_on)} – ${fmtDate(rot.ends_on)} · Supervisor: ${esc(rot.supervisor ?? 'not named')}</div>` : ''}</div>
       <div class="kpis">
-        <div><b>${t.done_due_to_date ?? 0}/${t.due_to_date ?? 0}</b><span>due to date</span></div>
+        <div><b>${t.done_so_far ?? t.done_due_to_date ?? 0}/${t.so_far ?? t.due_to_date ?? 0}</b><span>so far</span></div>
         <div><b>${t.done ?? 0}/${t.full_year ?? 0}</b><span>full year</span></div>
-        <div><b>${youAct.length}</b><span>need you</span></div>
+        <div><b>${act.items.length + youAct.length}</b><span>need you</span></div>
       </div>
-      <a class="btn btn-primary" href="#/r/request">Request evaluation</a>
+      <div class="actions"><a class="btn btn-primary" href="#/r/request">Request evaluation</a>
+        ${rot?.contract_template ? `<button class="btn" data-quicklog="${esc(rot.id)}">＋ Log a case (${esc(rot.area)})</button>` : ''}</div>
     </section>
+    ${todoCard(act.items)}
     ${h.reassessments.length ? `<section class="card warn-card"><h3>Reassessment indicated</h3><ul class="plain">${h.reassessments.map((r: any) =>
       `<li><a href="#/item/${esc(r.id)}">${esc(r.title)} ${esc(r.request_code)}</a> — below MPL 7 (Form 2: repeat until 7 or better)</li>`).join('')}</ul></section>` : ''}
-    <section><h2 class="section-title">You act next <span class="count">${youAct.length}</span></h2>
-      ${youAct.length ? `<ul class="rows">${youAct.map(itemRow).join('')}</ul>` : empty('Nothing needs you right now.')}</section>
+    <section><h2 class="section-title">Requirements you can start <span class="count">${youAct.length}</span></h2>
+      ${youAct.length ? `<ul class="rows">${youAct.map(itemRow).join('')}</ul>` : empty('Nothing to start right now.')}</section>
     <section><h2 class="section-title">Waiting on others <span class="count">${waiting.length}</span></h2>
       ${waiting.length ? `<ul class="rows">${waiting.map(itemRow).join('')}</ul>` : empty('No open requests.')}</section>
     <section><h2 class="section-title">Released feedback</h2>
       ${h.released.length ? `<ul class="rows">${h.released.map((r: any) => `<li class="row"><div class="row-main"><div class="row-title">${esc(r.title)} <span class="code">${esc(r.request_code)}</span></div>
         <div class="row-meta">Released ${fmtDateTime(r.released_at)} ${r.acknowledged ? badge('Acknowledged', 'ok') : badge('Not yet acknowledged', 'warn')}</div></div>
         <div class="row-action"><a class="btn btn-ghost" href="#/item/${esc(r.id)}">Open</a></div></li>`).join('')}</ul>` : empty('No feedback released yet.')}</section>`;
+  ctx.main.querySelector<HTMLElement>('[data-quicklog]')?.addEventListener('click', async (e) => {
+    try { const out = await rpc('open_contract', { rotation_id: (e.currentTarget as HTMLElement).dataset.quicklog }); ctx.go(`#/contract/${out.id}?log=1`); }
+    catch (x) { toast((x as Error).message, 'error'); }
+  });
 }
 
 async function requirements(ctx: Ctx) {

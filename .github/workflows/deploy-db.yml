@@ -8,7 +8,7 @@ name: Deploy database
 on:
   push:
     branches: [main]
-    paths: ['supabase/**', 'deploy/**', 'scripts/deploy_db.py', 'scripts/smoke_hosted.py', '.github/workflows/deploy-db.yml']
+    paths: ['supabase/**', 'deploy/**', 'scripts/deploy_db.py', 'scripts/smoke_hosted.py', '.github/workflows/deploy-db.yml', 'web/sw.js']
   workflow_dispatch:
 
 concurrency:
@@ -32,12 +32,18 @@ jobs:
         run: python3 scripts/deploy_db.py
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - name: Deploy the invitation Edge Function (optional; email invitations only)
+      - name: Deploy the Edge Functions (invitations; push alerts)
         continue-on-error: true
         run: |
           REF=$(python3 -c "import json;print(json.load(open('deploy/hosted.json'))['project_ref'])")
           SITE=$(python3 -c "import json;print(json.load(open('deploy/hosted.json'))['site_url'])")
           npx --yes supabase@2 functions deploy admin-invite --project-ref "$REF" --use-api || { echo "::warning::Invitation function not deployed (token needs Edge Functions: Read and write). Sign-in still works."; exit 1; }
           npx --yes supabase@2 secrets set --project-ref "$REF" INVITE_REDIRECT_ORIGIN="$SITE" || { echo "::warning::Could not set INVITE_REDIRECT_ORIGIN (token needs Edge function secrets: Read and write)."; exit 1; }
+      - name: Deploy the push-alert function
+        run: |
+          REF=$(python3 -c "import json;print(json.load(open('deploy/hosted.json'))['project_ref'])")
+          # The database calls it with a shared secret (checked in the database), not a user sign-in.
+          npx --yes supabase@2 functions deploy push-dispatch --project-ref "$REF" --use-api --no-verify-jwt
+          python3 scripts/deploy_db.py --check-push
       - name: Smoke test the live site, Auth and API
         run: python3 scripts/smoke_hosted.py

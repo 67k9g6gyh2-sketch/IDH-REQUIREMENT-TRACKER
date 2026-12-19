@@ -51,3 +51,6 @@ minimum_password_length = 10
 enable_signup = true
 double_confirm_changes = true
 enable_confirmations = false
+
+[functions.push-dispatch]
+verify_jwt = false   # called by the database with a shared secret that the database itself checks

@@ -3,6 +3,7 @@ import { rpc, newToken, ApiError } from './api.js';
 import { esc, fmtDate, fmtTime, toast, sheet, empty, statusLabel, badge, outcomeBadge, todayManila } from './dom.js';
 import { renderForm, collect, summary, localCompute, type Responses } from './form.js';
 import type { Ctx } from './app.js';
+import { todoCard } from './inbox.js';
 
 const ROMAN = ['', 'I', 'II', 'III'];
 const TABS: [string, string][] = [['pending', 'Pending'], ['upcoming', 'Upcoming'], ['drafts', 'Drafts'], ['awaiting_signature', 'Awaiting release'], ['reviews', 'Reviews'], ['contracts', 'Contracts'], ['completed', 'Completed']];
@@ -25,11 +26,13 @@ function row(r: any, tab: string): string {
 }
 
 async function queue(ctx: Ctx) {
-  const [q, reviews, contracts] = await Promise.all([rpc('evaluator_queue'), rpc<any[]>('list_submissions', { role: 'reviewer' }), rpc<any[]>('my_contracts')]);
+  const [q, reviews, contracts, act] = await Promise.all([rpc('evaluator_queue'), rpc<any[]>('list_submissions', { role: 'reviewer' }), rpc<any[]>('my_contracts'),
+    rpc('my_actions').catch(() => ({ items: [] }))]);
   q.reviews = reviews.map((r) => ({ id: r.id, kind: 'review', resident: r.resident, title: r.title, submitted_at: r.submitted_at }));
   q.contracts = contracts.filter((c) => c.resident !== ctx.me.person.full_name).map((c) => ({ id: c.id, kind: 'contract', resident: c.resident, title: `Learning contract — ${c.area}`, status: c.status }));
   const tab = ctx.params.get('tab') ?? (q.pending.length ? 'pending' : q.drafts.length ? 'drafts' : 'pending');
   ctx.main.innerHTML = `<h2 class="section-title">${ctx.ws === 'officer' ? 'My evaluations' : 'Evaluation queue'}</h2>
+    ${todoCard((act.items as any[]).filter((x) => !['respond', 'finish', 'release', 'review'].includes(x.kind)), 'Also waiting for you')}
     <div class="segmented" role="tablist">${TABS.map(([k, l]) => `<a role="tab" aria-selected="${k === tab}" class="${k === tab ? 'active' : ''}" href="#/e/queue?tab=${k}">${l} <span class="count">${q[k].length}</span></a>`).join('')}</div>
     ${q[tab].length ? `<ul class="rows">${q[tab].map((r: any) => row(r, tab)).join('')}</ul>` : empty(tab === 'pending' ? 'No requests are waiting for you.' : 'Nothing here.')}
     <section class="card"><h3>Evaluate now</h3><p class="muted">Start a form for an assigned resident without waiting for a request.</p><a class="btn" href="#/e/now">Choose resident</a></section>`;
@@ -124,7 +127,7 @@ export async function evaluate(ctx: Ctx, id: string) {
       <form id="evalform" novalidate>${renderForm(def, resp, { editable: true, skill: a.skill_key, lockSkill: !!a.skill_key && a.started_by === 'resident' })}</form>
       <div class="savebar" role="status" aria-live="polite">
         <span class="save-state"></span>
-        <span class="savebar-actions">${a.can.return ? '<button class="btn btn-ghost" data-act="return">Return to resident…</button>' : ''}
+        <span class="savebar-actions">${a.started_by === 'evaluator' && !a.versions.length && ['draft', 'in_progress'].includes(a.status) ? '<button class="btn btn-ghost" data-act="discard">Discard draft</button>' : ''}${a.can.return ? '<button class="btn btn-ghost" data-act="return">Return to resident…</button>' : ''}
         <button class="btn btn-primary" data-act="review">Review and sign</button></span>
       </div>`;
     const form = ctx.main.querySelector('#evalform') as HTMLFormElement;
@@ -136,6 +139,10 @@ export async function evaluate(ctx: Ctx, id: string) {
     });
     ctx.main.querySelector('[data-act="review"]')!.addEventListener('click', review);
     ctx.main.querySelector('[data-act="return"]')?.addEventListener('click', returnSheet);
+    ctx.main.querySelector('[data-act="discard"]')?.addEventListener('click', async () => {
+      if (!confirm('Discard this unsigned evaluation? Nothing is sent to the resident.')) return;
+      try { await rpc('discard_draft', { id }); localStorage.removeItem(unsavedKey(id)); toast('Draft discarded.'); ctx.go('#/e/queue'); } catch (x) { toast((x as Error).message, 'error'); }
+    });
     ctx.main.querySelectorAll<HTMLElement>('[data-case]').forEach((b) => b.addEventListener('click', async () => {
       await save();
       try { const out = await rpc('select_case', { id, row_version: a.row_version, case: b.dataset.case }); a.row_version = out.row_version; a.encounter_ref = b.dataset.case; draw(); }
@@ -188,6 +195,25 @@ export async function evaluate(ctx: Ctx, id: string) {
     if (!(await save()) && dirty) { toast('Save failed — check your connection before signing.', 'error'); return; }
     const comp = localCompute(def, resp);
     const incomplete = Object.entries(comp).filter(([, c]) => !c.complete).map(([k]) => (def.sections.find((s: any) => s.key === k)?.title) || k);
+    // the same checks the server makes when signing, shown before signing with a way to jump to each field
+    const problems: [string, string][] = [];
+    if ((def.header_fields ?? []).some((f: any) => f.key === 'evaluation_type') && !resp.evaluation_type) problems.push(['Choose Formative or Summative', '[name="evaluation_type"], [name="h:evaluation_type"]']);
+    if (def.case_selection && a.proposed_cases?.length && !a.encounter_ref) problems.push(['Select one of the proposed cases', '[data-case]']);
+    for (const sec of def.sections ?? []) {
+      if (comp[sec.key]?.complete && (sec.fields ?? []).some((f: any) => f.key === 'feedback') && !String(resp.text?.[`${sec.key}.feedback`] ?? '').trim())
+        problems.push([`Write feedback for “${sec.title}”`, `[name="t:${sec.key}.feedback"]`]);
+    }
+    if (!Object.values(comp).some((c) => c.complete) && !def.skills) problems.push(['Score at least one complete section', '#evalform']);
+    if (problems.length) {
+      await sheet('Before you sign', `<p>Please complete:</p><ul class="rows">${problems.map(([t, sel], i) => `<li class="row"><div class="row-main"><div class="row-title">${esc(t)}</div></div>
+        <div class="row-action"><button class="btn" data-goto="${i}">Go to it</button></div></li>`).join('')}</ul>`, (root, close) => {
+        root.querySelectorAll<HTMLElement>('[data-goto]').forEach((b) => b.addEventListener('click', () => {
+          close(); const el = ctx.main.querySelector(problems[Number(b.dataset.goto)][1]) as HTMLElement | null;
+          el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); window.setTimeout(() => el?.focus?.(), 400);
+        }));
+      });
+      return;
+    }
     await sheet('Review and sign', `${summary(def, resp)}
       ${incomplete.length ? `<p class="hint">${badge('Incomplete', 'warn')} ${esc(incomplete.join(', '))} will be recorded as incomplete — no score is shown for them.</p>` : ''}
       ${resp.next_step ? `<p><b>Agreed next step:</b> ${esc(resp.next_step)}</p>` : ''}

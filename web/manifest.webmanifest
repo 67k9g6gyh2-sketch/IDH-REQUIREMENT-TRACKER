@@ -1,0 +1,16 @@
+{
+  "name": "IDH IM Residency Portfolio",
+  "short_name": "IDH IM",
+  "description": "Workplace assessments, learning contracts and requirements — Department of Internal Medicine, Iloilo Doctors' Hospital.",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#1f3b73",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

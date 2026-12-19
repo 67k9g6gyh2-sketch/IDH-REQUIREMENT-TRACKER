@@ -74,7 +74,7 @@ async function grid(ctx: Ctx, scope: string) {
   const active = ['year_level', 'month_no', 'area_code', 'evaluator_id', 'status'].filter((k) => p.get(k)).length;
   ctx.main.innerHTML = `<div class="title-line"><h2 class="section-title">${scope === 'mentees' ? 'My residents' : 'Department'} <small class="muted">${esc(g0.academic_year?.label ?? '')}${month}</small></h2>
       <p class="live-line" aria-live="polite"><span class="live-pill" data-live-pill></span> <span class="muted" data-updated></span></p></div>
-    <div class="kpis" data-kpis></div>
+    <div class="kpi-row" data-kpis></div>
     <details class="filter-panel" ${active || window.innerWidth >= 900 ? 'open' : ''}><summary>Filters${active ? ` <span class="badge badge-info">${active} active</span>` : ''}</summary>
     <form class="filters" id="filters">
       ${sel('year_level', [['1', 'YL I'], ['2', 'YL II'], ['3', 'YL III']])}
