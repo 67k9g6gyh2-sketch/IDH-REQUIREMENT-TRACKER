@@ -1,0 +1,1 @@
+window.PORTFOLIO_CONFIG = { supabaseUrl: 'https://jkoyyqjlrnximhhygfem.supabase.co', anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imprb3l5cWpscm54aW1oaHlnZmVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2Mzc4NDQsImV4cCI6MjExMzIxMzg0NH0.spwc_QzOLN_Ux8l8pCesq67MeSGkclCdoRtjP886i28', demo: true };
