@@ -110,6 +110,9 @@ in `deploy/hosted.json`.
      config, Edge Functions and Edge function secrets.
    * Without the secret the run fails with a message saying so; a green run always means the database was deployed.
      The log ends with a `check:` line (migrations recorded, people, template versions, API ready).
+   * The last step, `scripts/smoke_hosted.py`, tests the live deployment as a browser would: the site loads and points
+     at this project, the API functions exist, public sign-up is refused, a demo resident and the demo Training Officer
+     can sign in, the resident is refused the officer grid, and a wrong password is refused.
    * Until the database is deployed, the sign-in page shows a red notice that the database is not set up yet.
 2. **Site.** Every green CI run on `main` publishes `web/` to the `gh-pages` branch. Turn Pages on once: Settings → Pages
    → Deploy from a branch → `gh-pages` / root. The site is then at https://67k9g6gyh2-sketch.github.io/IDH-REQUIREMENT-TRACKER/
