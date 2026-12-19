@@ -21,7 +21,7 @@ enabled = true
 sql_paths = ["./seed.sql"]
 
 [realtime]
-enabled = false
+enabled = true   # live dashboard (private Broadcast channels)
 
 [studio]
 enabled = false

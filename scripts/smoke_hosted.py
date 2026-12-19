@@ -156,6 +156,7 @@ def main():
         pw = re.search(r"pw text := '([^']+)'", (ROOT / "supabase/seed.sql").read_text()).group(1)
         st, tok = sign_in("res1@demo.idh.test", pw)
         check("demo resident signs in", st == 200, f"HTTP {st} {tok}")
+        res_tok = tok if st == 200 else None
         if st == 200:
             st, me = rpc("whoami", tok)
             roles = {r.get("role") for r in (me or {}).get("roles", [])} if isinstance(me, dict) else set()
@@ -164,7 +165,6 @@ def main():
             check("resident home loads", st == 200, f"HTTP {st} {home}")
             st, q = rpc("officer_grid", tok)
             check("resident cannot open the officer grid", st in (401, 403), f"HTTP {st}")
-        res_tok = tok if st == 200 else None
         st, tok = sign_in("to@demo.idh.test", pw)
         check("demo training officer signs in", st == 200, f"HTTP {st} {tok}")
         if st == 200:
