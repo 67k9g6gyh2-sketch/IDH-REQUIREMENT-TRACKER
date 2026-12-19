@@ -70,6 +70,8 @@ export function renderForm(def: any, r: Responses, o: Opts): string {
       `<label class="pill pill-wide"><input type="radio" name="evaluation_type" value="${v}" ${cur === v ? 'checked' : ''}><span>${v === 'formative' ? 'Formative Evaluation' : 'Summative Evaluation'}</span></label>`).join('')}</div>`
       : `<div class="ro-value">${esc(cur === 'summative' ? 'Summative Evaluation' : cur === 'formative' ? 'Formative Evaluation' : '—')}</div>`}</fieldset>`);
   }
+  const headText = (def.header_fields ?? []).filter((f: any) => f.type === 'text');
+  if (headText.length) parts.push(`<section class="card">${headText.map((f: any) => textField(f.key, f.label, r.text?.[f.key], o.editable, !!f.required, 1)).join('')}</section>`);
   if (def.instructions?.length && o.editable) {
     parts.push(`<details class="card"><summary>Instructions printed on the form</summary>${def.instructions.map((i: string) => `<p>${esc(i)}</p>`).join('')}</details>`);
   }

@@ -243,6 +243,7 @@ language sql stable security invoker set search_path = '' as $$
       'status', s.status, 'trigger', s.trigger, 'row_version', s.row_version, 'content', s.content,
       'review', case when s.status in ('reviewed', 'returned') or s.reviewer_id = app.me() then s.review end,
       'resident', (select full_name from app.people where id = s.resident_id), 'mine', s.resident_id = app.me(),
+      'year_level', app.resident_year_level(s.resident_id, coalesce((s.submitted_at at time zone 'Asia/Manila')::date, current_date)),
       'reviewer', (select full_name from app.people where id = s.reviewer_id), 'is_reviewer', s.reviewer_id = app.me(),
       'requirement_id', s.requirement_id, 'submitted_at', s.submitted_at, 'reviewed_at', s.reviewed_at,
       'acknowledged_at', s.acknowledged_at, 'updated_at', s.updated_at) order by s.updated_at desc), '[]'::jsonb)
@@ -449,6 +450,7 @@ begin
     'id', c.id, 'status', c.status, 'template_code', c.template_code, 'title', def->>'title', 'source_file', def->>'source_file',
     'review_status', (select review_status from app.template_versions where id = c.template_version_id),
     'resident', (select full_name from app.people where id = c.resident_id), 'resident_id', c.resident_id,
+    'year_level', app.resident_year_level(c.resident_id, ra.starts_on),
     'rotation', jsonb_build_object('area', (select name from app.rotation_areas where code = ra.area_code), 'starts_on', ra.starts_on, 'ends_on', ra.ends_on),
     'blocks', def->'blocks', 'signoffs_template', def->'signoffs',
     'rows', coalesce((select jsonb_object_agg(g.row_key, g.obj) from (select e.row_key, jsonb_build_object(

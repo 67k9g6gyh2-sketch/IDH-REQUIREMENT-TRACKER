@@ -86,7 +86,8 @@ begin
   -- free text: top-level fields, narrative, or keys under a known section / skill / question
   select array_agg(f->>'key') into allowed_text from (
     select jsonb_array_elements(coalesce(p_def->'fields', '[]'::jsonb)) f
-    union all select jsonb_array_elements(coalesce(p_def->'narrative', '[]'::jsonb))) x;
+    union all select jsonb_array_elements(coalesce(p_def->'narrative', '[]'::jsonb))
+    union all select h from jsonb_array_elements(coalesce(p_def->'header_fields', '[]'::jsonb)) h where h->>'type' = 'text') x;
   select array_agg(distinct pre) into prefixes from (
     select (s->>'key') || '.' as pre from jsonb_array_elements(coalesce(p_def->'sections', '[]'::jsonb)) s
     union all select (q->>'key') || '.' from jsonb_array_elements(coalesce(p_def->'sections', '[]'::jsonb)) s,

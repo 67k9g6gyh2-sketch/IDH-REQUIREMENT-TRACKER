@@ -64,7 +64,8 @@ async function writeSubmission(ctx: Ctx, sub: any | null, code: string | null, r
     <div id="sub-body">${bodyFor()}</div>
     ${sub?.status === 'reviewed' ? `<section class="card"><h3>Reviewer’s feedback — ${esc(sub.reviewer)}</h3>
       ${tcode === 'F11-REFLECT' ? renderForm({ ...def, narrative: [] }, review, { editable: false }) : `<div class="ro-text">${esc(review?.text?.tcf_feedback ?? '')}</div>`}
-      ${sub.acknowledged_at ? badge('Acknowledged', 'ok') : '<button class="btn btn-primary" data-act="ack">Acknowledge receipt</button>'}</section>` : ''}
+      ${sub.acknowledged_at ? badge('Acknowledged', 'ok') : '<button class="btn btn-primary" data-act="ack">Acknowledge receipt</button>'}
+      <a class="btn" href="print.html#sub=${esc(sub.id)}" target="_blank" rel="noopener">PDF on the original form</a></section>` : ''}
     ${editable ? `<div class="savebar"><span class="save-state">${sub ? 'Saved' : 'Not saved yet'}</span><span class="savebar-actions">
       <button class="btn btn-primary" data-act="submit">Submit for review…</button></span></div>` : ''}`;
   if (!editable) {
@@ -170,7 +171,8 @@ export async function contractScreen(ctx: Ctx, id: string) {
   ctx.main.innerHTML = `<a class="back" href="javascript:history.back()">← Back</a>
     <section class="card"><h2>${esc(c.title)}</h2><p class="muted">${esc(c.resident)} · ${esc(c.rotation.area)} · ${fmtDate(c.rotation.starts_on)} – ${fmtDate(c.rotation.ends_on)} · ${badge(String(c.review_status).replace(/_/g, ' '), 'warn')}</p>
       <p class="hint">Recommended minima are shown as printed; they are not mandatory rules. Reported = cases you logged; certified = confirmed by an assigned consultant. “Read only” and “No idea” never count as cases.</p>
-      ${c.can.certify ? '<button class="btn btn-primary" data-act="certify">Certify ticked entries</button>' : ''}</section>
+      <div class="actions">${c.can.certify ? '<button class="btn btn-primary" data-act="certify">Certify ticked entries</button>' : ''}
+      <a class="btn" href="print.html#contract=${esc(id)}" target="_blank" rel="noopener">PDF on the original form</a></div></section>
     ${blocks}
     <section class="card"><h3>Additional cases, topics and procedures</h3>${isResident && c.can.log ? `<textarea id="goals" rows="3">${esc(c.additional_goals ?? '')}</textarea><button class="btn" data-act="goals">Save</button>` : `<div class="ro-text">${esc(c.additional_goals ?? '—')}</div>`}</section>
     ${sig('initial')}${sig('final')}`;

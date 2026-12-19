@@ -2,14 +2,29 @@
 import { rpc } from './api.js';
 import { esc, fmtDate, fmtDateTime } from './dom.js';
 import { renderForm, summary } from './form.js';
+import { renderFilled, fitText, continuation, fromAssessment, fromSubmission, fromContract, hasLayout, type FormData } from './pdfform.js';
 
 async function portfolio(doc: HTMLElement, residentId: string) {
   const h = await rpc('resident_home', { resident_id: residentId });
+  // every released, signed record that has an original-form layout is printed on its form; the rest as summaries
+  const forms: FormData[] = [];
+  const rest: any[] = [];
+  for (const r of h.released) {
+    const a = await rpc('get_assessment', { id: r.id });
+    const d = fromAssessment(a);
+    if (d && (await hasLayout(a.template_code))) forms.push(d); else rest.push(r);
+  }
+  const subs = (await rpc<any[]>('list_submissions', {})).filter((x) => x.status === 'reviewed' && x.resident === h.resident.full_name);
+  for (const s of subs) {
+    const def = (await rpc('get_template', { code: s.template_code })).definition;
+    forms.push(fromSubmission(s, def, s.year_level));
+  }
+  if (!rest.length) { await filled(doc, forms, `Resident portfolio — ${h.resident.full_name} (${h.resident.resident_code})`); return; }
   const parts: string[] = [`<p class="watermark">UNOFFICIAL DRAFT — NOT AN OFFICIAL PCP DOCUMENT</p>
     <div class="letterhead"><b>ILOILO DOCTORS’ HOSPITAL, INC.</b>DEPARTMENT OF INTERNAL MEDICINE<br>West Avenue, Molo, Iloilo City</div>
     <h1 style="text-align:center;font-size:1.1rem">Resident portfolio — ${esc(h.resident.full_name)} (${esc(h.resident.resident_code)})</h1>
     <p>Year level ${['', 'I', 'II', 'III'][h.resident.year_level] ?? '—'} · progress ${h.progress.totals.done}/${h.progress.totals.full_year} requirements for the year (${h.progress.totals.done_due_to_date}/${h.progress.totals.due_to_date} due to date).</p>`];
-  for (const r of h.released) {
+  for (const r of rest) {
     const a = await rpc('get_assessment', { id: r.id });
     const v = a.versions[a.versions.length - 1];
     if (!v) continue;
@@ -22,9 +37,61 @@ async function portfolio(doc: HTMLElement, residentId: string) {
   doc.innerHTML = parts.join('');
 }
 
+async function filled(doc: HTMLElement, list: FormData[], title: string) {
+  doc.innerHTML = `<div class="noprint hint-box"><p><b>${esc(title)}</b></p>
+    <p class="hint">Printed on the original form. To save a PDF: tap <b>Print / Save as PDF</b>; on iPhone, in the print preview tap Share → <b>Save to Files</b>.</p>
+    <button class="btn btn-primary" id="printbtn">Print / Save as PDF</button></div><div class="pages" id="pages"></div>`;
+  const pages = doc.querySelector('#pages') as HTMLElement;
+  for (const d of list) {
+    const wrap = document.createElement('div');
+    wrap.className = 'pages';
+    wrap.innerHTML = await renderFilled(d);
+    pages.append(wrap);
+    await Promise.all(Array.from(wrap.querySelectorAll('img')).map((i) => i.complete ? null : new Promise((r) => { i.onload = r; i.onerror = r; })));
+    const cont = continuation(d, fitText(wrap, d));
+    if (cont) wrap.insertAdjacentHTML('beforeend', cont);
+  }
+  const scale = () => {
+    const avail = Math.min(document.documentElement.clientWidth - 16, 900);
+    pages.querySelectorAll<HTMLElement>('.pg').forEach((p) => { (p.style as any).zoom = String(Math.min(1, avail / p.offsetWidth)); });
+  };
+  scale(); window.addEventListener('resize', scale);
+  window.addEventListener('beforeprint', () => pages.querySelectorAll<HTMLElement>('.pg').forEach((p) => { (p.style as any).zoom = '1'; }));
+  window.addEventListener('afterprint', scale);
+  doc.querySelector('#printbtn')!.addEventListener('click', () => window.print());
+  document.body.dataset.ready = 'true';
+}
+
 async function main() {
   const doc = document.getElementById('doc')!;
   const id = location.hash.slice(1);
+  if (id.startsWith('form=')) {
+    try {
+      const a = await rpc('get_assessment', { id: id.slice(5) });
+      const d = fromAssessment(a);
+      if (!d) { doc.innerHTML = '<p>This evaluation has not been signed yet, so there is nothing to print.</p>'; return; }
+      if (!(await hasLayout(a.template_code))) { location.hash = id.slice(5); location.reload(); return; }
+      await filled(doc, [d], `${a.template.definition.title} — ${a.request_code}`);
+    } catch (e) { doc.innerHTML = `<p class="state state-error">${esc((e as Error).message)}</p>`; }
+    return;
+  }
+  if (id.startsWith('contract=')) {
+    try {
+      const c = await rpc('get_contract', { id: id.slice(9) });
+      await filled(doc, [fromContract(c, c.year_level)], `${c.title} — ${c.resident}`);
+    } catch (e) { doc.innerHTML = `<p class="state state-error">${esc((e as Error).message)}</p>`; }
+    return;
+  }
+  if (id.startsWith('sub=')) {
+    try {
+      const subs = await rpc<any[]>('list_submissions', {});
+      const s = subs.find((x) => x.id === id.slice(4));
+      if (!s) throw new Error('Submission not found.');
+      const def = (await rpc('get_template', { code: s.template_code })).definition;
+      await filled(doc, [fromSubmission(s, def, s.year_level)], def.title);
+    } catch (e) { doc.innerHTML = `<p class="state state-error">${esc((e as Error).message)}</p>`; }
+    return;
+  }
   if (id.startsWith('portfolio=')) { try { await portfolio(doc, id.slice(10)); } catch (e) { doc.innerHTML = `<p class="state state-error">${esc((e as Error).message)}</p>`; } return; }
   try {
     const a = await rpc('get_assessment', { id });

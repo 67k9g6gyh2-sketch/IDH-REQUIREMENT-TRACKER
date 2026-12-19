@@ -20,6 +20,28 @@
 | `tests/sql/20_modules.sql` | 49 / 49 checks passed |
 | `tests/e2e/vertical_slice.py` | 15 / 15 checks passed |
 | `tests/e2e/modules.py` | 8 / 8 checks passed |
+| `tests/e2e/print_forms.py` | 37 / 37 checks passed |
+
+### Print on the original form
+
+Signed records of Forms 3, 4, 5, 6, 7 (one mandatory procedure, one desirable skill), 9, 10 and 11, and an ER learning
+contract, were printed to real PDFs with Chromium. pdfplumber then checked each PDF:
+
+* **Pages:** each PDF has exactly the source form's pages at the source page size (letter, 8.5×13 and 8.5×14).
+* **Positions:** each checked value sits inside the box measured from the source PDF. Examples:
+  * Mini-CEX 8.00 in domain 1's overall-score cell and 7.50 in domain 4's;
+  * CbD and Form 4 totals 8.00;
+  * DOPS step and general-assessment scores in their own procedure's column;
+  * Form 11 ticks in the Consistently and Not observed columns;
+  * contract counts "4 · X" and "3 ✓" and "⊗" in the tally and certified columns.
+* **Phone:** the filled form fits a 390-px-wide screen and shows the Print / Save as PDF button.
+
+### CI on GitHub (real Supabase stack)
+
+The first CI run on `main` started a real local Supabase stack, applied all migrations and the demo seed (GoTrue's own
+`auth.users` and `auth.identities` tables), and passed all 93 database checks. The TypeScript build passed.
+The browser suites did not run: Playwright 1.52 does not support the newest Ubuntu runner image. CI now pins
+`ubuntu-24.04` and the current Playwright release.
 
 ### SQL suites
 
@@ -116,8 +138,7 @@ No uncaught JavaScript errors occurred in either browser suite.
 
 ## Not run here (gaps)
 
-* **Real Supabase API.** PostgREST and GoTrue were emulated locally. The same browser suites are wired to run against
-  `supabase start` in CI (`.github/workflows/ci.yml`), but CI has not run yet because the repository does not exist.
+* **Browser suites against the real Supabase API:** wired into CI; see the latest run on GitHub (`ci-results` branch).
 * **Edge Function `admin-invite`** and the email invitation flow: not executed (no Deno or hosted project here).
 * **Real iPhone Safari:** only emulated (Chromium with an iPhone viewport and user agent).
 * **No dedicated tests** for Forms 3, 4, 9 and 10, the failed-save recovery path, request expiry, ATO section scoping,

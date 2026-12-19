@@ -177,7 +177,8 @@ export async function item(ctx: Ctx, id: string) {
         ${a.can.resident_edit ? `<button class="btn btn-primary" data-act="edit">Correct and resend</button>` : ''}
         ${a.can.cancel ? `<button class="btn btn-ghost" data-act="cancel">Cancel request</button>` : ''}
         ${a.status === 'declined' && a.resident.id === ctx.me.person.id ? `<a class="btn btn-primary" href="#/r/request?template=${esc(a.template_code)}">Choose another evaluator</a>` : ''}
-        <a class="btn btn-ghost" href="print.html#${esc(a.id)}" target="_blank" rel="noopener">Print</a>
+        ${a.versions.length ? `<a class="btn ${a.next_actor === 'resident' ? 'btn-ghost' : 'btn-primary'}" href="print.html#form=${esc(a.id)}" target="_blank" rel="noopener">PDF on the original form</a>
+        <a class="btn btn-ghost" href="print.html#${esc(a.id)}" target="_blank" rel="noopener">Summary print</a>` : ''}
       </div>
     </section>
     ${v ? `<section class="card"><h3>Signed record — version ${v.version}</h3><p class="muted">Signed ${fmtDateTime(v.signed_at)}${v.correction_reason ? ` · correction: “${esc(v.correction_reason)}”` : ''}</p>

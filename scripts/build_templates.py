@@ -257,9 +257,16 @@ def form07():
                "Able to perform the procedure without causing undue discomfort or complications to the patient.",
                "Show proper handling of specimens and waste material",
                "Give adequate advice to the patient on post-procedure care and instruction on possible complications."]
+    general_head = "A. General assessment for DOPS (applicable for all the procedural skills)."
+    general_mand = list(generic)
+    general_mand[5] = "Follow each step and proper sequence of the procedure. (see below)."
     skills = []
     for i, p in enumerate(procedures):
         p["skill_name"] = mandatory_names[i]
+        for it in p["items"]:
+            it["group"] = "Steps and proper sequence for each procedure: " + p["title"]
+        p["items"] = [{"key": f"G{n}", "text": g, "scale": "s10", "group": general_head} for n, g in enumerate(general_mand, start=1)] + p["items"]
+        p["general_items_source_page"] = 11
         skills.append(p)
     for i, d in enumerate(desirable, start=1):
         skills.append({"key": f"D{i}", "title": d, "skill_name": d, "category": "desirable",
@@ -296,7 +303,9 @@ def form07():
                   "and has no PD Set-up. Ten are used here, following Form 7; confirm.",
                   "The form does not print how 'a score of 7 or better' is derived from the step scores. The qualifying "
                   "rule is a separate proposed setting (rules.json) awaiting Training Officer confirmation.",
-                  "Desirable skills share the generic 10-item 'Assessment for procedural skills' page."],
+                  "Desirable skills share the generic 10-item 'Assessment for procedural skills' page (p. 10).",
+                  "Page 11 'A. General assessment for DOPS' (10 items, one column per mandatory skill) is included for each mandatory "
+                  "skill (keys G1–G10) and is treated as required like the steps; confirm."],
     }
 
 

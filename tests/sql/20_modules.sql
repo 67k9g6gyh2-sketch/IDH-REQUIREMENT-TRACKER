@@ -3,16 +3,19 @@
 set role authenticated;
 
 -- ================================================================ DOPS (res3, evaluated by the Training Officer)
+-- every mandatory attempt also scores the 10 general-assessment items (Form 7 p. 11), here all 8
+create or replace function pg_temp.g(p_resp jsonb) returns jsonb language sql as $$
+  select jsonb_set(p_resp, '{scores}', (p_resp->'scores') || (select jsonb_object_agg('M1.G' || n, 8) from generate_series(1, 10) n)) $$;
 select t.claims('to@demo.idh.test');
 select (public.start_evaluation(jsonb_build_object('resident_id', t.pid('res3@demo.idh.test'), 'template_code', 'F07-DOPS',
         'skill_key', 'M1', 'evaluation_type', 'summative', 'client_token', gen_random_uuid())))->>'id' as d1 \gset
 select t.fails(format($$select public.sign_assessment(jsonb_build_object('id', %L, 'row_version', %s, 'attest', true, 'responses',
-  '{"evaluation_type":"summative","assistance":"without_assist","scores":{"M1.1":8,"M1.2":8,"M1.3":8,"M1.4":8,"M1.5":8,"M1.6":8,"M1.7":8,"M1.8":8}}'::jsonb))$$,
+  pg_temp.g('{"evaluation_type":"summative","assistance":"without_assist","scores":{"M1.1":8,"M1.2":8,"M1.3":8,"M1.4":8,"M1.5":8,"M1.6":8,"M1.7":8,"M1.8":8}}'::jsonb)))$$,
   :'d1', t.rv(:'d1')), 'PT409', 'summative DOPS is refused before the four teaching steps');
 select public.record_dops_teaching(jsonb_build_object('resident_id', t.pid('res3@demo.idh.test'), 'skill_key', 'M1', 'step', s)) from generate_series(1, 4) s \g /dev/null
 -- a missed step: allowed to sign, recorded as incomplete, never credited, repeat indicated
 select (public.sign_assessment(jsonb_build_object('id', :'d1', 'row_version', t.rv(:'d1'), 'attest', true, 'responses',
-  '{"evaluation_type":"summative","assistance":"without_assist","scores":{"M1.1":8,"M1.2":8,"M1.3":8,"M1.4":8,"M1.5":8,"M1.6":8,"M1.7":8}}'::jsonb)))->'computed' as dc \gset
+  pg_temp.g('{"evaluation_type":"summative","assistance":"without_assist","scores":{"M1.1":8,"M1.2":8,"M1.3":8,"M1.4":8,"M1.5":8,"M1.6":8,"M1.7":8}}'::jsonb))))->'computed' as dc \gset
 select t.ok((:'dc'::jsonb)->>'step_missed' = 'true' and (:'dc'::jsonb)->'missed_steps' = '["M1.8"]', 'a missed step is detected (M1.8)');
 select t.claims('res3@demo.idh.test');
 select public.acknowledge(jsonb_build_object('id', :'d1', 'row_version', t.rv(:'d1'))) \g /dev/null
@@ -23,16 +26,16 @@ select t.claims('to@demo.idh.test');
 select (public.start_evaluation(jsonb_build_object('resident_id', t.pid('res3@demo.idh.test'), 'template_code', 'F07-DOPS',
         'skill_key', 'M1', 'client_token', gen_random_uuid())))->>'id' as d2 \gset
 select public.sign_assessment(jsonb_build_object('id', :'d2', 'row_version', t.rv(:'d2'), 'attest', true, 'responses',
-  '{"evaluation_type":"summative","assistance":"with_assist","scores":{"M1.1":9,"M1.2":9,"M1.3":9,"M1.4":9,"M1.5":9,"M1.6":9,"M1.7":9,"M1.8":9}}'::jsonb)) \g /dev/null
+  pg_temp.g('{"evaluation_type":"summative","assistance":"with_assist","scores":{"M1.1":9,"M1.2":9,"M1.3":9,"M1.4":9,"M1.5":9,"M1.6":9,"M1.7":9,"M1.8":9}}'::jsonb))) \g /dev/null
 -- qualifying: unassisted, every step >= 7
 select (public.start_evaluation(jsonb_build_object('resident_id', t.pid('res3@demo.idh.test'), 'template_code', 'F07-DOPS',
         'skill_key', 'M1', 'client_token', gen_random_uuid())))->>'id' as d3 \gset
 select public.sign_assessment(jsonb_build_object('id', :'d3', 'row_version', t.rv(:'d3'), 'attest', true, 'responses',
-  '{"evaluation_type":"summative","assistance":"without_assist","scores":{"M1.1":7,"M1.2":8,"M1.3":9,"M1.4":7,"M1.5":8,"M1.6":7,"M1.7":8,"M1.8":7}}'::jsonb)) \g /dev/null
+  pg_temp.g('{"evaluation_type":"summative","assistance":"without_assist","scores":{"M1.1":7,"M1.2":8,"M1.3":9,"M1.4":7,"M1.5":8,"M1.6":7,"M1.7":8,"M1.8":7}}'::jsonb))) \g /dev/null
 select (public.start_evaluation(jsonb_build_object('resident_id', t.pid('res3@demo.idh.test'), 'template_code', 'F07-DOPS',
         'skill_key', 'M1', 'client_token', gen_random_uuid())))->>'id' as d4 \gset
 select public.sign_assessment(jsonb_build_object('id', :'d4', 'row_version', t.rv(:'d4'), 'attest', true, 'responses',
-  '{"evaluation_type":"summative","assistance":"without_assist","scores":{"M1.1":9,"M1.2":9,"M1.3":9,"M1.4":9,"M1.5":9,"M1.6":9,"M1.7":9,"M1.8":9}}'::jsonb)) \g /dev/null
+  pg_temp.g('{"evaluation_type":"summative","assistance":"without_assist","scores":{"M1.1":9,"M1.2":9,"M1.3":9,"M1.4":9,"M1.5":9,"M1.6":9,"M1.7":9,"M1.8":9}}'::jsonb))) \g /dev/null
 select t.claims('res3@demo.idh.test');
 select public.acknowledge(jsonb_build_object('id', x, 'row_version', t.rv(x))) from unnest(array[:'d2', :'d3', :'d4']::uuid[]) x \g /dev/null
 select t.ok((select not credited from app.assessments where id = :'d2'), 'mandatory skill done with assistance earns no credit');

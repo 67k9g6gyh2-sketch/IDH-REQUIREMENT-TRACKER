@@ -13,6 +13,7 @@ assessments, learning contracts, multi-source feedback and the department requir
 | Reflection (Form 11), self-assessment (Form 9) | Built; reflection tested end to end |
 | Resident MSF (Form 8), faculty MSF (Form 18, section E rule) | Built and tested (confidentiality, minimum group size, N/A handling) |
 | 20 learning contracts (Form 13), reported vs certified counts | Built and tested (Cardiology example) |
+| **PDF on the original form**: signed records printed on the actual PCP/IDH form pages (scores, circles, ticks, feedback, sign-offs) | Built and tested for Forms 3, 4, 5, 6, 7, 9, 10, 11 and all 20 learning contracts |
 | Small Group Discussion (Form 12), conferences, exam-result screens, Annex A mapping, rotation summaries | **Not built** — see [docs/COVERAGE.md](docs/COVERAGE.md) |
 
 Full matrix: [docs/COVERAGE.md](docs/COVERAGE.md) · what was actually tested: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
@@ -45,6 +46,20 @@ tests/                    SQL tests (tests/sql), browser tests (tests/e2e), loca
 docs/                     coverage matrix, test report
 ```
 
+## PDF on the original form
+
+Once a record is signed, the resident (and anyone else allowed to see it) can tap **PDF on the original form**. The page
+shows the real form — the source PDF page as the background — with the signed values placed where the paper form has
+them: scores in the Score column, the chosen number circled (Forms 3 and 9), ticks in the observation columns, the
+Formative/Summative box ticked, feedback in its space, and the electronic sign-offs on the signature lines. **Print / Save
+as PDF** produces the PDF (on iPhone: Print → Share → Save to Files). Positions were measured from the PDFs by
+`scripts/build_print_layouts.py` (output in `web/forms/`). Long feedback that does not fit its space continues on an
+attached page; scores, names and sign-offs are never cut. Each page carries a small footer with the record number and
+"unofficial copy". The resident's printable portfolio uses the same forms.
+
+MSF (Forms 8 and 18) is never printed per respondent, by design. Form 12 is not built, and Forms 2 and 14 are reference
+only.
+
 ## Demo accounts (fictional — demo databases only)
 
 Password for all: `Demo-Portfolio-2027!`
@@ -76,8 +91,9 @@ and `/rest/v1/rpc/*` calls the way PostgREST does: every call runs as role `auth
 the real RLS and function checks apply. Its tokens are local placeholders, so use it for testing only. CI runs the same
 browser tests against a real local Supabase stack.
 
-Browser tests (with the dev server running on a fresh demo DB): `python3 -I tests/e2e/vertical_slice.py http://127.0.0.1:8787`
-and `python3 -I tests/e2e/modules.py http://127.0.0.1:8787`.
+Browser tests (with the dev server running on a fresh demo DB): `python3 -I tests/e2e/vertical_slice.py http://127.0.0.1:8787`,
+`python3 -I tests/e2e/print_forms.py http://127.0.0.1:8787 "<psql options>"` and `python3 -I tests/e2e/modules.py http://127.0.0.1:8787`.
+To rebuild the form backgrounds and positions, put the source PDFs in `sources/pdf/` and run `python3 -I scripts/build_print_layouts.py .`.
 
 ## Deploy (GitHub Pages + Supabase)
 

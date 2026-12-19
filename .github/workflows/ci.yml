@@ -20,7 +20,7 @@ defaults:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Playwright's Chromium does not support the newest runner image yet
     timeout-minutes: 40
     permissions:
       contents: write   # only to publish results to the ci-results branch
@@ -52,9 +52,12 @@ jobs:
           printf "window.PORTFOLIO_CONFIG = { supabaseUrl: '%s', anonKey: '%s', demo: true };\n" "$API_URL" "$ANON_KEY" > web/config.js
           (python3 -m http.server 3000 --bind 127.0.0.1 --directory web > ci-logs/static-server.log 2>&1 &)
           for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:3000/ && break; sleep 1; done
-          pip install --quiet playwright==1.52.0
+          pip install --quiet playwright
           python -m playwright install --with-deps chromium > ci-logs/playwright-install.log 2>&1
+          sudo apt-get install -y -qq poppler-utils postgresql-client > /dev/null
+          pip install --quiet pdfplumber==0.11.4
           python tests/e2e/vertical_slice.py http://127.0.0.1:3000 2>&1 | tee ci-logs/e2e-vertical.log
+          PGPASSWORD=postgres python tests/e2e/print_forms.py http://127.0.0.1:3000 "-h 127.0.0.1 -p 54322 -U postgres -d postgres" 2>&1 | tee ci-logs/e2e-print.log
           python tests/e2e/modules.py http://127.0.0.1:3000 2>&1 | tee ci-logs/e2e-modules.log
 
       - name: Publish logs and screenshots to the ci-results branch

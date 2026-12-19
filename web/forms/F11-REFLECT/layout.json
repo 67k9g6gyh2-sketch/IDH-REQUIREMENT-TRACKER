@@ -1,0 +1,321 @@
+{
+"template": "F11-REFLECT",
+"source_file": "PCP_OBE_Form_11_CBTP_Reflection_RTP-ACC_2020.pdf",
+"pages": [
+{
+"img": "p1.png",
+"w": 612.0,
+"h": 792.0,
+"src_page": 1,
+"when": null
+}
+],
+"fields": [
+{
+"t": "text",
+"k": "meta.resident",
+"p": 0,
+"b": [
+70.9,
+92.5,
+287.3,
+106.5
+],
+"fs": 9.5,
+"al": "left",
+"ml": 1
+},
+{
+"t": "text",
+"k": "meta.year_level",
+"p": 0,
+"b": [
+351.9,
+92.5,
+413.0,
+106.5
+],
+"fs": 9.5,
+"al": "left",
+"ml": 1
+},
+{
+"t": "text",
+"k": "meta.date",
+"p": 0,
+"b": [
+442.2,
+92.5,
+575,
+106.5
+],
+"fs": 9.5,
+"al": "left",
+"ml": 1
+},
+{
+"t": "check",
+"k": "choice:C.I",
+"v": "CONSISTENTLY observed",
+"p": 0,
+"b": [
+361.5,
+278.4,
+437.0,
+292.8
+]
+},
+{
+"t": "check",
+"k": "choice:C.I",
+"v": "OCCASIONALLY observed",
+"p": 0,
+"b": [
+437.0,
+278.4,
+512.6,
+292.8
+]
+},
+{
+"t": "check",
+"k": "choice:C.I",
+"v": "NOT observed",
+"p": 0,
+"b": [
+512.6,
+278.4,
+588.2,
+292.8
+]
+},
+{
+"t": "check",
+"k": "choice:C.II",
+"v": "CONSISTENTLY observed",
+"p": 0,
+"b": [
+361.5,
+292.8,
+437.0,
+307.2
+]
+},
+{
+"t": "check",
+"k": "choice:C.II",
+"v": "OCCASIONALLY observed",
+"p": 0,
+"b": [
+437.0,
+292.8,
+512.6,
+307.2
+]
+},
+{
+"t": "check",
+"k": "choice:C.II",
+"v": "NOT observed",
+"p": 0,
+"b": [
+512.6,
+292.8,
+588.2,
+307.2
+]
+},
+{
+"t": "check",
+"k": "choice:C.III",
+"v": "CONSISTENTLY observed",
+"p": 0,
+"b": [
+361.5,
+307.2,
+437.0,
+321.1
+]
+},
+{
+"t": "check",
+"k": "choice:C.III",
+"v": "OCCASIONALLY observed",
+"p": 0,
+"b": [
+437.0,
+307.2,
+512.6,
+321.1
+]
+},
+{
+"t": "check",
+"k": "choice:C.III",
+"v": "NOT observed",
+"p": 0,
+"b": [
+512.6,
+307.2,
+588.2,
+321.1
+]
+},
+{
+"t": "check",
+"k": "choice:C.IV",
+"v": "CONSISTENTLY observed",
+"p": 0,
+"b": [
+361.5,
+321.1,
+437.0,
+335.0
+]
+},
+{
+"t": "check",
+"k": "choice:C.IV",
+"v": "OCCASIONALLY observed",
+"p": 0,
+"b": [
+437.0,
+321.1,
+512.6,
+335.0
+]
+},
+{
+"t": "check",
+"k": "choice:C.IV",
+"v": "NOT observed",
+"p": 0,
+"b": [
+512.6,
+321.1,
+588.2,
+335.0
+]
+},
+{
+"t": "check",
+"k": "choice:C.V",
+"v": "CONSISTENTLY observed",
+"p": 0,
+"b": [
+361.5,
+335.0,
+437.0,
+348.1
+]
+},
+{
+"t": "check",
+"k": "choice:C.V",
+"v": "OCCASIONALLY observed",
+"p": 0,
+"b": [
+437.0,
+335.0,
+512.6,
+348.1
+]
+},
+{
+"t": "check",
+"k": "choice:C.V",
+"v": "NOT observed",
+"p": 0,
+"b": [
+512.6,
+335.0,
+588.2,
+348.1
+]
+},
+{
+"t": "text",
+"k": "text:clearly_stated",
+"p": 0,
+"b": [
+40,
+402.7,
+565,
+433.7
+],
+"fs": 8.5,
+"al": "left",
+"ml": 0
+},
+{
+"t": "text",
+"k": "text:components_described",
+"p": 0,
+"b": [
+40,
+448.8,
+565,
+479.6
+],
+"fs": 8.5,
+"al": "left",
+"ml": 0
+},
+{
+"t": "text",
+"k": "text:plans_realistic",
+"p": 0,
+"b": [
+40,
+494.6,
+565,
+545.6
+],
+"fs": 8.5,
+"al": "left",
+"ml": 0
+},
+{
+"t": "text",
+"k": "text:recommendations",
+"p": 0,
+"b": [
+40,
+560.6,
+565,
+629.1
+],
+"fs": 8.5,
+"al": "left",
+"ml": 0
+},
+{
+"t": "text",
+"k": "sig:evaluator",
+"p": 0,
+"b": [
+54.3,
+646.1,
+234.3,
+660.1
+],
+"fs": 8.5,
+"al": "left",
+"ml": 1
+},
+{
+"t": "text",
+"k": "sig:resident",
+"p": 0,
+"b": [
+380.7,
+646.1,
+560.7,
+660.1
+],
+"fs": 8.5,
+"al": "left",
+"ml": 1
+}
+]
+}
