@@ -183,6 +183,9 @@ class Handler(BaseHTTPRequestHandler):
             code = int(state[2:])
         elif state == "42501":
             code = 403 if s else 401
+        elif state == "42883" and f"public.{fn}(" in msg:
+            # like PostgREST when the API function is not in the database (e.g. migrations never applied)
+            return self.send(404, {"code": "PGRST202", "message": f"Could not find the function public.{fn}(p) in the schema cache", "details": None, "hint": None})
         elif state == "42883":
             code = 404
         elif state.startswith("22") or state.startswith("23"):

@@ -96,6 +96,17 @@ def main():
             "disable_signup": True, "external_email_enabled": True, "password_min_length": 10})
         print("auth settings: sign-up off, email provider on, site URL", site)
 
+    db.sql("notify pgrst, 'reload schema'")
+    check = db.sql("""select concat_ws(' | ',
+        'migrations recorded: ' || (select count(*) from supabase_migrations.schema_migrations),
+        'people: ' || (select count(*) from app.people),
+        'template versions: ' || (select count(*) from app.template_versions),
+        'api ready: ' || (to_regprocedure('public.whoami(jsonb)') is not null)) as v""")
+    summary = check[0].get("v") if check else ""
+    print("check:", summary)
+    if "api ready: true" not in summary:
+        raise SystemExit("The API functions are missing after the deploy.")
+
 
 if __name__ == "__main__":
     main()

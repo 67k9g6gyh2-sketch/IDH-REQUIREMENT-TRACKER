@@ -25,8 +25,8 @@ jobs:
     permissions:
       contents: write   # only to publish results to the ci-results branch
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
@@ -79,8 +79,8 @@ jobs:
     permissions:
       contents: write   # to push the built site to gh-pages
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: Build and publish the static site (hosted settings from deploy/hosted.json)
         run: |

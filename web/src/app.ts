@@ -1,5 +1,5 @@
 // Boot, routing, the app shell with the workspace (role) switcher, and the sign-in screens.
-import { rpc, signIn, signOut, currentSession, onSession, requestPasswordReset, takeSessionFromUrl, setPassword, isDemo, ApiError } from './api.js';
+import { rpc, signIn, signOut, currentSession, onSession, requestPasswordReset, takeSessionFromUrl, setPassword, isDemo, ApiError, backendStatus } from './api.js';
 import { esc, $, toast, loading, errorBox } from './dom.js';
 import * as resident from './resident.js';
 import * as evaluator from './evaluator.js';
@@ -181,6 +181,7 @@ function loginScreen() {
     <div class="login-card">
       <div class="login-brand"><span class="logo" aria-hidden="true">IM</span><div><h1>IDH IM Residency Portfolio</h1><p>Iloilo Doctors’ Hospital, Inc. · Department of Internal Medicine</p></div></div>
       ${isDemo() ? '<p class="demo-banner">Demo with fictional records. See README for demo accounts.</p>' : ''}
+      <p class="setup-banner" role="status" hidden></p>
       <form id="login" novalidate>
         <label class="field"><span class="label">Email</span><input name="email" type="email" autocomplete="username" required inputmode="email"></label>
         <label class="field"><span class="label">Password</span><span class="pw"><input name="password" type="password" autocomplete="current-password" required>
@@ -193,6 +194,14 @@ function loginScreen() {
     </div></main>`;
   const form = $('#login') as HTMLFormElement;
   const err = form.querySelector('.form-error') as HTMLElement;
+  void backendStatus().then((st) => {
+    const b = app.querySelector('.setup-banner') as HTMLElement | null;
+    if (!b || st === 'ready') return;
+    b.textContent = st === 'not_deployed'
+      ? 'This site is online, but its database has not been set up yet, so no one can sign in. Administrator: run “Deploy database” in the repository’s GitHub Actions (README → Deploy).'
+      : 'Cannot reach the database server. Check your connection, or the Supabase project may be paused.';
+    b.hidden = false;
+  });
   app.querySelector('[data-act="showpw"]')!.addEventListener('click', (e) => {
     const pw = form.elements.namedItem('password') as HTMLInputElement; const b = e.currentTarget as HTMLElement;
     const show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; b.setAttribute('aria-pressed', String(show));

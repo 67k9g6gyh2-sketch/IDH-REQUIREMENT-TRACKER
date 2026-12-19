@@ -42,6 +42,17 @@ async function http(path: string, init: RequestInit & { auth?: boolean } = {}): 
   }
 }
 
+/** Is the database behind this site set up? A missing API function (PostgREST 404) means the migrations never ran. */
+export async function backendStatus(): Promise<'ready' | 'not_deployed' | 'unreachable'> {
+  try {
+    const r = await fetch(BASE + '/rest/v1/rpc/whoami', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.anonKey }, body: JSON.stringify({ p: {} }) });
+    if (r.status !== 404) return 'ready';
+    let body: any = {};
+    try { body = await r.json(); } catch { /* not json */ }
+    return body.code === 'PGRST202' || /could not find the function/i.test(body.message || '') ? 'not_deployed' : 'ready';
+  } catch { return 'unreachable'; }
+}
+
 async function readError(r: Response): Promise<ApiError> {
   let body: any = {};
   try { body = await r.json(); } catch { /* not json */ }
