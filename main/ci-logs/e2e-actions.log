@@ -1,0 +1,11 @@
+ok demo sign-in by tapping a role; Home Screen manifest and service worker are in place
+ok a new request reaches the open app: banner and bell count, without reloading
+ok the To do list opens the request in one tap
+ok the pre-sign check lists missing feedback and jumps to the field
+ok after adding the feedback the evaluation signs
+ok one case is logged on two rows at once with an automatic case code
+ok ＋1 logs a case in one tap, and Undo takes it back
+ok the contract filters (Logged) and searches rows; the search bar stays on screen
+ok the resident is offered their own sign-off line first
+ok the supervisor certifies all pending cases from the To do list; no sign-off before the resident
+10 passed, 0 failed

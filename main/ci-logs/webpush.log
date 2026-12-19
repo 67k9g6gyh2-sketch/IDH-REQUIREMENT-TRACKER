@@ -1,0 +1,8 @@
+ok   payload decrypts per RFC 8291 with the subscriber's keys
+ok   record size header is 4096
+ok   VAPID JWT is ES256-signed by the sender's key
+ok   VAPID audience is the push service origin and expiry is within 24 h
+ok   VAPID header carries the public key
+ok   push request uses aes128gcm, a TTL and the VAPID header
+ok   the body sent to the push service decrypts to the payload
+7 passed, 0 failed

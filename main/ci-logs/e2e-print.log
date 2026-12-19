@@ -1,0 +1,40 @@
+fixtures: F03-ORAL, F04-CONF, F05-MINICEX, F06-CBD, F07-DOPS-D2, F07-DOPS-M1, F09-SELF, F10-OMT, F11-REFLECT, LC-ER
+ok F03-ORAL: PDF has exactly 1 page(s), each the source PDF's size [(612, 936)]
+ok F03-ORAL: 'kidney' printed inside the form's box for text:topic_area
+ok F03-ORAL: 'Pre-renal' printed inside the form's box for text:I.1.line1
+ok F04-CONF: PDF has exactly 1 page(s), each the source PDF's size [(612, 792)]
+ok F04-CONF: '8.00' printed inside the form's box for comp:A
+ok F04-CONF: 'Infective' printed inside the form's box for text:topic
+ok F05-MINICEX: PDF has exactly 1 page(s), each the source PDF's size [(612, 792)]
+ok F05-MINICEX: '8.00' printed inside the form's box for comp:D1
+ok F05-MINICEX: '9' printed inside the form's box for score:D1.c
+ok F05-MINICEX: '7.50' printed inside the form's box for comp:D4
+ok F05-MINICEX: 'Herrera' printed inside the form's box for meta.resident
+ok F06-CBD: PDF has exactly 1 page(s), each the source PDF's size [(612, 792)]
+ok F06-CBD: '8.00' printed inside the form's box for comp:A
+ok F06-CBD: '9' printed inside the form's box for score:A.2
+ok F07-DOPS-D2: PDF has exactly 1 page(s), each the source PDF's size [(612, 792)]
+ok F07-DOPS-D2: '7' printed inside the form's box for score:DSK.1
+ok F07-DOPS-M1: PDF has exactly 2 page(s), each the source PDF's size [(612, 792)]
+ok F07-DOPS-M1: '8' printed inside the form's box for score:M1.1
+ok F07-DOPS-M1: '8' printed inside the form's box for score:M1.G1
+ok F09-SELF: PDF has exactly 1 page(s), each the source PDF's size [(612, 936)]
+ok F09-SELF: 'reading' printed inside the form's box for text:tcf_feedback
+ok F10-OMT: PDF has exactly 1 page(s), each the source PDF's size [(612, 792)]
+ok F10-OMT: 'CAP-MR' printed inside the form's box for text:working_dx
+ok F11-REFLECT: PDF has exactly 2 page(s), each the source PDF's size [(612, 792)]
+ok F11-REFLECT: 'time-bound' printed inside the form's box for text:recommendations
+ok F11-REFLECT: '✓' printed inside the form's box for choice:C.I = CONSISTENTLY observed
+ok F11-REFLECT: '✓' printed inside the form's box for choice:C.V = NOT observed
+ok LC-ER: PDF has exactly 19 page(s), each the source PDF's size [(612, 936)]
+ok LC-ER: '4' printed inside the form's box for lc.tally:T1.1
+ok LC-ER: 'X' printed inside the form's box for lc.tally:T1.1
+ok LC-ER: '3' printed inside the form's box for lc.cert:T1.1
+ok LC-ER: '⊗' printed inside the form's box for lc.tally:T2.1
+ok LC-ER: 'Holter' printed inside the form's box for lc.goals
+ok LC-ER: 'Herrera' printed inside the form's box for meta.resident
+ok phone: the filled form fits the screen width (no sideways scrolling)
+ok phone: 'Print / Save as PDF' button is shown
+ok no uncaught JavaScript errors while printing
+
+37 passed, 0 failed

@@ -1,0 +1,17 @@
+ok login page shows show-password and reset
+ok wrong password is refused
+ok resident lands on Today with rotation and supervisor
+ok no sideways scrolling on phone (resident)
+ok one tap from the requirement prefills rotation, date, resident and year; request is sent
+ok another resident opening the URL directly gets 'not found'
+ok consultant accepts, scores four domains, autosaves (shows Saved time); 7,8,9,8 shows 8.00
+ok review summary, attestation and signature; next task offered
+ok resident sees released feedback and next step, acknowledges receipt
+ok requirements screen shows a visible denominator
+ok officer grid shows the completed Mini-CEX and drills down to the named evaluation
+ok officer assigns an evaluator to a resident from the resident sheet
+ok a person with two roles switches workspace without a second account; active role and scope shown
+ok officer grid uses cards (no wide table) on a phone
+ok no uncaught JavaScript errors
+
+15 passed, 0 failed

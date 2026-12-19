@@ -1,0 +1,6 @@
+mode: Supabase Realtime
+ok the screen says whether it is live (Realtime connected)
+ok a resident's new request appears in Recent activity without reloading
+ok a changed grid cell updates in place and is highlighted
+ok section tabs stay pinned and usable after scrolling on a phone
+4 passed, 0 failed

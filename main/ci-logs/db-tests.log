@@ -1,0 +1,205 @@
+NOTICE:  database "portfolio_test" does not exist, skipping
+psql:supabase/migrations/20261219000100_core.sql:7: NOTICE:  extension "pgcrypto" already exists, skipping
+psql:supabase/migrations/20261219000500_dashboards_admin.sql:11: NOTICE:  trigger "bind_people_on_signup" for relation "auth.users" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.assessments" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.requirements" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.resident_submissions" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.contracts" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.contract_entries" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.contract_signoffs" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.exam_results" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.dops_teaching" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.msf_campaigns" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.msf_invitations" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.msf_responses" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.rotation_assignments" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.supervision" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.resident_year_levels" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.role_assignments" does not exist, skipping
+psql:supabase/migrations/20261219001100_live.sql:234: NOTICE:  trigger "live_signal" for relation "app.notifications" does not exist, skipping
+psql:supabase/migrations/20261219001200_actions_reminders.sql:120: NOTICE:  trigger "enrich" for relation "app.notifications" does not exist, skipping
+psql:supabase/migrations/20261219001200_actions_reminders.sql:138: NOTICE:  trigger "resolve_notices" for relation "app.assessments" does not exist, skipping
+psql:supabase/migrations/20261219001200_actions_reminders.sql:150: NOTICE:  trigger "resolve_notices" for relation "app.resident_submissions" does not exist, skipping
+psql:supabase/migrations/20261219001200_actions_reminders.sql:454: NOTICE:  policy "own" for relation "app.push_subscriptions" does not exist, skipping
+psql:supabase/migrations/20261219001200_actions_reminders.sql:568: NOTICE:  trigger "kick_push" for relation "app.notifications" does not exist, skipping
+schema + seed applied to portfolio_test
+PASS 10_minicex_workflow.sql
+ok resident sees own profile and year level
+ok eligible evaluators include the rotation supervisor
+ok an unassigned consultant is not offered
+ok duplicate submission returns the existing request
+ok second open request for the same requirement and evaluator is rejected (PT409)
+ok requesting an unassigned consultant is denied (PT403)
+ok no evaluator → denied before anything is stored (PT403)
+ok resident home shows the request as waiting for the evaluator
+ok another resident cannot open the request by id (PT404)
+ok another resident cannot load the portfolio by id (PT403)
+ok direct table read returns no rows of another resident
+ok requirements of another resident are invisible
+ok direct writes to tables are refused (42501)
+ok unassigned consultant cannot open the request (PT404)
+ok unassigned consultant cannot start an evaluation (PT403)
+ok request appears in the consultant's pending queue
+ok consultant accepts
+ok Mini-CEX 7, 8, 9, 8 gives 8.0
+ok an incomplete domain stays incomplete (no score)
+ok no invented composite score
+ok resident cannot see the evaluator's draft
+ok draft table is invisible to the resident
+ok resident cannot sign the evaluator's part (PT403)
+ok stale row version (concurrent edit) is rejected (PT409)
+ok out-of-range score rejected by the server (22023)
+ok unknown item rejected by the server (22023)
+ok signing releases the feedback (release policy: on sign)
+ok domain 4: (6+6+7+6)/4 = 6.25
+ok a domain below 7 marks the attempt below MPL
+ok a signed record is locked (PT409)
+ok a signed record cannot be signed again (PT409)
+ok released feedback is visible to the resident
+ok resident is asked to acknowledge
+ok home shows one clear next action
+ok resident acknowledges receipt
+ok requirement completes only after acknowledgement
+ok reassessment is indicated after a below-MPL attempt
+ok progress shows 1 completed with a visible denominator
+ok officer grid shows Mini-CEX 1 done of 12 for the year
+ok drill-down reaches the named evaluation
+ok Training Officer reopens with a reason
+ok credit is withdrawn while the record is reopened
+ok evaluator re-signs as version 2
+ok version 1 is kept unchanged and version 2 carries the correction reason
+PASS 20_modules.sql
+ok summative DOPS is refused before the four teaching steps (PT409)
+ok a missed step is detected (M1.8)
+ok missed step → repeat indicated
+ok attempt with a missed step earns no credit
+ok mandatory skill done with assistance earns no credit
+ok unassisted summative with every step >= 7 is the qualifying result
+ok a second qualifying summative for the same skill adds no credit
+ok all four attempts are preserved
+ok DOPS history lists teaching steps and every attempt
+ok reassignment to an unassigned consultant is refused (PT403)
+ok declined request shows as unassigned to the officer
+ok officer reassigns to a newly assigned evaluator
+ok previous evaluator loses access after reassignment (PT404)
+ok new evaluator sees it pending
+ok evaluator can only select one of the proposed cases (22023)
+ok evaluator selects one proposed case
+ok CbD total of 81 divided by 10 = 8.10
+ok an empty reflection cannot be submitted (22023)
+ok reflection review takes no numerical grade (22023)
+ok reviewer marks the five components and gives feedback
+ok reviewed reflection completes its requirement
+ok the same case cannot be linked to a row twice (PT409)
+ok a resident cannot certify their own entries (PT403)
+ok Secondary hypertension: 4 reported, 3 certified, 1 read-only (shows 3/5 certified; reading is not a case)
+ok recommended minimum 5 kept as printed (not a mandatory rule)
+ok a row with no entries stays unrecorded
+ok an unassigned consultant cannot open the contract (PT404)
+ok Form 18 about Training Core: section E is not shown
+ok Form 18 about Training Core: a section E answer is rejected (22023)
+ok Form 18 about the Training Officer: section E is shown
+ok a respondent cannot answer twice (PT409)
+ok subject cannot open the report before release (PT403)
+ok raw MSF responses cannot be read directly by anyone (42501)
+ok subject cannot see who was invited
+ok fewer than 3 responses → suppressed
+ok N/A is excluded from the denominator and counted separately (A.2: mean of 4 and 2)
+ok unanswered items are counted as missing, never as zero
+ok groups that reach the minimum are shown
+ok reviewer releases with only non-identifying comments
+ok subject sees only the released summary; the identifying comment is withheld
+ok no respondent identity appears in the report
+ok a consultant cannot export registers (PT403)
+ok a resident's export contains only their own rows
+ok exports are labelled unofficial drafts
+ok account administrator sees no evaluations
+ok account administrator cannot open the department grid (PT403)
+ok nobody can grant themselves a role (PT403)
+ok the Training Officer cannot create account administrators (PT403)
+ok a template with open review flags cannot be published (PT409)
+PASS 30_live.sql
+ok the listen policy installs where Realtime exists
+ok dates follow the department time zone (Asia/Manila)
+ok grid columns follow the program order (Mini-CEX, CbD, …), not the alphabet
+ok rules still unresolved (DOPS, short exam) are listed, not silently missing
+ok the grid states when it was generated and which day "today" is
+ok every cell counts required-so-far and completed correctly
+ok work completed ahead of its window shows as done so far (no more 0/0 next to 1/n for the year)
+ok completed so far never exceeds required so far
+ok Training Officer sees recent activity with who did what
+ok activity carries no notes, reasons, scores, feedback or case references
+ok activity is newest first
+ok Training Core sees activity of their assigned residents only
+ok a resident cannot open the activity feed (PT403)
+ok the account administrator cannot open the activity feed (PT403)
+ok a new request signals the department topic
+ok a new request signals the evaluator personally (queue and bell update live)
+ok a new request signals the resident personally
+ok signals carry no record content (no codes, status, scores or titles)
+ok every signal is sent on a private channel
+ok one signal per topic and kind in a transaction (no duplicates)
+ok a bulk change of 100+ rows sends one signal per resident and topic, not one per row
+ok the respondent's own survey list is signalled
+ok an MSF response sends no signal to the person being rated
+ok a write still succeeds when the live channel fails
+ok Training Officer may listen to the department topic
+ok Training Core may listen to the department topic
+ok a resident may not listen to the department topic
+ok a consultant may not listen to the department topic
+ok the account administrator may not listen to the department topic
+ok a person may listen to their own topic
+ok a person may not listen to someone else's topic
+ok even the Training Officer may not listen to a resident's own topic
+PASS 40_actions_reminders.sql
+ok the request notice names the resident and the form
+ok the evaluator's to-do list has "respond" for the request
+ok the unread count includes the request notice
+ok accepting resolves the request notice (no longer unread)
+ok after accepting, the to-do becomes "finish and sign"
+ok the resident is told feedback is ready, with the form and the evaluator
+ok the resident's to-do list has "acknowledge"
+ok acknowledging clears the to-do and resolves the notice
+ok notices never carry scores or outcomes
+ok a request unanswered for two days produces a reminder
+ok the evaluator's reminder says what is waiting
+ok at most one reminder per person, kind and day
+ok no reminders during quiet hours (after 20:00 Manila)
+ok no reminders before 07:00 Manila
+ok the reminder repeats the next day while the request is still unanswered
+ok the Training Officer gets a digest of requests waiting more than 3 days
+ok once nothing is left to answer, the reminder stops counting as unread
+ok a declined request asks the resident to choose another evaluator
+ok a request past its grace period expires on the nightly run
+ok the resident is told the request expired
+ok the evaluator's request notice is resolved by the expiry
+ok a device registers for alerts
+ok a signed-in user cannot claim the push queue (42501)
+ok the dispatcher needs the shared secret (PT403)
+ok a new notice is claimed for the registered device with title, link and badge count
+ok push payloads carry only title, body, link, tag and badge
+ok a notice is pushed once
+ok notices of people without a device are marked handled
+ok a device the push service reports gone (410) is switched off
+ok the sign-in page health check works without signing in
+ok one case logged to two rows at once with a generated case code
+ok the next blank case gets the next code
+ok a row that already has the case is skipped, the others are logged
+ok a case code with spaces (like a name) is refused (22023)
+ok a future date is refused (22023)
+ok an unknown row is refused (22023)
+ok read-only marks carry no case code
+ok the contract shows entries, distinct cases and the next suggested code
+ok the rotation supervisor is told once a day that cases were logged
+ok the supervisor's to-do list counts the cases to certify
+ok certify all pending entries in one step
+ok nothing left to certify clears the to-do
+ok the consultant is not asked to sign before the resident
+ok the final discussion cannot be signed before the initial one (PT409)
+ok the resident sees their own line as signable and on the to-do list
+ok after the resident signs, the consultant is notified and asked to sign
+ok an unfinished "Evaluate now" draft stays on the evaluator's to-do list
+ok the resident cannot discard the evaluator's draft (PT409)
+ok the evaluator can discard their unsigned draft and it leaves the to-do list
+ok a signed evaluation cannot be discarded (PT409)
+ok resident progress counts required-so-far like the officer grid

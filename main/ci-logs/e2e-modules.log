@@ -1,0 +1,10 @@
+ok resident writes a reflection (autosaved) and submits it to a reviewer
+ok Training Core reviewer ticks the five components (no grade) and signs
+ok resident reads the reviewer's feedback and acknowledges
+ok resident logs an encountered case and a read-only entry; reading is not counted
+ok assigned consultant certifies the entry (reported vs certified shown)
+ok Training Officer sets up Form 18 about a Training Core member with an independent reviewer
+ok respondent answers Form 18 (section E hidden for Training Core; N/A allowed; not called anonymous)
+ok no uncaught JavaScript errors
+
+8 passed, 0 failed
