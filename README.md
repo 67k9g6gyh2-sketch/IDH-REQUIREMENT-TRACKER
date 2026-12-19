@@ -105,7 +105,7 @@ To rebuild the form backgrounds and positions, put the source PDFs in `sources/p
 
    Logs and screenshots go to the `ci-results` branch.
 2. **Supabase project** (region Singapore, `ap-southeast-1`). In Authentication settings:
-   * turn **off** public sign-ups;
+   * turn **off** "Allow new users to sign up" but keep the **Email** provider enabled (sign-in and invitations use it);
    * set the Site URL to the Pages address;
    * add `<pages address>#/set-password` as a redirect URL.
 3. **Repository settings → Secrets and variables → Actions:**
