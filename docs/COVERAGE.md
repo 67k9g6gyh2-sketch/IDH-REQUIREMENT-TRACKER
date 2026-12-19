@@ -73,3 +73,20 @@ Status as of 19 Dec 2026, from the code in this repository and the tests in [TES
 | Manila time zone for all date logic | **Built, tested** | Database, `authenticated` and `anon` roles set to Asia/Manila. |
 | Section tabs pinned on phones | **Built, tested** | The header scrolls away; the tabs stay at the top. |
 
+## Notifications, reminders and contract logging (added 19 Dec 2026)
+
+| Item | Status | Notes |
+|---|---|---|
+| To do list per person (bell count, Home Screen badge, Today/queue cards, `#/todo`) | **Built, tested** | Computed from the records; empties itself. |
+| Notices name who and what; resolve themselves | **Built, tested** | e.g. "Dr. Ana Dela Cruz requests a Mini-CEX"; answered/acknowledged items stop counting as unread. |
+| In-app banner when a notice arrives | **Built, tested** | Via Realtime (CI) or the 30-second fallback. |
+| Push alerts (Web Push), Home Screen app (manifest, icons, service worker) | **Built, tested up to the push service** | Encryption/VAPID verified against the RFCs; hosted pipeline proven; real-device delivery to be confirmed by the user. iPhone needs Add to Home Screen (iOS 16.4+). |
+| Daily reminders (08:00, 13:00 Manila), quiet hours, Training Officer escalation | **Built, tested** | Thresholds in `reminder_policy` are **proposed**. |
+| Nightly request expiry | **Built, tested** | Was never run before; now scheduled; the resident is notified. |
+| Email notifications | **Missing** | Needs custom SMTP or an email API key. |
+| Contract: ＋1, one case on several rows, auto case codes, Undo, search and filters, progress | **Built, tested** | |
+| Contract: certify all, per-entry certify, certifier notified | **Built, tested** | |
+| Contract: sign-off lines only for the right person, in order; final opens in the last week | **Built, tested** | |
+| Evaluation: pre-sign check (missing feedback, evaluation type, case selection) | **Built, tested** | |
+| Evaluation: discard an unsigned "Evaluate now" draft | **Built, tested** | |
+
