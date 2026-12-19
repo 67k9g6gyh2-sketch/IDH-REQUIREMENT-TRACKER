@@ -1,0 +1,162 @@
+{
+ "template_code": "F04-CONF",
+ "form_no": "04",
+ "printed_label": "PCP OBE-CBTP RTP-ACC Form # 4 2019",
+ "title": "ASSESSMENT TOOL FOR GRAND ROUNDS / CASE MANAGEMENT CONFERENCE / M & M)",
+ "kind": "assessment",
+ "source_file": "PCP_OBE_Form_04_CBTP_GR_CMC_M0M_RTP-ACC_2020.pdf",
+ "edition": "2020",
+ "pages": 1,
+ "header_fields": [
+  {
+   "key": "resident_name",
+   "label": "NAME:",
+   "type": "auto_resident"
+  },
+  {
+   "key": "year_level",
+   "label": "YEARLEVEL:",
+   "type": "auto_year_level"
+  },
+  {
+   "key": "date",
+   "label": "Date:",
+   "type": "date",
+   "required": true
+  },
+  {
+   "key": "topic",
+   "label": "TOPIC:",
+   "type": "text",
+   "required": true
+  },
+  {
+   "key": "evaluation_type",
+   "label": "Evaluation",
+   "type": "choice",
+   "options": [
+    "Formative Evaluation",
+    "Summative Evaluation"
+   ],
+   "required": true
+  }
+ ],
+ "instructions": [
+  "Guidelines for the conduct of Grand Rounds / Case Management Conference / M&M: (see source page 1, sections A–H)",
+  "Instruction: Assess the resident for each of the categories utilizing the rating scale below. Provide ample feedback that will help the resident identify his strengths and improve on his weaknesses."
+ ],
+ "scales": {
+  "s10": {
+   "min": 1,
+   "max": 10,
+   "anchors": [
+    {
+     "from": 1,
+     "to": 4,
+     "label": "UNSATISFACTORY"
+    },
+    {
+     "from": 5,
+     "to": 7,
+     "label": "SATISFACTORY"
+    },
+    {
+     "from": 8,
+     "to": 10,
+     "label": "EXCELLENT"
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "key": "A",
+   "title": "",
+   "items": [
+    {
+     "key": "1",
+     "text": "Clear objectives which attainable for the allotted time of 1 hour.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "Concise medical history. Uses a concept map to correlate medical history and pertinent PE, progress, pathophysiology, diagnosis and DDx.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Logical impression and other DDx.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Correlated management plans with the concept map.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Clear rationale on what were done well, what were missed or lapses in the actual management.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Well-defined comparison of actual management with CPGs and other recommendations (recent journals).",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Comprehensive summary with take home messages.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Pleasant slides / not crowded / adequate illustrations.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Accurate responses to questions.",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Confident / articulate / expresses himself well.",
+     "scale": "s10"
+    }
+   ],
+   "item_fields": [
+    {
+     "key": "feedback",
+     "label": "Feedback",
+     "type": "text"
+    }
+   ],
+   "scoring": {
+    "method": "sum_divided",
+    "divisor": 10,
+    "label": "Total Score (Divide by 10)",
+    "requires_all_items": true
+   }
+  }
+ ],
+ "fields": [
+  {
+   "key": "overall_feedback",
+   "label": "Over-all Feedbacks:",
+   "type": "text",
+   "required": true
+  }
+ ],
+ "signatures": [
+  {
+   "role": "evaluator",
+   "label": "Evaluator: Name and Signature (Date)"
+  }
+ ],
+ "guidelines_verbatim_page": 1,
+ "flags": [
+  "Only the evaluator signs this form (no resident signature line)."
+ ],
+ "version": 1,
+ "review_status": "needs_review"
+}

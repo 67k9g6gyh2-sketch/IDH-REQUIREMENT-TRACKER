@@ -1,0 +1,3161 @@
+{
+ "template_code": "LC-WARDS",
+ "form_no": "13",
+ "title": "Learning Contract — Wards",
+ "area": "Wards",
+ "scope": "general",
+ "edition": "2020",
+ "source_file": "PCP_OBE_Form_13_LC_WARDS_2020.pdf",
+ "printed_form_label": "PCP OBE-CBTP RTP-ACC Form # 13 2019",
+ "pages": 5,
+ "signoffs": [
+  {
+   "stage": "initial",
+   "date_label": "Date of initial discussion of this learning contract",
+   "signers": [
+    "Rotator",
+    "Consultant in Charge",
+    "Section Chief"
+   ]
+  },
+  {
+   "stage": "final",
+   "date_label": "Date of final discussion / assessment / feedback / completion of learning contract",
+   "signers": [
+    "Rotator",
+    "Consultant in Charge",
+    "Section Chief"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "type": "text",
+   "page": 1,
+   "text": "PCP OBE-CBTP IN INTERNAL MEDICINE"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "LEARNING CONTRACT: WARDS"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Institution: ILOILO DOCTORS’ HOSPITAL"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Name of Resident: __________________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Inclusive dates of rotation: ____________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Section Chief: ______________________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Section Training Officer: ______________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "I. Expected general outcome of rotation: After rotation in the wards during YL I, the medical resident is expected to acquire the"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "competences specific for their terminal competencies."
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "GENERAL INTERNAL MEDICINE"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "A. Assess and manage common problems in General Internal Medicine:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Common Problems under General IM",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Fever",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.1"
+    },
+    {
+     "no": "2",
+     "label": "Body weakness / easy fatigability",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.2"
+    },
+    {
+     "no": "3",
+     "label": "Pain",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.3"
+    },
+    {
+     "no": "4",
+     "label": "Headache",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.4"
+    },
+    {
+     "no": "5",
+     "label": "Weight loss",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.5"
+    },
+    {
+     "no": "6",
+     "label": "Dyspnea",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.6"
+    },
+    {
+     "no": "7",
+     "label": "Cough",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.7"
+    },
+    {
+     "no": "8",
+     "label": "Edema",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.8"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "8. EdBe.m aE xplain the indications and steps of basic diagno1s0ti c tests and procedures, interpr et and correlate"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "results with the patient’s condition:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Diagnostic Tests and Procedures",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "CBC / Peripheral Smear / Reticulocyte count",
+     "recommended_min": 50,
+     "raw_min": "50",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.1"
+    },
+    {
+     "no": "",
+     "label": "RBC indices / CRP / ESR / Blood Cell",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T2.2"
+    },
+    {
+     "no": "",
+     "label": "Morphology",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T2.3"
+    },
+    {
+     "no": "2",
+     "label": "Lipid profile / Serum Creatinine / eGFR / Uric",
+     "recommended_min": 50,
+     "raw_min": "50",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.4"
+    },
+    {
+     "no": "",
+     "label": "acid / Electrolytes / FBS / RBS / CBG / OGTT / 2",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T2.5"
+    },
+    {
+     "no": "",
+     "label": "hour - Post Glucose BS / HbA1C",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T2.6"
+    },
+    {
+     "no": "3",
+     "label": "Liver function tests",
+     "recommended_min": 50,
+     "raw_min": "50",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.7"
+    },
+    {
+     "no": "4",
+     "label": "Bleeding time / Pro-time / PTT",
+     "recommended_min": 30,
+     "raw_min": "30",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.8"
+    },
+    {
+     "no": "5",
+     "label": "Thyroid function tests",
+     "recommended_min": 30,
+     "raw_min": "30",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.9"
+    },
+    {
+     "no": "6",
+     "label": "Arterial Blood Gases / Pulse Oxymeter",
+     "recommended_min": 50,
+     "raw_min": "50",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.10"
+    },
+    {
+     "no": "7",
+     "label": "Urinalysis / Micral test / Urine protein: creatinine",
+     "recommended_min": 50,
+     "raw_min": "50",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.11"
+    },
+    {
+     "no": "",
+     "label": "ratio / 24 -hour urine protein determination",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T2.12"
+    },
+    {
+     "no": "8",
+     "label": "Fecalysis / Stool Microscopy for Parasites",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.13"
+    },
+    {
+     "no": "9",
+     "label": "Gram Stain / AFB Smear / Cytology / Culture",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.14"
+    },
+    {
+     "no": "",
+     "label": "and Sensitivity Tests - Sputum / Urine / Other",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T2.15"
+    },
+    {
+     "no": "",
+     "label": "Body fluids",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T2.16"
+    },
+    {
+     "no": "10",
+     "label": "X - rays: Chest / Plain abdomen / Bones",
+     "recommended_min": 50,
+     "raw_min": "50",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.17"
+    },
+    {
+     "no": "11",
+     "label": "Ultrasound - Abdomen, thyroid, breast, chest",
+     "recommended_min": 30,
+     "raw_min": "30",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.18"
+    },
+    {
+     "no": "12",
+     "label": "ECG",
+     "recommended_min": 100,
+     "raw_min": "100",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.19"
+    },
+    {
+     "no": "13",
+     "label": "CT Scan - Brain / Chest / Abdomen",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.20"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "13. CTC .S cUann d- eBrrsatina n/ dC ahnesdt a/ pApbldyo pmriennc iples of Nutrition in he2a0lt h and com mon medical conditi ons:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Nutrition",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "General Principles of Nutrition",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.1"
+    },
+    {
+     "no": "2",
+     "label": "Nutrition in Disease Prevention",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [
+      "label_stitched_from_cells"
+     ],
+     "key": "T3.2"
+    },
+    {
+     "no": "3",
+     "label": "Nutrition in Different Disease States / Situations",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.3"
+    },
+    {
+     "no": "3.1",
+     "label": "Intensive Care Units",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.4"
+    },
+    {
+     "no": "3.2",
+     "label": "Perioperative Patients",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.5"
+    },
+    {
+     "no": "3.3",
+     "label": "Renal Disease",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.6"
+    },
+    {
+     "no": "3.4",
+     "label": "Gastrointestinal Diseases",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.7"
+    },
+    {
+     "no": "3.4",
+     "label": "1. Cirrhosis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [
+      "label_stitched_from_cells"
+     ],
+     "key": "T3.8"
+    },
+    {
+     "no": "3.4",
+     "label": "2. Malabsorption syndromes",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.9"
+    },
+    {
+     "no": "3.4",
+     "label": "3. Pancreatitis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.10"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "3.4.3. Pancreatitis 1"
+  },
+  {
+   "type": "case_table",
+   "page": 2,
+   "columns": [
+    "Nutrition",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "3.5",
+     "label": "Metabolic Syndrome",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.1"
+    },
+    {
+     "no": "3.6",
+     "label": "Elderly",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.2"
+    },
+    {
+     "no": "3.7",
+     "label": "Cancer",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.3"
+    },
+    {
+     "no": "4",
+     "label": "Comprehensive Nutritional Assessment",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.4"
+    },
+    {
+     "no": "5",
+     "label": "Nutritional Care Plan",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.5"
+    },
+    {
+     "no": "6",
+     "label": "Counseling and Education",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.6"
+    },
+    {
+     "no": "7",
+     "label": "Monitoring Effectiveness of Interventions",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.7"
+    }
+   ],
+   "continuation": true
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "7. AsMseosnsit ocroinmgm Eoffenc mtiveedniecsasl porf oInbtleermvesn itnio nTso xicology and Poiso ning"
+  },
+  {
+   "type": "case_table",
+   "page": 2,
+   "columns": [
+    "Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Changes in sensorium",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.1"
+    },
+    {
+     "no": "2",
+     "label": "Seizures/convulsions",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.2"
+    },
+    {
+     "no": "3",
+     "label": "Dyspnea",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.3"
+    },
+    {
+     "no": "4",
+     "label": "Dysphagia",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.4"
+    },
+    {
+     "no": "5",
+     "label": "Chest pain",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.5"
+    },
+    {
+     "no": "6",
+     "label": "Vomiting",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.6"
+    },
+    {
+     "no": "7",
+     "label": "Abdominal pain",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.7"
+    },
+    {
+     "no": "8",
+     "label": "Palpitations",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.8"
+    },
+    {
+     "no": "9",
+     "label": "Skin discoloration",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.9"
+    },
+    {
+     "no": "10",
+     "label": "Dizziness",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.10"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "10. AsDseizszsin ceossm mon medical problems in Cardiovascular / Circ1u latory Syst em:"
+  },
+  {
+   "type": "case_table",
+   "page": 2,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Dyspnea",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.1"
+    },
+    {
+     "no": "2",
+     "label": "Edema",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.2"
+    },
+    {
+     "no": "3",
+     "label": "Hypertension",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [
+      "label_stitched_from_cells"
+     ],
+     "key": "T6.3"
+    },
+    {
+     "no": "4",
+     "label": "Syncope",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.4"
+    },
+    {
+     "no": "5",
+     "label": "Palpitations Palpitations",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [
+      "label_stitched_from_cells"
+     ],
+     "key": "T6.5"
+    },
+    {
+     "no": "6",
+     "label": "Chest pain",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.6"
+    },
+    {
+     "no": "7",
+     "label": "Claudication",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [
+      "label_stitched_from_cells"
+     ],
+     "key": "T6.7"
+    },
+    {
+     "no": "8",
+     "label": "Cough",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.8"
+    },
+    {
+     "no": "9",
+     "label": "Hypotension",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [
+      "label_stitched_from_cells"
+     ],
+     "key": "T6.9"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "9. Hypotension 20"
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "Assess common medical problems in Digestive System:"
+  },
+  {
+   "type": "case_table",
+   "page": 2,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Dysphagia",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.1"
+    },
+    {
+     "no": "2",
+     "label": "Odynophagial",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.2"
+    },
+    {
+     "no": "3",
+     "label": "Heartburn",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.3"
+    },
+    {
+     "no": "4",
+     "label": "Acid regurgitation",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.4"
+    },
+    {
+     "no": "5",
+     "label": "Abdominal pain",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.5"
+    },
+    {
+     "no": "6",
+     "label": "Nausea",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.6"
+    },
+    {
+     "no": "7",
+     "label": "Vomiting",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.7"
+    },
+    {
+     "no": "8",
+     "label": "Bloating",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.8"
+    },
+    {
+     "no": "9",
+     "label": "Hematemasis",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.9"
+    },
+    {
+     "no": "10",
+     "label": "Melena",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.10"
+    },
+    {
+     "no": "11",
+     "label": "Hematochecia",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.11"
+    },
+    {
+     "no": "12",
+     "label": "Diarrhea",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.12"
+    },
+    {
+     "no": "13",
+     "label": "Constipation / Obstipation",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.13"
+    },
+    {
+     "no": "14",
+     "label": "Jaundice",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.14"
+    },
+    {
+     "no": "15",
+     "label": "Ascites",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.15"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "15. Ascites 5"
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "Assess common medical problems in Endocrine System:"
+  },
+  {
+   "type": "case_table",
+   "page": 2,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Weight changes",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T8.1"
+    },
+    {
+     "no": "2",
+     "label": "Growth disturbances",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T8.2"
+    },
+    {
+     "no": "3",
+     "label": "Menstrual abnormalities",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T8.3"
+    },
+    {
+     "no": "4",
+     "label": "Galactorrhea",
+     "recommended_min": null,
+     "raw_min": "0-1",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T8.4"
+    },
+    {
+     "no": "5",
+     "label": "Loss of libido",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T8.5"
+    },
+    {
+     "no": "6",
+     "label": "Polyuria",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T8.6"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "6. Polyuria 5"
+  },
+  {
+   "type": "case_table",
+   "page": 3,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "7",
+     "label": "Polydipsia",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.1"
+    },
+    {
+     "no": "8",
+     "label": "Energy loss,",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.2"
+    },
+    {
+     "no": "9",
+     "label": "Hypercortisolism",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.3"
+    },
+    {
+     "no": "10",
+     "label": "Labile hypertension",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.4"
+    },
+    {
+     "no": "11",
+     "label": "Poor wound healing",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.5"
+    }
+   ],
+   "continuation": true
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "Poor wound healing 5"
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "Assess common medical problems in Hematopoietic / Lymphoid System:"
+  },
+  {
+   "type": "case_table",
+   "page": 3,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Pallor",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T10.1"
+    },
+    {
+     "no": "2",
+     "label": "Bleeding Disorders",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T10.2"
+    },
+    {
+     "no": "3",
+     "label": "Abnormal CBC",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T10.3"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "3. Abnormal CBC 5"
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "Assess common medical problems in Immune System and Allergy:"
+  },
+  {
+   "type": "case_table",
+   "page": 3,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Rashes",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T11.1"
+    },
+    {
+     "no": "2",
+     "label": "Difficulty of breathing",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T11.2"
+    },
+    {
+     "no": "3",
+     "label": "Fever",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T11.3"
+    },
+    {
+     "no": "4",
+     "label": "Repeated Infections",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T11.4"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "Repeated Infections 5"
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "Assess common medical problems in Infectious Diseases:"
+  },
+  {
+   "type": "case_table",
+   "page": 3,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Fever",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T12.1"
+    },
+    {
+     "no": "2",
+     "label": "Chills",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T12.2"
+    },
+    {
+     "no": "3",
+     "label": "Abscesses",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T12.3"
+    },
+    {
+     "no": "4",
+     "label": "Inflammation",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T12.4"
+    },
+    {
+     "no": "5",
+     "label": "Rashes",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T12.5"
+    },
+    {
+     "no": "6",
+     "label": "Anorexia",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T12.6"
+    },
+    {
+     "no": "7",
+     "label": "Weight loss",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T12.7"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "Weight loss 10"
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "Assess common medical problems in Integumentary System:"
+  },
+  {
+   "type": "case_table",
+   "page": 3,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Different Skin lesions and pruritus",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T13.1"
+    },
+    {
+     "no": "2",
+     "label": "Pruritus",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T13.2"
+    },
+    {
+     "no": "3",
+     "label": "Dysesthesias",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T13.3"
+    },
+    {
+     "no": "4",
+     "label": "Purpura",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T13.4"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "4. Purpura 5"
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "Assess common medical problems in Musculo / Skeletal System:"
+  },
+  {
+   "type": "case_table",
+   "page": 3,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Joint and back pains",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T14.1"
+    },
+    {
+     "no": "2",
+     "label": "Bone and joint deformities",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T14.2"
+    },
+    {
+     "no": "3",
+     "label": "Undiagnosed systemic diseases",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T14.3"
+    },
+    {
+     "no": "4",
+     "label": "Abnormal Rheumatology related serologic tests.",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T14.4"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "4. Abnormal Rheumatology related serologic tests. 2"
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "Assess common medical problems in Nervous System:"
+  },
+  {
+   "type": "case_table",
+   "page": 3,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Headache",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.1"
+    },
+    {
+     "no": "2",
+     "label": "Syncope",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.2"
+    },
+    {
+     "no": "3",
+     "label": "Dizziness",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.3"
+    },
+    {
+     "no": "4",
+     "label": "Vertigo",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.4"
+    },
+    {
+     "no": "5",
+     "label": "Weakness",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.5"
+    },
+    {
+     "no": "6",
+     "label": "Paralysis",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.6"
+    },
+    {
+     "no": "7",
+     "label": "Tingling sensation, numbness",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.7"
+    },
+    {
+     "no": "8",
+     "label": "Sensory loss",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.8"
+    },
+    {
+     "no": "9",
+     "label": "Aphasia",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.9"
+    },
+    {
+     "no": "10",
+     "label": "Memory loss",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.10"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "Memory loss 10"
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "Assess common medical problems in Oncology:"
+  },
+  {
+   "type": "case_table",
+   "page": 4,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Weight loss",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.1"
+    },
+    {
+     "no": "2",
+     "label": "Lump or mass",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.2"
+    },
+    {
+     "no": "3",
+     "label": "Anorexia",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.3"
+    },
+    {
+     "no": "4",
+     "label": "Bruises",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.4"
+    },
+    {
+     "no": "5",
+     "label": "Pallor",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.5"
+    },
+    {
+     "no": "6",
+     "label": "Weakness",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.6"
+    },
+    {
+     "no": "7",
+     "label": "Fever",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.7"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "7. Fever 20"
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "Assess common medical problems in Respiratory System:"
+  },
+  {
+   "type": "case_table",
+   "page": 4,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Dyspnea",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T17.1"
+    },
+    {
+     "no": "2",
+     "label": "Cough/sputum production",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T17.2"
+    },
+    {
+     "no": "3",
+     "label": "Hemoptysis",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T17.3"
+    },
+    {
+     "no": "4",
+     "label": "Clubbing",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T17.4"
+    },
+    {
+     "no": "5",
+     "label": "Hypoventilation",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T17.5"
+    },
+    {
+     "no": "6",
+     "label": "Abnormal chest radiographic findings",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T17.6"
+    },
+    {
+     "no": "7",
+     "label": "Abnormal breath sounds.",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T17.7"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "Abnormal breath sounds. 20"
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "Assess common medical problems in Urinary System:"
+  },
+  {
+   "type": "case_table",
+   "page": 4,
+   "columns": [
+    "Common Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct by (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Dysuria",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.1"
+    },
+    {
+     "no": "2",
+     "label": "Frequency / Urgency / Hesitancy / Dribbling",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.2"
+    },
+    {
+     "no": "3",
+     "label": "Pollakuria",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.3"
+    },
+    {
+     "no": "4",
+     "label": "Hematuria",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.4"
+    },
+    {
+     "no": "5",
+     "label": "Pyuria",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.5"
+    },
+    {
+     "no": "6",
+     "label": "Flank pains",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.6"
+    },
+    {
+     "no": "7",
+     "label": "Bubbly urine",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.7"
+    },
+    {
+     "no": "8",
+     "label": "Cloudy urine",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.8"
+    },
+    {
+     "no": "9",
+     "label": "Polyuria",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.9"
+    },
+    {
+     "no": "10",
+     "label": "Oliguria",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.10"
+    },
+    {
+     "no": "11",
+     "label": "Anuria",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.11"
+    },
+    {
+     "no": "12",
+     "label": "Hypertension",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.12"
+    },
+    {
+     "no": "13",
+     "label": "Uremic manifestations",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.13"
+    },
+    {
+     "no": "14",
+     "label": "Abnormal urinalysis",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.14"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "Abnormal urinalys is 5"
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "1. Schedule of teaching-learning activities and workplace assessment processes:"
+  },
+  {
+   "type": "table",
+   "page": 4,
+   "rows": [
+    [
+     "",
+     "Mondays",
+     "Tuesdays",
+     "",
+     "Wednesdays",
+     "Thursdays",
+     "Fridays"
+    ],
+    [
+     "1st Week",
+     "AM endorsement",
+     "AM endorsement",
+     "",
+     "AM endorsement",
+     "AM endorsement",
+     "*AM endorsement"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "Orientation",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "Discussion on how the Learning",
+     "Department of Internal Medicine",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "Contract will be accomplished",
+     "Case Conference",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "Rounds / answer referrals from",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "other areas",
+     "",
+     "Rounds / answer referrals from",
+     "Rounds / answer referrals from",
+     "Rounds / answer referrals from"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "other areas",
+     "other areas",
+     "other areas"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "RCI with consultants",
+     "RCI with consultants",
+     "",
+     "RCI with consultants",
+     "RCI with consultants",
+     "RCI with consultants"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "Layman’s Forum with relatives of",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "patients",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "PM endorsement",
+     "PM endorsement",
+     "",
+     "PM endorsement",
+     "PM endorsement",
+     "PM endorsement"
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "page": 5,
+   "rows": [
+    [
+     "2nd Week",
+     "AM endorsement",
+     "AM endorsement",
+     "",
+     "AM endorsement",
+     "AM endorsement",
+     "AM endorsement",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "Department of Internal Medicine",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "Case Conference",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "Rounds / answer referrals from",
+     "Rounds / answer referrals from",
+     "",
+     "Rounds / answer referrals from",
+     "Rounds / answer referrals from",
+     "Rounds / answer referrals from",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "other areas",
+     "other areas",
+     "",
+     "other areas",
+     "other areas",
+     "other areas",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "RCI with consultants",
+     "RCI with consultants",
+     "",
+     "RCI with consultants",
+     "RCI with consultants",
+     "RCI with consultants",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "Layman’s Forum with relatives of",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "patients",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "PM endorsement",
+     "PM endorsement",
+     "",
+     "PM endorsement",
+     "PM endorsement",
+     "PM endorsement",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "3rd Week",
+     "AM endorsement",
+     "AM endorsement",
+     "",
+     "AM endorsement",
+     "AM endorsement",
+     "AM endorsement",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "CbD and/or Mini-CEX",
+     "Department of Internal Medicine",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "Case Conference",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "Rounds / answer referrals from",
+     "",
+     "Rounds / answer referrals from",
+     "Rounds / answer referrals from",
+     "Rounds / answer referrals from",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "other areas",
+     "",
+     "other areas",
+     "other areas",
+     "other areas",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "Rounds / answer referrals from",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "other areas",
+     "RCI with consultants",
+     "",
+     "RCI with consultants",
+     "RCI with consultants",
+     "RCI with consultants",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "RCI with consultants",
+     "Layman’s Forum with relatives of",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "patients",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "PM endorsement",
+     "PM endorsement",
+     "",
+     "PM endorsement",
+     "PM endorsement",
+     "PM endorsement",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "4th Week",
+     "AM endorsement",
+     "AM endorsement",
+     "",
+     "AM endorsement",
+     "AM endorsement",
+     "AM endorsement",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "Department of Internal Medicine",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "Case Conference",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "Rounds / answer referrals from",
+     "Rounds / answer referrals from",
+     "",
+     "Rounds / answer referrals from",
+     "Rounds / answer referrals from",
+     "Rounds / answer referrals from",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "other areas",
+     "other areas",
+     "",
+     "other areas",
+     "other areas",
+     "other areas",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "RCI with consultants",
+     "RCI with consultants",
+     "",
+     "RCI with consultants",
+     "RCI with consultants",
+     "RCI with consultants",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "Layman’s Forum with relatives of",
+     "",
+     "",
+     "",
+     "",
+     "Prepare and do",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "patients",
+     "",
+     "",
+     "",
+     "",
+     "endorsement to next rotato",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "r"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "PM endorsement",
+     "PM endorsement",
+     "",
+     "PM endorsement",
+     "PM endorsement",
+     "",
+     "Completion of Learning",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Contracts",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Topics fulfilled/not fulfilled /",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "completed/not completed",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Feedback",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Filling-up of MSF/Self-",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Assessment",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Submission of documents",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "to Dept of Medicine",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "I. Additional cases, topics and procedures that the rotating resident is interested to acquire."
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "Date of initial discussion of this learning contract:_____________________"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "Signed:"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "Rotator Consultant in Charge Section Chief"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "Date of final discussion / assessment / feedback / completion of learning contract:___________"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "Signed:"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "Rotator Consultant in Charge Section Chief"
+  }
+ ],
+ "review_status": "needs_review",
+ "review_notes": [
+  "rows_without_recommended_minimum",
+  "14_rows_flagged_for_extraction_check"
+ ]
+}

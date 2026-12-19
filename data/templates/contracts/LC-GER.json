@@ -1,0 +1,453 @@
+{
+ "template_code": "LC-GER",
+ "form_no": "13",
+ "title": "Learning Contract — Geriatrics",
+ "area": "Geriatrics",
+ "scope": "general",
+ "edition": "2020",
+ "source_file": "PCP_OBE_Form_13_LC_GERIATRIC_2020.pdf",
+ "printed_form_label": "PCP OBE-CBTP RTP-ACC Form # 13 2019",
+ "pages": 1,
+ "signoffs": [
+  {
+   "stage": "initial",
+   "date_label": "Date of initial discussion of this learning contract",
+   "signers": [
+    "Rotator",
+    "Consultant in Charge",
+    "Section Chief"
+   ]
+  },
+  {
+   "stage": "final",
+   "date_label": "Date of final discussion / assessment / feedback / completion of learning contract",
+   "signers": [
+    "Rotator",
+    "Consultant in Charge",
+    "Section Chief"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "type": "text",
+   "page": 1,
+   "text": "PCP OBE-CBTP IN INTERNAL MEDICINE"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "LEARNING CONTRACT for GERIATRIC MEDICINE"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "NAME: YEAR LEVEL: Date:"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Assess common medical problems:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Functional decline",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.1"
+    },
+    {
+     "no": "2",
+     "label": "Changes in cognition",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.2"
+    },
+    {
+     "no": "3",
+     "label": "Weight loss",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.3"
+    },
+    {
+     "no": "4",
+     "label": "Mood and behavioral changes",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.4"
+    },
+    {
+     "no": "5",
+     "label": "Visual and Hearing Impairment",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.5"
+    },
+    {
+     "no": "6",
+     "label": "Chronic pain",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.6"
+    },
+    {
+     "no": "7",
+     "label": "Polypharmacy",
+     "recommended_min": 6,
+     "raw_min": "6",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.7"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Diagnose and manage common medical conditions:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Bedsores",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.1"
+    },
+    {
+     "no": "2",
+     "label": "Urinary Incontinence",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.2"
+    },
+    {
+     "no": "3",
+     "label": "Constipation",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.3"
+    },
+    {
+     "no": "4",
+     "label": "Malnutrition",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.4"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Diagnose and initiate management of common but complicated medical conditions / diseases and refer to appropriate subspecialists:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Dementia",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.1"
+    },
+    {
+     "no": "2",
+     "label": "Fall",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.2"
+    },
+    {
+     "no": "3",
+     "label": "Gait disorders",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.3"
+    },
+    {
+     "no": "4",
+     "label": "Syncope",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.4"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Diagnose and manage common emergency conditions:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Delirium",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T4.1"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Diagnose and initiate management of common but complicated emergency conditions and refer to appropriate subspecialists:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Fracture",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.1"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Explain the indications and steps of common diagnostic tools, interpret and correlate results with the patient’s condition:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Activity of Daily Living/ IADL",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.1"
+    },
+    {
+     "no": "2",
+     "label": "Mini Mental States Examination",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.2"
+    },
+    {
+     "no": "3",
+     "label": "Geriatric Depression Scale",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.3"
+    },
+    {
+     "no": "4",
+     "label": "Get up and Go Test",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.4"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Perform common diagnostic tools:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Comprehensive Geriatric Assessment",
+     "recommended_min": 6,
+     "raw_min": "6",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.1"
+    },
+    {
+     "no": "2",
+     "label": "Confusion Assessment Method for Delirium",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.2"
+    },
+    {
+     "no": "3",
+     "label": "Medication reconciliation",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.3"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Assist Subspecialist in conducting specialize dialogue with patient and/or relatives"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Family conference",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T8.1"
+    },
+    {
+     "no": "2",
+     "label": "Patient’s Advanced directives",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T8.2"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Additional cases, topics and procedures that the rotating resident is interested to acquire."
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Date of initial discussion of this learning contract: _____________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Rotator Consultant in Charge Section Chief"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Date of final discussion / assessment / feedback / completion of learning contract: ___________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Rotator Consultant in Charge Section Chief"
+  }
+ ],
+ "review_status": "extracted_unverified",
+ "review_notes": []
+}

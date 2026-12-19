@@ -1,0 +1,126 @@
+{
+ "template_code": "F11-REFLECT",
+ "form_no": "11",
+ "printed_label": "PCP OBE-CBTP RTP-ACC Form # 8 2019",
+ "title": "REFLECTION PAPER",
+ "kind": "reflection",
+ "source_file": "PCP_OBE_Form_11_CBTP_Reflection_RTP-ACC_2020.pdf",
+ "edition": "2020",
+ "pages": 1,
+ "header_fields": [
+  {
+   "key": "resident_name",
+   "label": "NAME:",
+   "type": "auto_resident"
+  },
+  {
+   "key": "year_level",
+   "label": "YEARLEVEL:",
+   "type": "auto_year_level"
+  },
+  {
+   "key": "date",
+   "label": "Date:",
+   "type": "date",
+   "required": true
+  }
+ ],
+ "instructions": [
+  "What is ‘reflection’? Reflection is the process of analyzing, questioning, and reframing an experience in order to make an assessment of it for the purposes of learning (reflective learning) and/or to improve practice (reflective practice)",
+  "Why is reflection important? 1. Thinking about your learning and writing things down helps to clarify your thoughts and emotions. 2. Reflection helps you to focus on your development as an effective independent learner, and on the strategies you use to work towards this. 3. Reflection helps you to identify your learning needs and how you can meet these needs. 4. Your notes will become a record of your progress throughout your study. 5. Reflection is a way of learning, not a method of assessment.",
+  "Instructions: Read the ‘reflection paper’ of the medical resident. Assess whether the (5) ‘Components of a Good Critical Reflection are included in the paper. Put a ‘tick’ on the corresponding column. Then provide feedback."
+ ],
+ "resident_guide": [
+  "Links the past, present and future experience.",
+  "Integrates cognitive and emotional experience.",
+  "Considers the experience from multiple perspectives.",
+  "States the lesson learned from the experience.",
+  "Plan for future learning or behavior."
+ ],
+ "resident_guide_source": "PCP OBE Manual Rev 1.0 (Dec 2021), p. 49, 'Components of a Reflection Paper'",
+ "scales": {
+  "obs3": {
+   "choices": [
+    "CONSISTENTLY observed",
+    "OCCASIONALLY observed",
+    "NOT observed"
+   ]
+  }
+ },
+ "sections": [
+  {
+   "key": "C",
+   "title": "COMPONENTS",
+   "items": [
+    {
+     "key": "I",
+     "text": "Links the past, present, and future experience.",
+     "scale": "obs3"
+    },
+    {
+     "key": "II",
+     "text": "Integrates cognitive and emotional experience.",
+     "scale": "obs3"
+    },
+    {
+     "key": "III",
+     "text": "Considers the experience from multiple perspectives.",
+     "scale": "obs3"
+    },
+    {
+     "key": "IV",
+     "text": "States explicitly the lessons learned from the experience.",
+     "scale": "obs3"
+    },
+    {
+     "key": "V",
+     "text": "Plans for future learning or behavior.",
+     "scale": "obs3"
+    }
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "key": "clearly_stated",
+   "label": "Were the experience and thoughts clearly stated?",
+   "type": "text"
+  },
+  {
+   "key": "components_described",
+   "label": "Which of the components listed are well described? Which components are missing?",
+   "type": "text"
+  },
+  {
+   "key": "plans_realistic",
+   "label": "Are the plans for future behavior realistic, achievable, and timebound?",
+   "type": "text"
+  },
+  {
+   "key": "recommendations",
+   "label": "Recommendations:",
+   "type": "text"
+  }
+ ],
+ "scoring": {
+  "method": "none",
+  "note": "No numerical grade."
+ },
+ "signatures": [
+  {
+   "role": "evaluator",
+   "label": "Evaluator’s Name/Signature/Date"
+  },
+  {
+   "role": "resident",
+   "label": "Resident’s name/ Signature/ Date",
+   "kind": "acknowledgement"
+  }
+ ],
+ "flags": [
+  "Printed form number is #8 (file name 11); kept distinct from resident MSF (#8) and SGD (file 12).",
+  "The paper itself has no printed layout; the resident writes it in the app, guided by the manual's five components."
+ ],
+ "version": 1,
+ "review_status": "needs_review"
+}

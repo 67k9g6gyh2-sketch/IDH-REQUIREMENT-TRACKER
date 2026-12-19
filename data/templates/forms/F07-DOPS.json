@@ -1,0 +1,1292 @@
+{
+ "template_code": "F07-DOPS",
+ "form_no": "07",
+ "printed_label": "PCP OBE-CBTP RTP-ACC Form # 7 2019",
+ "title": "ASSESSMENT TOOL FOR DIRECT OBSERVATION OF PROCEDURAL SKILLS (DOPS)",
+ "kind": "dops",
+ "source_file": "PCP_OBE_Form_07_CBTP_DOPS_RTP-ACC_2020a.pdf",
+ "edition": "2020a",
+ "pages": 11,
+ "header_fields": [
+  {
+   "key": "resident_name",
+   "label": "NAME:",
+   "type": "auto_resident"
+  },
+  {
+   "key": "year_level",
+   "label": "YEARLEVEL:",
+   "type": "auto_year_level"
+  },
+  {
+   "key": "date",
+   "label": "Date:",
+   "type": "date",
+   "required": true
+  },
+  {
+   "key": "evaluation_type",
+   "label": "Evaluation",
+   "type": "choice",
+   "options": [
+    "Formative Evaluation",
+    "Summative Evaluation"
+   ],
+   "required": true
+  }
+ ],
+ "instructions": [
+  "There are two (2) categories of procedural skills that the medical residents have to acquire and be assessed.",
+  "a. Mandatory skills (must be able to do competently without assist with a score of ‘satisfactory’)",
+  "b. Desirable skills (has 2 levels of competencies: able to do competently with or without assist with a score of ‘satisfactory’)",
+  "Four-step approach to teaching procedures: This approach allows residents to learn both the cognitive and psychomotor steps in performing a procedure. The teacher must explain the resident’s and teacher’s role in performing the procedure. An informed consent must be obtained from the patient.",
+  "The resident can only undertake the summative assessment after undergoing the four-step approach to teaching procedures (as describe above).",
+  "It is preferable that summative assessment for all the procedural skills be done early during the training, preferably YL I and II.",
+  "Only one (1) summative assessment with a score of 7 or better is recorded in the Workplace Performance Assessment tool. The four-step approach to teaching procedures will serve as the formative assessment.",
+  "Instruction: Assess the resident for each of the steps for DOPS utilizing the rating scale below. Provide ample feedback. No step must be missed. MPL for each step is 5-7 or ‘satisfactory’. If for any reason a step is missed, then the assessment must be repeated."
+ ],
+ "teaching_steps": [
+  {
+   "key": "1",
+   "text": "First step: Break down the procedure into its component parts: i. Indications and contraindications for the procedure. ii. Necessary equipment / instruments / consumables. iii. Proper preparation and positioning of the patient. iv. Individual steps of the actual procedure."
+  },
+  {
+   "key": "2",
+   "text": "Second step: The teacher demonstrates the procedure to the resident slowly – talking through each step."
+  },
+  {
+   "key": "3",
+   "text": "Third step: The teacher performs the procedure, but the resident will talk through each part of the procedure."
+  },
+  {
+   "key": "4",
+   "text": "Fourth step: The resident actually perform the procedure, talking through each step that he is taking."
+  }
+ ],
+ "assistance_levels": [
+  {
+   "key": "without_assist",
+   "label": "Done satisfactorily without assist"
+  },
+  {
+   "key": "with_assist",
+   "label": "Done with assist"
+  }
+ ],
+ "scales": {
+  "s10": {
+   "min": 1,
+   "max": 10,
+   "anchors": [
+    {
+     "from": 1,
+     "to": 4,
+     "label": "UNSATISFACTORY"
+    },
+    {
+     "from": 5,
+     "to": 7,
+     "label": "SATISFACTORY"
+    },
+    {
+     "from": 8,
+     "to": 10,
+     "label": "EXCELLENT"
+    }
+   ]
+  }
+ },
+ "skills": [
+  {
+   "key": "M1",
+   "title": "Nasogastric tube insertion",
+   "category": "mandatory",
+   "items": [
+    {
+     "key": "1",
+     "text": "List and prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "Place patient in a supine position with head slightly flex at 30-45°",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Estimate the length of the tube to be inserted. Do this by measuring the nasogastric tube from the tip of the nose to the earlobe and then to the xiphisternum",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Lubricate the tip of the nasogastric tube.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Insert the NGT through either nostril – warn the patient prior to insertion.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Gently advance the NGT through the nasopharynx. Ask the patient to swallow while inserting the tube. DO NOT force the NGT. If the patient is becoming distressed or gagging, pause to allow the patient to relax. Continue to advance the NGT down the esophagus.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Check the desired placement of the NGT by insufflating air through the tube using asepto-syringe. Detect for gastric bubbling.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Secure NGT placement using a plaster.",
+     "scale": "s10"
+    }
+   ],
+   "skill_name": "NGT insertion"
+  },
+  {
+   "key": "M2",
+   "title": "Foley catheter insertion",
+   "category": "mandatory",
+   "items": [
+    {
+     "key": "1",
+     "text": "List and prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "Position patient properly:\n2.1 Female catheterization: The female urethra is short compared to the male urethra. It is located above the vagina in the pelvis. Ask the patient lie down on his or her back with the buttocks at the edge of the examination table. Elevate and support the legs by stirrups or placing them in a frog- legged position for adequate exposure of the urethra. Finally, separate the labia to expose the urethra.\n2.2 Male catheterization: The male urethra is long compared to the female urethra. Ask the patient to lie down or do the frog-legged position. Retract the foreskin to its maximal level if present.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Clean the urethra and the surrounding areas with cotton-ball dipped in antiseptic solution. Beginning at the urethra, the cleansing is performed in a circular motion, moving outward to the surrounding areas.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Insert the lubricated Foley catheter into the bladder through the urethra.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Inflate the balloon slowly once the catheter is passed through the bladder with 10 cc water in a syringe. Inflating the balloon should not be painful.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Observe for the flow of urine through the catheter and into the sterile drainage bag.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Withdraw the catheter gently from the urethra until resistance is met.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Secure the catheter to the patient’s thigh with a wide tape. Creating a gutter to elevate the catheter from the thigh may increase the patient’s comfort.",
+     "scale": "s10"
+    }
+   ],
+   "skill_name": "Foley catheter insertion"
+  },
+  {
+   "key": "M3",
+   "title": "Technique for getting ECG tracing",
+   "category": "mandatory",
+   "items": [
+    {
+     "key": "1",
+     "text": "List and prepare all necessary equipment / instruments / consumables: hand sanitizer, ECG machine, 10 sticky pads for attaching the electrodes, wipes / wet cotton, razor (optional).",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "Identify the patient for ECG; Ask patient to lie down",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Prepare skin appropriately for the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Position the electrodes correctly: (Chest and Limb leads)\na. Limb Leads:\ni. RL – Anywhere above the right ankle and below the torso\nii. RA – Anywhere between the right shoulder and the wrist\niii. LL – Anywhere above the left ankle and below the torso\niv. LA – Anywhere between the left shoulder and the wrist\nb. Chest Leads :\ni. V1 – Fourth intercostal space at the right sternal border\nii. V2 – Fourth intercostal space at the left sternal border\niii. V3 – Halfway between leads V2 and V4\niv. V4 – Fifth intercostal space in the midclavicular line\nv. V5 – Left anterior axillary line on the same horizontalplane as V4\nvi. V6 – Left midaxillary line on the same horizontal plane as V4 and V5",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Record the ECG according to standard guidelines.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Review the quality of the tracings and respond appropriately.",
+     "scale": "s10"
+    }
+   ],
+   "skill_name": "Technique for getting ECG tracing"
+  },
+  {
+   "key": "M4",
+   "title": "Arterial puncture for ABG",
+   "category": "mandatory",
+   "items": [
+    {
+     "key": "1",
+     "text": "List and prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals: sterile/ Non- sterile gloves, antiseptic skin solution; heparinized 3ml ABG syringe with a gauge 22-25 gauge needle and syringe cap; 2x2 sterile gauze; adhesive bandage, plastic hazard bag, sharp object container; Lidocaine (if the patient requests it)",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "Select appropriate site: Radial artery, brachial artery, femoral artery, dorsalis pedis.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Palpate the artery with one or two fingers while holding the needle in the other hand.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Puncture the artery with the needle at 30-45° angle and draws approximately 2-3 ml of bright red blood.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Remove the needle and immediate apply pressure to the area thereafter.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Ensure hemostasis. Apply longer duration of pressure for at least 5 minutes if necessary.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Discard hazardous wastes.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Monitor for post procedure complications such as discoloration, pain, bleeding and loss of movement of the affected limb.",
+     "scale": "s10"
+    }
+   ],
+   "skill_name": "Arterial puncture for ABG"
+  },
+  {
+   "key": "M5",
+   "title": "Abdominal paracentesis",
+   "category": "mandatory",
+   "items": [
+    {
+     "key": "1",
+     "text": "List and prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "Asks patient to empty the bladder and position the patient. Midline and lateral approaches can be used for paracentesis, with the left-lateral technique more commonly employed. The left-lateral approach avoids air-filled bowel that usually floats in the ascitic fluid. The patient is placed in the supine position and slightly rotated to the side of the procedure to further minimize the risk of perforation during paracentesis. Because the cecum is relatively fixed on the right side, the left-lateral approach is most commonly used.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Prepare the skin with povidone iodine or chlorhexidine solution and allow it to dry.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Administer anesthesia: 1% Lidocaine.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Insert the needle usually 2-3 cm below the umbilicus.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Aspirate fluid as you advance the needle",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Remove the introducer needle; attach the stopcock and connect the tubing to the 1L bottle.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Collect fluid and send to laboratory for analysis.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Secure needle in place while draining fluid.",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "After draining fluid, gently remove catheter and apply pressure to the wound.",
+     "scale": "s10"
+    },
+    {
+     "key": "11",
+     "text": "Ask the patient to lie down flat on bed and monitor vital signs for four hours.",
+     "scale": "s10"
+    }
+   ],
+   "skill_name": "Abdominal paracentesis"
+  },
+  {
+   "key": "M6",
+   "title": "Thoracentesis",
+   "category": "mandatory",
+   "items": [
+    {
+     "key": "1",
+     "text": "List and prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "Place patient in sitting position with arms and head supported on a bedside adjustable table.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Confirm extent of pleural effusion by chest percussion; chest x-ray and/or ultrasound.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Select thoracentesis site in an interspace below the point of dullness to percussion in the mid-posterior line or mid-axillary line.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Mark insertion point and prepare area with skin cleansing agent.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Administer local anesthetic agent (lidocaine 1%) over insertion point. Insert needle over the top of the rib to avoid intercostals nerves and blood vessels. As the needle is inserted aspirate back on syringe to check for pleural fluid. Once fluid returns, note depth of the needle to give approximate depth for insertion of thoracentesis needle.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Switch to a large bore needle (g16-19) and attach to a 3-way stopcock and place a 30-50 ml syringe on one port of the stopcock.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Insert the needle along the upper border of the rib while aspirating and advance it into the effusion.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Insert the catheter (or plastic cover) over the needle into the pleural space when fluid is aspirated, and withdraw the needle, leaving the catheter (or plastic cover) in the pleural space. While preparing to insert the catheter, cover the needle opening during inspirationt o prevent entry of air intot he pleural space.",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Withdraw fluid for testing and place in appropriate bottles.",
+     "scale": "s10"
+    },
+    {
+     "key": "11",
+     "text": "Monitor patient’s symptoms and VS. Stop if with chest pain, dyspnea , cough and hypotension. Do not drain more than 1500 ml.",
+     "scale": "s10"
+    },
+    {
+     "key": "12",
+     "text": "Remove catheter while patient is holding breath.",
+     "scale": "s10"
+    },
+    {
+     "key": "13",
+     "text": "Apply sterile dressing to insertion site.",
+     "scale": "s10"
+    },
+    {
+     "key": "14",
+     "text": "Give post thoracentesis instructions.",
+     "scale": "s10"
+    }
+   ],
+   "skill_name": "Thoracentesis"
+  },
+  {
+   "key": "M7",
+   "title": "Endotracheal intubation",
+   "category": "mandatory",
+   "items": [
+    {
+     "key": "1",
+     "text": "List and prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "Check equipment and check endotracheal cuff for leaks.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Insert stylet into endotracheal tube.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Attach blade to battery base and assess light function. Have back-up blades of different type and sizes available.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Preoxygenate with 100% O2 using ambu-bag.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "If necessary administer appropriate sedatives or opioids.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Have an assistant apply cricoid pressure.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Assess for ability to mask ventilate.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "If appropriate administer appropriate neuromuscular blockade and assess for clinical effect.",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Grasp the laryngoscope in the left hand.",
+     "scale": "s10"
+    },
+    {
+     "key": "11",
+     "text": "Open the patient’s mouth with the cross-finger technique.",
+     "scale": "s10"
+    },
+    {
+     "key": "12",
+     "text": "Insert slowly the blade into the right side of the patient’s mouth using it to push the tongue to the left. Advance the blade inward and midline toward the base of the tongue.",
+     "scale": "s10"
+    },
+    {
+     "key": "13",
+     "text": "Place the tip of the curved blade in front of the epiglottis in the valecula. Place the tip of the straight blade under the epiglottis. Apply pressure caudally and upward with the handle at a 45° angle to the bed.",
+     "scale": "s10"
+    },
+    {
+     "key": "14",
+     "text": "Lift the handle until the vocal cords are visualized ensuring that the blade or handle is not levered against the incisors.",
+     "scale": "s10"
+    },
+    {
+     "key": "15",
+     "text": "Grasp the ETT tube with stylet inserted in the right hand.",
+     "scale": "s10"
+    },
+    {
+     "key": "16",
+     "text": "Insert gently the ETT along the right side of the mouth under direct visualization of the vocal cords until the cuff is no longer visible.",
+     "scale": "s10"
+    },
+    {
+     "key": "17",
+     "text": "Hold firmly the ETT in place, withdraw the blade, remove the stylet, and inflate the ETT cuff with 5-10ml of air.",
+     "scale": "s10"
+    },
+    {
+     "key": "18",
+     "text": "Assess for proper placement of ETT by end tidal CO2 waveform, fogging in ETT, bilateral breath sounds, symmetric chest movement, and absence of breath sounds over the epigastrium, as well as return to baseline vital signs.",
+     "scale": "s10"
+    },
+    {
+     "key": "19",
+     "text": "Deflate the cuff and remove the ETT if assessment indicates that the ETT is not placed in the trachea. Resume mask ventilation with 100% O2. Consult with ICU fellow or anesthesia staff on strategy to re-attempt intubation.",
+     "scale": "s10"
+    },
+    {
+     "key": "20",
+     "text": "Deflate the cuff and withdraw the ETT 1-2cm and evaluate for correct placement if breath sounds are absent on the left. Palpate the suprasternal notch feeling for the ETT cuff.",
+     "scale": "s10"
+    },
+    {
+     "key": "21",
+     "text": "Attach and secure the ETT with tape or appropriate device.",
+     "scale": "s10"
+    },
+    {
+     "key": "22",
+     "text": "Attach the ETT to the mechanical ventilator.",
+     "scale": "s10"
+    },
+    {
+     "key": "23",
+     "text": "Order and review ‘stat’ portable chest x-ray to evaluate the location of the tip of the ETT.",
+     "scale": "s10"
+    },
+    {
+     "key": "24",
+     "text": "Order and review arterial blood gas 30 minutes post intubation.",
+     "scale": "s10"
+    }
+   ],
+   "skill_name": "Endotracheal intubation"
+  },
+  {
+   "key": "M8",
+   "title": "Setting of Mechanical Ventilator (volume-controlled)",
+   "category": "mandatory",
+   "items": [
+    {
+     "key": "1",
+     "text": "List and prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "Check patient’s level of consciousness.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Check patient’s spontaneous respiratory rate and breathing pattern.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Check patient’s breath sounds.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Note endotracheal or tracheostomy tube size and position and ensure patency.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Determine mode of ventilation.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Set tidal volume.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Set ventilator frequency or back-up rate.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Set peak flow rate (if ventilator does not have option to set peak flow rate, determine the I:E ratio).",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Set FiO2.",
+     "scale": "s10"
+    },
+    {
+     "key": "11",
+     "text": "Set PEEP.",
+     "scale": "s10"
+    },
+    {
+     "key": "12",
+     "text": "Hook patient to the mechanical ventilator (attach ventilator tubing to the ET or tracheostomy).",
+     "scale": "s10"
+    },
+    {
+     "key": "13",
+     "text": "Check if adequate tidal volume is delivered.",
+     "scale": "s10"
+    },
+    {
+     "key": "14",
+     "text": "Check peak airway pressures if acceptable.",
+     "scale": "s10"
+    },
+    {
+     "key": "15",
+     "text": "Set pressure support level (if applicable).",
+     "scale": "s10"
+    },
+    {
+     "key": "16",
+     "text": "Set waveform (if applicable).",
+     "scale": "s10"
+    },
+    {
+     "key": "17",
+     "text": "Set sensitivity threshold (if applicable).",
+     "scale": "s10"
+    },
+    {
+     "key": "18",
+     "text": "Activation of high pressure and low pressure alarms (volume, pressure, rate).",
+     "scale": "s10"
+    },
+    {
+     "key": "19",
+     "text": "Check for any patient-ventilator asynchrony.",
+     "scale": "s10"
+    },
+    {
+     "key": "20",
+     "text": "Get arterial blood gas 30 minutes to 1 hour after hooking to the mechanical ventilator.",
+     "scale": "s10"
+    },
+    {
+     "key": "21",
+     "text": "Interpret the arterial blood gas and compute for the desired oxygenation.",
+     "scale": "s10"
+    },
+    {
+     "key": "22",
+     "text": "Adjust tidal volume, back-up rate, FiO2 and PEEP based on arterial blood gas post-hooking to MV.",
+     "scale": "s10"
+    }
+   ],
+   "skill_name": "Setting up of Mechanical ventilator"
+  },
+  {
+   "key": "D1",
+   "title": "Central venous line insertion",
+   "skill_name": "Central venous line insertion",
+   "category": "desirable",
+   "items": [
+    {
+     "key": "1",
+     "text": "Conduct yourself in a professional and appropriate manner.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "State the indications and contraindications of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Explain procedure to patient and ‘immediate responsible person’ including benefits and risks; get consent; ensure patient’s privacy.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Observe aseptic technique; prepare and position the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Follow each step and proper sequence of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Show dexterity and ease during the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Able to perform the procedure without causing undue discomfort or complications to the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Show proper handling of specimens and waste material",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Give adequate advice to the patient on post-procedure care and instruction on possible complications.",
+     "scale": "s10"
+    }
+   ],
+   "item_feedback_label": "Remarks/Comments"
+  },
+  {
+   "key": "D2",
+   "title": "Joint aspiration",
+   "skill_name": "Joint aspiration",
+   "category": "desirable",
+   "items": [
+    {
+     "key": "1",
+     "text": "Conduct yourself in a professional and appropriate manner.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "State the indications and contraindications of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Explain procedure to patient and ‘immediate responsible person’ including benefits and risks; get consent; ensure patient’s privacy.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Observe aseptic technique; prepare and position the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Follow each step and proper sequence of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Show dexterity and ease during the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Able to perform the procedure without causing undue discomfort or complications to the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Show proper handling of specimens and waste material",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Give adequate advice to the patient on post-procedure care and instruction on possible complications.",
+     "scale": "s10"
+    }
+   ],
+   "item_feedback_label": "Remarks/Comments"
+  },
+  {
+   "key": "D3",
+   "title": "Thyroid gland aspiration / FNAB",
+   "skill_name": "Thyroid gland aspiration / FNAB",
+   "category": "desirable",
+   "items": [
+    {
+     "key": "1",
+     "text": "Conduct yourself in a professional and appropriate manner.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "State the indications and contraindications of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Explain procedure to patient and ‘immediate responsible person’ including benefits and risks; get consent; ensure patient’s privacy.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Observe aseptic technique; prepare and position the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Follow each step and proper sequence of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Show dexterity and ease during the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Able to perform the procedure without causing undue discomfort or complications to the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Show proper handling of specimens and waste material",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Give adequate advice to the patient on post-procedure care and instruction on possible complications.",
+     "scale": "s10"
+    }
+   ],
+   "item_feedback_label": "Remarks/Comments"
+  },
+  {
+   "key": "D4",
+   "title": "Bone marrow aspiration",
+   "skill_name": "Bone marrow aspiration",
+   "category": "desirable",
+   "items": [
+    {
+     "key": "1",
+     "text": "Conduct yourself in a professional and appropriate manner.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "State the indications and contraindications of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Explain procedure to patient and ‘immediate responsible person’ including benefits and risks; get consent; ensure patient’s privacy.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Observe aseptic technique; prepare and position the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Follow each step and proper sequence of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Show dexterity and ease during the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Able to perform the procedure without causing undue discomfort or complications to the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Show proper handling of specimens and waste material",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Give adequate advice to the patient on post-procedure care and instruction on possible complications.",
+     "scale": "s10"
+    }
+   ],
+   "item_feedback_label": "Remarks/Comments"
+  },
+  {
+   "key": "D5",
+   "title": "Pleurodesis",
+   "skill_name": "Pleurodesis",
+   "category": "desirable",
+   "items": [
+    {
+     "key": "1",
+     "text": "Conduct yourself in a professional and appropriate manner.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "State the indications and contraindications of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Explain procedure to patient and ‘immediate responsible person’ including benefits and risks; get consent; ensure patient’s privacy.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Observe aseptic technique; prepare and position the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Follow each step and proper sequence of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Show dexterity and ease during the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Able to perform the procedure without causing undue discomfort or complications to the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Show proper handling of specimens and waste material",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Give adequate advice to the patient on post-procedure care and instruction on possible complications.",
+     "scale": "s10"
+    }
+   ],
+   "item_feedback_label": "Remarks/Comments"
+  },
+  {
+   "key": "D6",
+   "title": "Proctosigmoidoscopy",
+   "skill_name": "Proctosigmoidoscopy",
+   "category": "desirable",
+   "items": [
+    {
+     "key": "1",
+     "text": "Conduct yourself in a professional and appropriate manner.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "State the indications and contraindications of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Explain procedure to patient and ‘immediate responsible person’ including benefits and risks; get consent; ensure patient’s privacy.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Observe aseptic technique; prepare and position the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Follow each step and proper sequence of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Show dexterity and ease during the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Able to perform the procedure without causing undue discomfort or complications to the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Show proper handling of specimens and waste material",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Give adequate advice to the patient on post-procedure care and instruction on possible complications.",
+     "scale": "s10"
+    }
+   ],
+   "item_feedback_label": "Remarks/Comments"
+  },
+  {
+   "key": "D7",
+   "title": "Gram stain",
+   "skill_name": "Gram stain",
+   "category": "desirable",
+   "items": [
+    {
+     "key": "1",
+     "text": "Conduct yourself in a professional and appropriate manner.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "State the indications and contraindications of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Explain procedure to patient and ‘immediate responsible person’ including benefits and risks; get consent; ensure patient’s privacy.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Observe aseptic technique; prepare and position the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Follow each step and proper sequence of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Show dexterity and ease during the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Able to perform the procedure without causing undue discomfort or complications to the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Show proper handling of specimens and waste material",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Give adequate advice to the patient on post-procedure care and instruction on possible complications.",
+     "scale": "s10"
+    }
+   ],
+   "item_feedback_label": "Remarks/Comments"
+  },
+  {
+   "key": "D8",
+   "title": "AFB smear",
+   "skill_name": "AFB smear",
+   "category": "desirable",
+   "items": [
+    {
+     "key": "1",
+     "text": "Conduct yourself in a professional and appropriate manner.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "State the indications and contraindications of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Explain procedure to patient and ‘immediate responsible person’ including benefits and risks; get consent; ensure patient’s privacy.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Observe aseptic technique; prepare and position the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Follow each step and proper sequence of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Show dexterity and ease during the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Able to perform the procedure without causing undue discomfort or complications to the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Show proper handling of specimens and waste material",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Give adequate advice to the patient on post-procedure care and instruction on possible complications.",
+     "scale": "s10"
+    }
+   ],
+   "item_feedback_label": "Remarks/Comments"
+  },
+  {
+   "key": "D9",
+   "title": "Lumbar tap",
+   "skill_name": "Lumbar tap",
+   "category": "desirable",
+   "items": [
+    {
+     "key": "1",
+     "text": "Conduct yourself in a professional and appropriate manner.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "State the indications and contraindications of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Explain procedure to patient and ‘immediate responsible person’ including benefits and risks; get consent; ensure patient’s privacy.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Observe aseptic technique; prepare and position the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Follow each step and proper sequence of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Show dexterity and ease during the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Able to perform the procedure without causing undue discomfort or complications to the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Show proper handling of specimens and waste material",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Give adequate advice to the patient on post-procedure care and instruction on possible complications.",
+     "scale": "s10"
+    }
+   ],
+   "item_feedback_label": "Remarks/Comments"
+  },
+  {
+   "key": "D10",
+   "title": "Urinalysis (microscopic interpretation of sediments)",
+   "skill_name": "Urinalysis (microscopic interpretation of sediments)",
+   "category": "desirable",
+   "items": [
+    {
+     "key": "1",
+     "text": "Conduct yourself in a professional and appropriate manner.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "State the indications and contraindications of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Explain procedure to patient and ‘immediate responsible person’ including benefits and risks; get consent; ensure patient’s privacy.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Prepare all necessary equipment / instruments / consumables including containers for specimen and waste disposals.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Observe aseptic technique; prepare and position the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Follow each step and proper sequence of the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Show dexterity and ease during the procedure.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Able to perform the procedure without causing undue discomfort or complications to the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Show proper handling of specimens and waste material",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "Give adequate advice to the patient on post-procedure care and instruction on possible complications.",
+     "scale": "s10"
+    }
+   ],
+   "item_feedback_label": "Remarks/Comments"
+  }
+ ],
+ "item_fields": [
+  {
+   "key": "feedback",
+   "label": "Feedback",
+   "type": "text"
+  }
+ ],
+ "fields": [
+  {
+   "key": "feedback",
+   "label": "Feedback",
+   "type": "text"
+  }
+ ],
+ "signatures": [
+  {
+   "role": "evaluator",
+   "label": "Evaluator’s Name/Signature/Date"
+  },
+  {
+   "role": "resident",
+   "label": "Resident’s name/ Signature/ Date",
+   "kind": "acknowledgement"
+  }
+ ],
+ "flags": [
+  "Form 2 (Workplace Assessment) lists 11 desirable skills including '6.2.5. PD Set-up'; Form 7 lists 10 and has no PD Set-up. Ten are used here, following Form 7; confirm.",
+  "The form does not print how 'a score of 7 or better' is derived from the step scores. The qualifying rule is a separate proposed setting (rules.json) awaiting Training Officer confirmation.",
+  "Desirable skills share the generic 10-item 'Assessment for procedural skills' page."
+ ],
+ "version": 1,
+ "review_status": "needs_review"
+}

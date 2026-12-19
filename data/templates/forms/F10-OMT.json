@@ -1,0 +1,94 @@
+{
+ "template_code": "F10-OMT",
+ "form_no": "10",
+ "printed_label": "PCP OBE-CBTP RTP-ACC Form #10 2019",
+ "title": "THE ONE-MINUTE TEACHER",
+ "kind": "assessment",
+ "source_file": "PCP_OBE_Form_10_CBTP_ONEMINUTE_RTP-ACC_2020.pdf",
+ "edition": "2020",
+ "pages": 1,
+ "header_fields": [
+  {
+   "key": "resident_name",
+   "label": "NAME:",
+   "type": "auto_resident"
+  },
+  {
+   "key": "year_level",
+   "label": "YEARLEVEL:",
+   "type": "auto_year_level"
+  },
+  {
+   "key": "date",
+   "label": "Date:",
+   "type": "date",
+   "required": true
+  }
+ ],
+ "instructions": [
+  "The one-minute teacher works well on a ward round, and is a fairly quick and effective way of getting the trainee to give a view and then receive constructive feedback.",
+  "Focus on just one issue at a time."
+ ],
+ "fields": [
+  {
+   "key": "background",
+   "label": "Background history:",
+   "type": "text",
+   "required": true
+  },
+  {
+   "key": "working_dx",
+   "label": "Working Diagnosis / Impression:",
+   "type": "text",
+   "required": true
+  },
+  {
+   "key": "commitment",
+   "label": "1. Get a commitment: What do you think is going on here?",
+   "type": "text",
+   "required": true
+  },
+  {
+   "key": "evidence",
+   "label": "2. Probe for supporting evidence: What led you to that conclusion?",
+   "type": "text",
+   "required": true
+  },
+  {
+   "key": "principles",
+   "label": "3. Teach general rules and principles: When this happens, do this…",
+   "type": "text",
+   "required": true
+  },
+  {
+   "key": "reinforce",
+   "label": "4. Reinforce what was right: Specifically, you did well on....",
+   "type": "text",
+   "required": true
+  },
+  {
+   "key": "correct",
+   "label": "5. Correct mistakes: Next time this happens, try this instead….",
+   "type": "text",
+   "required": true
+  }
+ ],
+ "scoring": {
+  "method": "none"
+ },
+ "signatures": [
+  {
+   "role": "evaluator",
+   "label": "Evaluator: Name and Signature (Date)"
+  },
+  {
+   "role": "resident",
+   "label": "Resident’s Signature:",
+   "kind": "acknowledgement",
+   "required_for_completion": true
+  }
+ ],
+ "version": 1,
+ "flags": [],
+ "review_status": "extracted_unverified"
+}

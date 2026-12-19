@@ -1,0 +1,74 @@
+{
+ "template_code": "F02-WPA",
+ "form_no": "02",
+ "printed_label": "PCP OBE-CBTP RTP-ACC Form # 2 2019",
+ "title": "ANNUAL WORKPLACE ASSESSMENT TOOL FOR IM RESIDENT",
+ "kind": "annual_record",
+ "source_file": "PCP_OBE_Form_02_CBTP_Workplace_Assessment.pdf",
+ "edition": "2019",
+ "pages": 5,
+ "header_fields": [
+  {
+   "key": "resident_name",
+   "label": "NAME:",
+   "type": "auto_resident"
+  },
+  {
+   "key": "year_level",
+   "label": "YEARLEVEL:",
+   "type": "auto_year_level"
+  },
+  {
+   "key": "date",
+   "label": "Date:",
+   "type": "date",
+   "required": true
+  },
+  {
+   "key": "topic_area",
+   "label": "TOPIC / AREA:",
+   "type": "text"
+  },
+  {
+   "key": "inclusive_period",
+   "label": "(INCLUSIVE PERIOD)",
+   "type": "text"
+  }
+ ],
+ "instructions": [
+  "This workplace assessment tool must be accomplished annually for each IM resident prior to completion of a particular Year Level rotation.",
+  "All spaces must be filled-up. Write N/A when appropriate."
+ ],
+ "final_decision_options": [
+  "Completed the 3yrs training program (date)",
+  "For Promotion to YL (date of effectivity)",
+  "For Extension (duration / inclusive dates)",
+  "For Suspension (duration / inclusive dates)",
+  "For Termination (date of effectivity)",
+  "For lateral entry to another institution (effective date / specify name of institution)"
+ ],
+ "signatures": [
+  {
+   "role": "training_officer",
+   "label": "(Name / Training Officer / Signature) Date"
+  },
+  {
+   "role": "chair",
+   "label": "(Name / Department Chair / Signature) Date"
+  },
+  {
+   "role": "medical_director",
+   "label": "(Name / Medical Director / Signature) Date"
+  },
+  {
+   "role": "resident",
+   "label": "Conforme: Name / Resident / Signature / Date"
+  }
+ ],
+ "flags": [
+  "Used as the source for promotion-related requirements (MPL 7, single summative, DOPS lists). The app never fills 'Final Decision'; that remains a manual, signed decision.",
+  "Not yet built as an interactive form (see coverage matrix)."
+ ],
+ "version": 1,
+ "review_status": "reference_only"
+}

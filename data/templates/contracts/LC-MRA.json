@@ -1,0 +1,290 @@
+{
+ "template_code": "LC-MRA",
+ "form_no": "13",
+ "title": "Learning Contract — Medical Risk Assessment",
+ "area": "Medical Risk Assessment",
+ "scope": "general",
+ "edition": "2020",
+ "source_file": "PCP_OBE_Form_13_LC_MEDICAL_RISK_ASSESSMENT_2020.pdf",
+ "printed_form_label": "PCP OBE-CBTP RTP-ACC Form # 13 2019",
+ "pages": 1,
+ "signoffs": [
+  {
+   "stage": "initial",
+   "date_label": "Date of initial discussion of this learning contract",
+   "signers": [
+    "Rotator",
+    "Consultant in Charge",
+    "Section Chief"
+   ]
+  },
+  {
+   "stage": "final",
+   "date_label": "Date of final discussion / assessment / feedback / completion of learning contract",
+   "signers": [
+    "Rotator",
+    "Consultant in Charge",
+    "Section Chief"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "type": "text",
+   "page": 1,
+   "text": "PCP OBE-CBTP IN INTERNAL MEDICINE"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "LEARNING CONTRACT FOR SURGICAL / OB & GYNE REFERRALS"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "MEDICAL RISK ASSESSMENT"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Institution: ILOILO DOCTORS’ HOSPITAL, INC."
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Name of Resident: __________________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Inclusive dates of rotation: ____________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Chairman: _________________________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Training Officer: ____________________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "I. Medical Risk Assessment and Stratifications of Surgical Patients:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Diagnostic Tools and Interventions",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "General Surgery",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.1"
+    },
+    {
+     "no": "2",
+     "label": "Trauma / Orthopedics",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.2"
+    },
+    {
+     "no": "3",
+     "label": "OB-Gyne",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.3"
+    },
+    {
+     "no": "4",
+     "label": "ENT",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.4"
+    },
+    {
+     "no": "5",
+     "label": "Ophthalmology",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.5"
+    },
+    {
+     "no": "6",
+     "label": "Radiologic Procedures",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.6"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "II. Medical Management of Surgical / OB-Gyne Patients:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Subspecialty Referrals",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Cardiology",
+     "recommended_min": 15,
+     "raw_min": "15",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.1"
+    },
+    {
+     "no": "2",
+     "label": "Pulmonology",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.2"
+    },
+    {
+     "no": "3",
+     "label": "IDS",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.3"
+    },
+    {
+     "no": "4",
+     "label": "Endocrinology",
+     "recommended_min": 15,
+     "raw_min": "15",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.4"
+    },
+    {
+     "no": "5",
+     "label": "Nephrology",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.5"
+    },
+    {
+     "no": "6",
+     "label": "Hematology",
+     "recommended_min": 4,
+     "raw_min": "4",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.6"
+    },
+    {
+     "no": "7",
+     "label": "Gastroenterology",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.7"
+    },
+    {
+     "no": "8",
+     "label": "Allergology and Immunology",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.8"
+    },
+    {
+     "no": "9",
+     "label": "Oncology",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.9"
+    },
+    {
+     "no": "10",
+     "label": "Rheumatology",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.10"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Additional cases, topics and procedures that the rotating resident is interested to acquire."
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Date of initial discussion of this learning contract:_____________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Signed:"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Rotator Consultant in Charge Section Chief"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Date of final discussion / assessment / feedback / completion of learning contract:___________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Signed:"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Rotator Consultant in Charge Section Chief"
+  }
+ ],
+ "review_status": "extracted_unverified",
+ "review_notes": []
+}

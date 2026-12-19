@@ -1,0 +1,208 @@
+{
+ "template_code": "F03-ORAL",
+ "form_no": "03",
+ "printed_label": "PCP OBE-CBTP RTP-ACC Form # 3 2019",
+ "title": "ASSESSMENT TOOL FOR ORAL EXAMINATION / OSCE",
+ "kind": "assessment",
+ "source_file": "PCP_OBE_Form_03_CBTP_ORAL_RTP-ACC_2020.pdf",
+ "edition": "2020",
+ "pages": 1,
+ "header_fields": [
+  {
+   "key": "resident_name",
+   "label": "NAME:",
+   "type": "auto_resident"
+  },
+  {
+   "key": "year_level",
+   "label": "YEARLEVEL:",
+   "type": "auto_year_level"
+  },
+  {
+   "key": "date",
+   "label": "Date:",
+   "type": "date",
+   "required": true
+  },
+  {
+   "key": "topic_area",
+   "label": "TOPIC / AREA:",
+   "type": "text",
+   "required": true
+  }
+ ],
+ "instructions": [],
+ "scales": {
+  "s10": {
+   "min": 1,
+   "max": 10,
+   "anchors": [
+    {
+     "from": 1,
+     "to": 4,
+     "label": "UNSATISFACTORY"
+    },
+    {
+     "from": 5,
+     "to": 7,
+     "label": "SATISFACTORY"
+    },
+    {
+     "from": 8,
+     "to": 10,
+     "label": "EXCELLENT"
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "key": "I",
+   "title": "I. Primary clinical impression",
+   "questions": [
+    {
+     "key": "I.1",
+     "text": "What is your primary clinical impression?",
+     "answer_lines": 0,
+     "agree_disagree": true,
+     "scored_after": false
+    },
+    {
+     "key": "I.2",
+     "text": "What are your bases for your impression?",
+     "answer_lines": 3,
+     "agree_disagree": true,
+     "scored_after": true
+    },
+    {
+     "key": "I.3",
+     "text": "Give at least (3) differential diagnoses:",
+     "answer_lines": 3,
+     "agree_disagree": true,
+     "scored_after": true
+    }
+   ]
+  },
+  {
+   "key": "II",
+   "title": "II. Diagnostic Approach",
+   "questions": [
+    {
+     "key": "II.1",
+     "text": "What diagnostic tests will you request and the indications?",
+     "answer_lines": 5,
+     "agree_disagree": true,
+     "scored_after": true
+    }
+   ]
+  },
+  {
+   "key": "III",
+   "title": "III. Interpretation of available tests:",
+   "questions": [
+    {
+     "key": "III.1",
+     "text": "What are your interpretations of the available tests?",
+     "answer_lines": 5,
+     "agree_disagree": true,
+     "scored_after": true
+    }
+   ]
+  },
+  {
+   "key": "IV",
+   "title": "IV. Complete Diagnosis",
+   "questions": [
+    {
+     "key": "IV.1",
+     "text": "What is your complete diagnosis?",
+     "answer_lines": 0,
+     "agree_disagree": true,
+     "scored_after": true
+    }
+   ]
+  },
+  {
+   "key": "V",
+   "title": "V. Principles of Management",
+   "questions": [
+    {
+     "key": "V.1",
+     "text": "What are your principles of management for this case?",
+     "answer_lines": 5,
+     "agree_disagree": true,
+     "scored_after": true
+    }
+   ]
+  },
+  {
+   "key": "VI",
+   "title": "VI. Specific treatment",
+   "questions": [
+    {
+     "key": "VI.1",
+     "text": "What specific treatment will you administer based on your principles of management?",
+     "answer_lines": 5,
+     "agree_disagree": true,
+     "scored_after": true
+    }
+   ]
+  },
+  {
+   "key": "VII",
+   "title": "VII. Prognosis / Anticipated complications",
+   "questions": [
+    {
+     "key": "VII.1",
+     "text": "What is the prognosis of the patient? Do you anticipate any complications?",
+     "answer_lines": 0,
+     "agree_disagree": true,
+     "scored_after": true
+    }
+   ]
+  }
+ ],
+ "score_points": [
+  "I.2",
+  "I.3",
+  "II.1",
+  "III.1",
+  "IV.1",
+  "V.1",
+  "VI.1",
+  "VII.1"
+ ],
+ "fields": [
+  {
+   "key": "performed_well",
+   "label": "1. Which dimension/s did the resident perform well?",
+   "type": "text"
+  },
+  {
+   "key": "needs_improvement",
+   "label": "2. Which dimension/s need improvement?",
+   "type": "text"
+  }
+ ],
+ "scoring": {
+  "method": "none",
+  "note": "The form prints a 1–10 score after each block but no total; none is computed."
+ },
+ "signatures": [
+  {
+   "role": "evaluator",
+   "label": "Evaluator’s Name/Signature/Date"
+  },
+  {
+   "role": "resident",
+   "label": "Resident’s name/Signature/Date",
+   "kind": "acknowledgement"
+  }
+ ],
+ "flags": [
+  "Each answer line has Agree / Disagree columns and a Comments / Feedback column (confirmed on the PDF image).",
+  "Eight score lines are printed (two in section I); no overall score is printed."
+ ],
+ "version": 1,
+ "review_status": "needs_review"
+}

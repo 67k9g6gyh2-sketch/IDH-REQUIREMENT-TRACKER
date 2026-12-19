@@ -1,0 +1,280 @@
+{
+ "template_code": "F08-MSF-RES",
+ "form_no": "08",
+ "printed_label": "PCP OBE-CBTP RTP-ACC Form # 8 2019",
+ "title": "MULTI-SOURCE FEEDBACK (MSF) FOR MEDICAL RESIDENTS",
+ "kind": "survey_resident",
+ "source_file": "PCP_OBE_Form_08_CBTP_MSF_RTP_ACC_2020.pdf",
+ "edition": "2020",
+ "pages": 1,
+ "header_fields": [
+  {
+   "key": "resident_name",
+   "label": "NAME:",
+   "type": "auto_resident"
+  },
+  {
+   "key": "year_level",
+   "label": "YEARLEVEL:",
+   "type": "auto_year_level"
+  },
+  {
+   "key": "date",
+   "label": "Date:",
+   "type": "date",
+   "required": true
+  }
+ ],
+ "instructions": [
+  "Directions: Below are set of questions that will provide assessment of the medical resident. A range of numbers (from 1 to 5) will follow each statement. Encircle the number corresponding to your response as follows: 5 – Strongly Agree; 4 – Agree; 3 – Neutral; 2 – Disagree; 1 – Strongly Disagree",
+  "Encircle N/A (not applicable or not assessed) for items that you have not had the chance to observe the medical resident.",
+  "By providing us your feedback, you are helping us assess the performance of our medical resident. The aim is to provide a fair and balanced view of the doctor's behavior and abilities, particularly in areas such as communication skills, leadership, team working, punctuality and reliability."
+ ],
+ "scales": {
+  "agree5": {
+   "min": 1,
+   "max": 5,
+   "labels": {
+    "5": "Strongly Agree",
+    "4": "Agree",
+    "3": "Neutral",
+    "2": "Disagree",
+    "1": "Strongly Disagree"
+   },
+   "na_label": "N/A"
+  }
+ },
+ "sections": [
+  {
+   "key": "A",
+   "title": "Work Ethics",
+   "items": [
+    {
+     "key": "1",
+     "text": "Dedicated to his work; makes timely rounds and procedures daily.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "2",
+     "text": "Communicates accurately with superiors and assumes responsibility for follow up of referrals.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "3",
+     "text": "Formulates initial assessments and relays timely updates to attending consultants.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "4",
+     "text": "Acknowledges errors of omission and commission to peers, superiors and others.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "5",
+     "text": "Acts in the best interest of patients.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "6",
+     "text": "Shows respect for cultural and religious/spiritual beliefs of patients.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "7",
+     "text": "Shows compassion and kindness to patients.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "8",
+     "text": "Observes patient confidentiality and safety.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "9",
+     "text": "Does not abuse authority.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "10",
+     "text": "Does not steal, cheat, plagiarize, or do other acts of dishonesty.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "11",
+     "text": "Does not verbally, psychologically and sexually harass any person.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    }
+   ],
+   "fields": []
+  },
+  {
+   "key": "B",
+   "title": "Communication Skills",
+   "items": [
+    {
+     "key": "1",
+     "text": "Approachable and open to any queries from patients, peers, and other medical staff.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "2",
+     "text": "Explains and discusses patients’ concerns (condition, prognosis, diagnostic and treatment options, risks, benefits, home instructions, etc.) with empathy using appropriate and understandable language.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "3",
+     "text": "Writes legibly and clearly.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "4",
+     "text": "Does comprehensive endorsement and instructions to peers, nurses and other medical staff.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "5",
+     "text": "Does scholarly and comprehensive interactions with consultants and other medical staff.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "6",
+     "text": "Presents in conferences with confidence, clarity, thoroughness but within time limit allotted.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    }
+   ],
+   "fields": []
+  },
+  {
+   "key": "C",
+   "title": "Leadership and Management Skills",
+   "items": [
+    {
+     "key": "1",
+     "text": "Actively promotes collaborative teamwork and builds effective working relationships especially in difficult situations.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "2",
+     "text": "Leads by example and serves as role model to peers to achieve positive changes.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "3",
+     "text": "Formulates appropriate objectives and strategies to advance the department’s mission/ vision and other tasks at hand.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "4",
+     "text": "Opens to new ideas and initiatives.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "5",
+     "text": "Applies problem solving skills whenever called for and able to resolve conflicts with grace.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    },
+    {
+     "key": "6",
+     "text": "Gets feedbacks from individuals whom he/she had encountered.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5"
+    }
+   ],
+   "fields": []
+  },
+  {
+   "key": "D",
+   "title": "Over-All Assessment",
+   "items": [
+    {
+     "key": "1",
+     "text": "The resident epitomizes the attributes of an ideal internist.",
+     "has_scale": true,
+     "na_allowed": false,
+     "scale": "agree5"
+    }
+   ],
+   "fields": []
+  }
+ ],
+ "narrative": [
+  {
+   "key": "admire",
+   "label": "What I admire most about the medical resident…"
+  },
+  {
+   "key": "improve",
+   "label": "What I think that the resident should improve on…"
+  }
+ ],
+ "respondent_fields": [
+  {
+   "key": "evaluator",
+   "label": "Evaluator:"
+  },
+  {
+   "key": "profession_position",
+   "label": "Profession/Position:",
+   "required": true
+  },
+  {
+   "key": "date",
+   "label": "Date:"
+  }
+ ],
+ "scoring": {
+  "method": "mean_excluding_na",
+  "note": "N/A and unanswered items are excluded from denominators and reported separately; no zero is ever stored for them."
+ },
+ "signatures": [],
+ "flags": [
+  "Printed number #8 is shared with the Reflection Paper (file 11) and Small Group Discussion (file 12) forms; kept as separate templates."
+ ],
+ "version": 1,
+ "review_status": "needs_review"
+}

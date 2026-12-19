@@ -1,0 +1,174 @@
+{
+ "template_code": "F06-CBD",
+ "form_no": "06",
+ "printed_label": "PCP OBE-CBTP RTP-ACC Form # 6 2019",
+ "title": "ASSESSMENT TOOL FOR CASE-BASED DISCUSSION (CbD)",
+ "kind": "assessment",
+ "source_file": "PCP_OBE_Form_06_CBTP_CBD_RTP-ACC_2020.pdf",
+ "edition": "2020",
+ "pages": 1,
+ "header_fields": [
+  {
+   "key": "resident_name",
+   "label": "NAME:",
+   "type": "auto_resident"
+  },
+  {
+   "key": "year_level",
+   "label": "YEARLEVEL:",
+   "type": "auto_year_level"
+  },
+  {
+   "key": "date",
+   "label": "Date:",
+   "type": "date",
+   "required": true
+  },
+  {
+   "key": "evaluation_type",
+   "label": "Evaluation",
+   "type": "choice",
+   "options": [
+    "Formative Evaluation",
+    "Summative Evaluation"
+   ],
+   "required": true
+  },
+  {
+   "key": "area_of_rotation",
+   "label": "Area of Rotation:",
+   "type": "auto_rotation",
+   "required": true
+  }
+ ],
+ "instructions": [
+  "Guidelines for the conduct of Case-Based Discussion (CbD):",
+  "1. The resident selects several case records in which he/she had made entries regarding patients seen recently in the area of rotation.",
+  "2. The evaluator selects one patient record and explores aspects of it with the resident.",
+  "3. The assessment is designed to assess application of knowledge, decision making and ethical issues as well as medical record keeping.",
+  "4. Dimensions assessed include the resident's clinical assessment of the patient, investigations and referrals, treatment, follow-up and future planning, professionalism and overall clinical judgement.",
+  "5. Each dimension is scored on a 10 point scale.",
+  "6. Allow +/- 15 minutes for the discussion followed by immediate feedback.",
+  "Instruction: Assess the resident for each of the categories utilizing the rating scale below. Provide ample feedback that will help the resident identify his strengths and improve on his weaknesses."
+ ],
+ "scales": {
+  "s10": {
+   "min": 1,
+   "max": 10,
+   "anchors": [
+    {
+     "from": 1,
+     "to": 4,
+     "label": "UNSATISFACTORY"
+    },
+    {
+     "from": 5,
+     "to": 7,
+     "label": "SATISFACTORY"
+    },
+    {
+     "from": 8,
+     "to": 10,
+     "label": "EXCELLENT"
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "key": "A",
+   "title": "",
+   "items": [
+    {
+     "key": "1",
+     "text": "Concise and pertinent medical history and PE.",
+     "scale": "s10"
+    },
+    {
+     "key": "2",
+     "text": "Sound initial impression with at least (3) DDx.",
+     "scale": "s10"
+    },
+    {
+     "key": "3",
+     "text": "Appropriate and cost effective diagnostic tests including rationale for each.",
+     "scale": "s10"
+    },
+    {
+     "key": "4",
+     "text": "Accurate interpretation and correlation of lab results with patient’s condition.",
+     "scale": "s10"
+    },
+    {
+     "key": "5",
+     "text": "Logical diagnosis based on salient features and diagnostic tests.",
+     "scale": "s10"
+    },
+    {
+     "key": "6",
+     "text": "Prioritized principles of management based on available CPGs or other recommendations.",
+     "scale": "s10"
+    },
+    {
+     "key": "7",
+     "text": "Recognized limitations of competence / appropriate referrals made / anticipated complications.",
+     "scale": "s10"
+    },
+    {
+     "key": "8",
+     "text": "Systematic and accurate discharge advices highlighting prevention and maintenance of good health. Able to defend the length of hospital stay of the patient.",
+     "scale": "s10"
+    },
+    {
+     "key": "9",
+     "text": "Organized and well documented medical records including clear and legible doctor’s orders.",
+     "scale": "s10"
+    },
+    {
+     "key": "10",
+     "text": "High level of confidence and focused discussion.",
+     "scale": "s10"
+    }
+   ],
+   "item_fields": [
+    {
+     "key": "feedback",
+     "label": "Feedback",
+     "type": "text"
+    }
+   ],
+   "scoring": {
+    "method": "sum_divided",
+    "divisor": 10,
+    "label": "Total Score (divide score by 10)",
+    "requires_all_items": true
+   }
+  }
+ ],
+ "fields": [
+  {
+   "key": "overall_feedback",
+   "label": "Over-all Feedbacks:",
+   "type": "text",
+   "required": true
+  }
+ ],
+ "signatures": [
+  {
+   "role": "evaluator",
+   "label": "Evaluator: Name and Signature (Date)"
+  },
+  {
+   "role": "resident",
+   "label": "Resident’s Signature:",
+   "kind": "acknowledgement"
+  }
+ ],
+ "case_selection": {
+  "resident_proposes": true,
+  "evaluator_selects_one": true
+ },
+ "version": 1,
+ "flags": [],
+ "review_status": "extracted_unverified"
+}

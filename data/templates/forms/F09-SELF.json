@@ -1,0 +1,351 @@
+{
+ "template_code": "F09-SELF",
+ "form_no": "09",
+ "printed_label": "PCP OBE-CBTP RTP-ACC Form # 9 2019",
+ "title": "SELF ASSESSMENT FOR MEDICAL RESIDENTS",
+ "kind": "self_assessment",
+ "source_file": "PCP_OBE_Form_09_CBTP_SelfAssessment_RTP_ACC_2020.pdf",
+ "edition": "2020",
+ "pages": 1,
+ "header_fields": [
+  {
+   "key": "resident_name",
+   "label": "NAME:",
+   "type": "auto_resident"
+  },
+  {
+   "key": "year_level",
+   "label": "YEARLEVEL:",
+   "type": "auto_year_level"
+  },
+  {
+   "key": "date",
+   "label": "Date:",
+   "type": "date",
+   "required": true
+  }
+ ],
+ "instructions": [
+  "Directions: Below are set of questions that will provide assessment of the medical resident. A range of numbers (from 1 to 5) will follow each statement. Encircle the number corresponding to your response as follows: 5 – Always; 4 – Usually; 3 – Neutral; 2 – Sometimes; 1 – Never",
+  "By providing us your feedback, you are helping us assess your portfolio that aims to evaluate professional and personal goals, achievements and methods of achieving set goals."
+ ],
+ "scales": {
+  "freq5": {
+   "min": 1,
+   "max": 5,
+   "labels": {
+    "5": "Always",
+    "4": "Usually",
+    "3": "Neutral",
+    "2": "Sometimes",
+    "1": "Never"
+   }
+  }
+ },
+ "sections": [
+  {
+   "key": "A",
+   "title": "Knowledge and Skills",
+   "items": [
+    {
+     "key": "1",
+     "text": "Do I generate comprehensive medical histories and PE of all patients I encounter?",
+     "scale": "freq5"
+    },
+    {
+     "key": "2",
+     "text": "Am I able to formulate the most likely diagnoses and consider other differential diagnoses of patients I encounter?",
+     "scale": "freq5"
+    },
+    {
+     "key": "3",
+     "text": "Am I able to plan, carry out and interpret cost effective diagnostic tests for my patients?",
+     "scale": "freq5"
+    },
+    {
+     "key": "4",
+     "text": "Am I able to formulate cost effective and appropriate management plan for my patients?",
+     "scale": "freq5"
+    },
+    {
+     "key": "5",
+     "text": "Am I able to manage my patients competently?",
+     "scale": "freq5"
+    },
+    {
+     "key": "6",
+     "text": "Have I developed the confidence to perform the skills mandatory for my year-level competency?",
+     "scale": "freq5"
+    },
+    {
+     "key": "7",
+     "text": "Do I read related topics on the cases I encounter?",
+     "scale": "freq5"
+    },
+    {
+     "key": "8",
+     "text": "Can I accurately and critically appraise various medical journals?",
+     "scale": "freq5"
+    },
+    {
+     "key": "9",
+     "text": "Do I have sufficient knowledge to understand and analyze related researches that I have read?",
+     "scale": "freq5"
+    },
+    {
+     "key": "10",
+     "text": "Am I able to share and communicate issues about my patients to other medical staff?",
+     "scale": "freq5"
+    }
+   ],
+   "fields": []
+  },
+  {
+   "key": "B",
+   "title": "Attitude and Behavior",
+   "items": [
+    {
+     "key": "1a",
+     "parent": "Do I have harmonious and well-balanced relationship with my:",
+     "text": "Peers",
+     "scale": "freq5"
+    },
+    {
+     "key": "1b",
+     "parent": "Do I have harmonious and well-balanced relationship with my:",
+     "text": "Consultants",
+     "scale": "freq5"
+    },
+    {
+     "key": "1c",
+     "parent": "Do I have harmonious and well-balanced relationship with my:",
+     "text": "Hospital staff",
+     "scale": "freq5"
+    },
+    {
+     "key": "1d",
+     "parent": "Do I have harmonious and well-balanced relationship with my:",
+     "text": "Patients and family",
+     "scale": "freq5"
+    },
+    {
+     "key": "2",
+     "text": "Do I finish assigned tasks on time?",
+     "scale": "freq5"
+    },
+    {
+     "key": "3",
+     "text": "Do I report to the hospital and all other activities on time?",
+     "scale": "freq5"
+    },
+    {
+     "key": "4",
+     "text": "Am I able to handle and accept criticisms well?",
+     "scale": "freq5"
+    },
+    {
+     "key": "5",
+     "text": "Am I able to handle difficult and demanding patients?",
+     "scale": "freq5"
+    },
+    {
+     "key": "6",
+     "text": "Do I show empathy and compassion to my patients and their significant others?",
+     "scale": "freq5"
+    },
+    {
+     "key": "7",
+     "text": "Do I honestly and correctly impart information to my consultants, seniors and peers?",
+     "scale": "freq5"
+    }
+   ],
+   "fields": []
+  },
+  {
+   "key": "C",
+   "title": "Self-Directed Learning",
+   "items": [
+    {
+     "key": "1",
+     "text": "Do I devote at least 2 hours a day of reading Harrisons?",
+     "scale": "freq5"
+    },
+    {
+     "key": "2",
+     "text": "Do I search for answers to vague issues that I encounter with my patients?",
+     "scale": "freq5"
+    },
+    {
+     "key": "3",
+     "text": "Do I attend PCP supported learning activities?",
+     "scale": "freq5"
+    },
+    {
+     "key": "4",
+     "text": "Do I listen and participate in conferences I attended?",
+     "scale": "freq5"
+    },
+    {
+     "key": "5",
+     "text": "Do I research on new guidelines / updates and apply them to my patients?",
+     "scale": "freq5"
+    },
+    {
+     "key": "6",
+     "text": "Do I engage in scholarly discussions with my peers and consultants?",
+     "scale": "freq5"
+    },
+    {
+     "key": "7",
+     "text": "Do I apply the steps in problem solving when called for?",
+     "scale": "freq5"
+    },
+    {
+     "key": "8",
+     "text": "Do I link past and present experiences, and formulate concept maps in my studies and case presentations?",
+     "scale": "freq5"
+    },
+    {
+     "key": "9",
+     "text": "Do I spend time in writing reflection papers regarding my daily actions and decisions and after special conferences?",
+     "scale": "freq5"
+    }
+   ],
+   "fields": []
+  },
+  {
+   "key": "D",
+   "title": "Professionalism",
+   "items": [
+    {
+     "key": "1a",
+     "parent": "Appearance:",
+     "text": "Do I dress appropriately to different occasions?",
+     "scale": "freq5"
+    },
+    {
+     "key": "1b",
+     "parent": "Appearance:",
+     "text": "Do I wear clean smock/gown all the time?",
+     "scale": "freq5"
+    },
+    {
+     "key": "2a",
+     "parent": "Proper demeanor:",
+     "text": "Am I polite, soft-spoken and confident when talking to my patients?",
+     "scale": "freq5"
+    },
+    {
+     "key": "2b",
+     "parent": "Proper demeanor:",
+     "text": "Do I greet and introduce myself to my patients?",
+     "scale": "freq5"
+    },
+    {
+     "key": "3a",
+     "parent": "Punctuality:",
+     "text": "Do I submit requirements and reports on time?",
+     "scale": "freq5"
+    },
+    {
+     "key": "3b",
+     "parent": "Punctuality:",
+     "text": "Am I prompt in answering referrals and follow up of lab / procedure results?",
+     "scale": "freq5"
+    },
+    {
+     "key": "3c",
+     "parent": "Punctuality:",
+     "text": "Do I come to work and attend hospital conferences on time?",
+     "scale": "freq5"
+    },
+    {
+     "key": "4a",
+     "parent": "Dependability:",
+     "text": "Do I perform my duties with minimum supervision?",
+     "scale": "freq5"
+    },
+    {
+     "key": "4b",
+     "parent": "Dependability:",
+     "text": "Do I finish required tasks before endorsing patients’ care to my co-residents?",
+     "scale": "freq5"
+    },
+    {
+     "key": "5a",
+     "parent": "Respectfulness:",
+     "text": "Do I observe patient confidentiality?",
+     "scale": "freq5"
+    },
+    {
+     "key": "5b",
+     "parent": "Respectfulness:",
+     "text": "Do I have appropriate interpersonal relationship with my peers, superiors and other hospital staff?",
+     "scale": "freq5"
+    },
+    {
+     "key": "6a",
+     "parent": "Integrity",
+     "text": "Do I treat my patients in the same manner regardless of social status, age, sex, religion and race?",
+     "scale": "freq5"
+    },
+    {
+     "key": "6b",
+     "parent": "Integrity",
+     "text": "Am I honest in my dealings with patients, superiors and other professionals?",
+     "scale": "freq5"
+    },
+    {
+     "key": "6c",
+     "parent": "Integrity",
+     "text": "Do I make clinical judgements without the influence of the pharmaceutical industries?",
+     "scale": "freq5"
+    }
+   ],
+   "fields": []
+  }
+ ],
+ "narrative": [
+  {
+   "key": "sum_up",
+   "label": "How would you sum-up your performance as a medical resident in this area of rotation?",
+   "owner": "resident"
+  },
+  {
+   "key": "compare",
+   "label": "Compare your performance with other rotations or previous year level.",
+   "owner": "resident"
+  },
+  {
+   "key": "improve",
+   "label": "How else do you think you can improve as a medical resident?",
+   "owner": "resident"
+  },
+  {
+   "key": "tcf_feedback",
+   "label": "Feedback of discussion with training core faculty:",
+   "owner": "reviewer"
+  }
+ ],
+ "scoring": {
+  "method": "none",
+  "note": "The form prints no total; none is computed."
+ },
+ "signatures": [
+  {
+   "role": "resident",
+   "label": "Resident’s name/Signature/Date"
+  },
+  {
+   "role": "reviewer",
+   "label": "Training Core Faculty Name/Signature/ Date",
+   "eligible": [
+    "training_core",
+    "training_officer"
+   ]
+  }
+ ],
+ "version": 1,
+ "flags": [],
+ "review_status": "extracted_unverified"
+}

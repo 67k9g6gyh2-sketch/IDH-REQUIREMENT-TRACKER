@@ -1,0 +1,1546 @@
+{
+ "template_code": "LC-IDS",
+ "form_no": "13",
+ "title": "Learning Contract — Infectious Diseases",
+ "area": "Infectious Diseases",
+ "scope": "subspecialty",
+ "edition": "2024",
+ "source_file": "PCP_OBE_Form_13_LEARNING_CONTRACT_INFECTIOUS_2024.pdf",
+ "printed_form_label": "PCP OBE-CBTP RTP-ACC Form # 13 2019",
+ "pages": 2,
+ "signoffs": [
+  {
+   "stage": "initial",
+   "date_label": "Date of initial discussion of this learning contract",
+   "signers": [
+    "Infectious Rotator",
+    "Consultant (Infectious)",
+    "Section Head (Infectious)"
+   ]
+  },
+  {
+   "stage": "final",
+   "date_label": "Date of final discussion / assessment / feedback / completion of learning contract",
+   "signers": [
+    "Infectious Rotator",
+    "Consultant (Infectious)",
+    "Section Head (Infectious)"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "type": "text",
+   "page": 1,
+   "text": "PCP OBE-CBTP IN INTERNAL MEDICINE"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "LEARNING CONTRACT"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Section of INFECTIOUS"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Institution: ILOILO DOCTORS’ HOSPITAL, INC."
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Name of Resident: __________________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Inclusive dates of rotation: ____________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Section Head: ______________________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "I. Expected general outcome of rotation: After the one month sub-specialty rotation in Infectious during YL II, the medical resident is"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "expected to acquire the competences for YL II in Infectious for conditions listed in the Contents of Terminal Competencies of Internists"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "(PCP OBE-CBTP Document #2) in Infectious encountered in the Medical Ward, Emergency Room and OPD; as well as special issues"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "related to Program Outcomes # 2 to 8 like ethical issues on ____________________________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "1. Intended for Program Outcome # 1: Clinical competence in Infectious:"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "A. Diagnose and initiate management of common but complicated medical conditions / diseases of the Infectious and refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "subspecialists (Infectious):"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of Cases Encountered",
+    "( # ) Actually encountered ( X ) Read only ( ⊗ ) No idea",
+    "Certified Correct ( signed:initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Central Nervous System Infection (subdural and epidural empyema",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.1"
+    },
+    {
+     "no": "",
+     "label": "neurocysticercosis / toxoplasmosis)",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.2"
+    },
+    {
+     "no": "2",
+     "label": "Pleuropulmonary and Bronchial Infections",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.3"
+    },
+    {
+     "no": "",
+     "label": "(Pneumonia - high risk / empyema / abscess / necrotizing",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.4"
+    },
+    {
+     "no": "",
+     "label": "pneumonia)",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.5"
+    },
+    {
+     "no": "3",
+     "label": "Cardiovascular infections (Myocarditis/ septic thrombophlebitis)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.6"
+    },
+    {
+     "no": "4",
+     "label": "Skin and soft tissue infections (Fasciitis / Fournier's gangrene)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.7"
+    },
+    {
+     "no": "5",
+     "label": "Bone and Joint Infections (Osteomyelitis / septic arthritis / reactive",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.8"
+    },
+    {
+     "no": "",
+     "label": "arthritis / prosthetic bone and joint infections)",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.9"
+    },
+    {
+     "no": "",
+     "label": "Tropical Infections",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.10"
+    },
+    {
+     "no": "6",
+     "label": "Malaria (complicated)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.11"
+    },
+    {
+     "no": "7",
+     "label": "Enteric fever/typhoid fever with complications",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [
+      "label_stitched_from_cells"
+     ],
+     "key": "T1.12"
+    },
+    {
+     "no": "8",
+     "label": "Dengue fever - Severe",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.13"
+    },
+    {
+     "no": "9",
+     "label": "Leptospirosis (moderate-severe)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.14"
+    },
+    {
+     "no": "10",
+     "label": "Filariasis / Schistosomiasis / Paragonimiasis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.15"
+    },
+    {
+     "no": "11",
+     "label": "Other systemic infectious diseases (Severe sepsis/Septic shock /",
+     "recommended_min": 15,
+     "raw_min": "15",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.16"
+    },
+    {
+     "no": "",
+     "label": "extrapulmonary tuberculosis / candidemia / other invasive fung",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.17"
+    },
+    {
+     "no": "",
+     "label": "diseases / meningococcemia / HIV/ AIDS / FU",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.18"
+    },
+    {
+     "no": "12",
+     "label": "Sexually Transmitted Diseases (STDs) (Blood-borne infections (HBV",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.19"
+    },
+    {
+     "no": "",
+     "label": "HCV, HPV, except HIV, HSV,",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.20"
+    },
+    {
+     "no": "",
+     "label": "Syphillis)",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.21"
+    },
+    {
+     "no": "13",
+     "label": "Infections in the immunocompromised and special hosts",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.22"
+    },
+    {
+     "no": "14",
+     "label": "Nosocomial / Health-care associated infections",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.23"
+    },
+    {
+     "no": "15",
+     "label": "Bloodstream infections (Bacteremia / Candidemia )",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [
+      "label_stitched_from_cells"
+     ],
+     "key": "T1.24"
+    },
+    {
+     "no": "16",
+     "label": "Multi-drug (MDR)/PAN-drug Resistant (PDR) Organism",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.25"
+    },
+    {
+     "no": "17",
+     "label": "Adverse Events to antimicrobials",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.26"
+    },
+    {
+     "no": "18",
+     "label": "Multiple Infections in a Single Host (Recognition / choose appropria",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.27"
+    },
+    {
+     "no": "",
+     "label": "and cost-effective antimicrobial)",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.28"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "anBd. cosDt-ieafgfencotsivee aanndti mmicarnoabgiael) common emergency conditions in Infectious:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered",
+    "( # ) Actually encountered ( X ) Read only (⊗ ) No idea",
+    "Certified Correct ( signed:initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Central Nervous System Infections (Tetanus /Rabie s)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [
+      "label_stitched_from_cells"
+     ],
+     "key": "T2.1"
+    },
+    {
+     "no": "2",
+     "label": "Gastrointestinal and Intraabdominal infections",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.2"
+    },
+    {
+     "no": "",
+     "label": "Acute febrile illness",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T2.3"
+    },
+    {
+     "no": "3",
+     "label": "Dengue with warning signs and Severe Dengue",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [
+      "label_stitched_from_cells"
+     ],
+     "key": "T2.4"
+    },
+    {
+     "no": "4",
+     "label": "Meningococcemia",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.5"
+    },
+    {
+     "no": "5",
+     "label": "Infections in the immunocompromised and special hosts",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.6"
+    },
+    {
+     "no": "6",
+     "label": "Nosocomial infections",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.7"
+    },
+    {
+     "no": "7",
+     "label": "Diarrhea (CDAD) with severe dehydration",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.8"
+    },
+    {
+     "no": "8",
+     "label": "Needlestick injuries with high risk Hep B and HIV exposure",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [
+      "label_stitched_from_cells"
+     ],
+     "key": "T2.9"
+    },
+    {
+     "no": "9",
+     "label": "Animal Bites",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.10"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "9. C. AniDmiaagl Bniotesse and initiate management of common but complicated emerge1n cy conditions in Infectious and refer to app ropriate subspecialists:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered",
+    "( # ) Actually encountered ( X ) Read only (⊗ ) No idea",
+    "Certified Correct ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Central Nervous System Infections (Meningitis / Tetanus / Brain",
+     "recommended_min": null,
+     "raw_min": "1 each",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T3.1"
+    },
+    {
+     "no": "",
+     "label": "abscess / Subdural / epidural empyema / Rabies / Lateral and",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T3.2"
+    },
+    {
+     "no": "",
+     "label": "Cavernous Sinus Thrombosis / ENT infections",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T3.3"
+    },
+    {
+     "no": "2",
+     "label": "High-risk pneumonia / Necrotizing pneumonia",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.4"
+    },
+    {
+     "no": "3",
+     "label": "Cardiovascular infections (Myocarditis / Pericarditis with effusion /",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.5"
+    },
+    {
+     "no": "",
+     "label": "Endocarditis / Perivalvular abscess / Septic thrombophlebitis)",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T3.6"
+    },
+    {
+     "no": "4",
+     "label": "Gastrointestinal and Intraabdominal infections",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.7"
+    },
+    {
+     "no": "",
+     "label": "(Acute cholangitis / Acute bacterial peritonitis / necrotizing",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T3.8"
+    },
+    {
+     "no": "",
+     "label": "pancreatitis)",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T3.9"
+    },
+    {
+     "no": "5",
+     "label": "Genitourinary Tract Infections (UTI with sepsis / renal and perirena",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.10"
+    },
+    {
+     "no": "",
+     "label": "abscess / PID)",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T3.11"
+    },
+    {
+     "no": "6",
+     "label": "Skin and soft tissue infections (Necrotizing fasciitis / Myositis and Myonecrosis / Pyomyositis / Fournier's Gangrene)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.12"
+    },
+    {
+     "no": "",
+     "label": "Myonecrosis / Pyomyositis / Fournier's Gangrene)",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T3.13"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Myonecrosis / Pyomyositis / Fournier's Gangrene)"
+  },
+  {
+   "type": "case_table",
+   "page": 2,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered",
+    "( # ) Actually encountered ( X ) Read only (⊗ ) No idea",
+    "Certified Correct ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "7",
+     "label": "Bone and Joint Infection (Septic arthritis)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.1"
+    },
+    {
+     "no": "8",
+     "label": "Acute febrile illness (Complicated cerebral malaria / Dengue with 2 each",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [
+      "label_stitched_from_cells",
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.2"
+    },
+    {
+     "no": "",
+     "label": "warning signs / severe / Severe leptospirosis / Meningococcemia",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.3"
+    },
+    {
+     "no": "9",
+     "label": "Infections in the immunocompromised and special hosts",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.4"
+    },
+    {
+     "no": "10",
+     "label": "Nosocomial infections",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.5"
+    },
+    {
+     "no": "11",
+     "label": "Other systemic infectious diseases (Sepsis / septic shock / Extrapulmonary",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.6"
+    },
+    {
+     "no": "",
+     "label": "tuberculosis / Candidemia / Other invasive fungal diseases / HIV / AIDS /",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.7"
+    },
+    {
+     "no": "",
+     "label": "Emerging infections - SARS / Avian fl",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [
+      "continuation_table_layout_inferred"
+     ],
+     "key": "T4.8"
+    }
+   ],
+   "continuation": true
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "EmerginDg uinrfaectitoionns o -f S rAoRtSa t/i oAvni:a n1 fmlu onth"
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "2. Schedule of teaching-learning activities and workplace assessment processes:"
+  },
+  {
+   "type": "table",
+   "page": 2,
+   "rows": [
+    [
+     "",
+     "",
+     "",
+     "Mondays",
+     "Tuesdays",
+     "Wednesdays",
+     "Thursdays",
+     "Fridays",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "1st Week",
+     "",
+     "",
+     "Orientation ‘Discussion on",
+     "Department of Medicine",
+     "Infectious Disease",
+     "Rounds / answer referrals",
+     "Rounds / answer referrals with",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "how the 'Learning Contract",
+     "Conference",
+     "Conference",
+     "from other areas",
+     "Infectious Subspecialist",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "will be accomplished",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Rounds / answer referrals",
+     "Rounds",
+     "Rounds / answer referrals",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "from other areas",
+     "",
+     "from other areas",
+     "Rounds",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Rounds‘",
+     "RCI with Infectious",
+     "Rounds",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "RCI with Infectious",
+     "Subspecialist",
+     "RCI with Infectious",
+     "RCI with Infectious",
+     "RCI with Infectious",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Subspecialist",
+     "Layman's Forum with relatives",
+     "Subspecialist",
+     "Subspecialist",
+     "Subspecialist",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2nd Week",
+     "",
+     "",
+     "Rounds / answer referrals",
+     "Department of Medicine",
+     "Infectious Disease",
+     "Rounds / answer referrals",
+     "Rounds / answer referrals with",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "from other areas",
+     "Conference",
+     "Conference",
+     "from other areas",
+     "Infectious Subspecialist",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Rounds / answer referrals",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Rounds",
+     "",
+     "from other areas",
+     "Rounds",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "RCI with Infectious",
+     "RCI with Infectious",
+     "Rounds",
+     "RCI with Infectious",
+     "RCI with Infectious",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Subspecialist",
+     "Subspecialist",
+     "RCI with Infectious",
+     "Subspecialist",
+     "Subspecialist",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "Layman's Forum with relatives",
+     "Subspecialist",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "3rd Week",
+     "",
+     "",
+     "CbD and/or Mini- CEX",
+     "Department of Medicine",
+     "Infectious Disease",
+     "Rounds / answer referrals",
+     "Rounds / answer referrals with",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Rounds / answer referrals",
+     "Conference",
+     "Conference",
+     "from other areas",
+     "Infectious Subspecialist",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "from other areas",
+     "Rounds",
+     "Rounds / answer referrals",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "RCI with Infectious",
+     "from other areas",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "RCI with Infectious",
+     "Subspecialist",
+     "Rounds",
+     "Rounds",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Subspecialist",
+     "Layman's Forum with relatives",
+     "RCI with Infectious",
+     "RCI with Infectious",
+     "RCI with Infectious",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Subspecialist",
+     "Subspecialist",
+     "Subspecialist",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "4th Week",
+     "",
+     "Rounds / answer referrals",
+     "Department of Medicine",
+     "Infectious Disease",
+     "Rounds / answer referrals",
+     "Rounds / answer referrals with",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "from other areas",
+     "Conference",
+     "Conference",
+     "from other areas",
+     "Infectious Subspecialist",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "RCI with Infectious",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Rounds / answer referrals",
+     "",
+     "Subspecialist",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "from other areas",
+     "",
+     "",
+     "Prepare and do endorsemen",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "t"
+    ],
+    [
+     "",
+     "",
+     "",
+     "Rounds",
+     "",
+     "",
+     "Rounds",
+     "",
+     "to next rotator",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Rounds",
+     "",
+     "",
+     "Completion of Learning",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "RCI with Infectious",
+     "",
+     "",
+     "RCI with Infectious",
+     "",
+     "Contracts",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Subspecialist",
+     "",
+     "RCI with Infectious",
+     "Subspecialist",
+     "",
+     "Topics fulfilled/not fulfilled /",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "Layman's Forum with relatives",
+     "Subspecialist",
+     "",
+     "",
+     "completed/not completed",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Quiz",
+     "",
+     "Feedback",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Filling-up of MSF/Self-",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Assessment",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Submission of documents to",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Dept of Medicine",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "I. Additional cases, topics and procedures that the rotating resident is interested to acquire. Dept of Medicine"
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "Date of initial discussion of this learning contract: _____________________"
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "Signed:"
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "Infectious Rotator Consultant (Infectious) Section Head (Infectious)"
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "Date of final discussion / assessment / feedback / completion of learning contract:___________"
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "Signed:"
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "Infectious Rotator Consultant (Infectious) Section Head (Infectious)"
+  }
+ ],
+ "review_status": "needs_review",
+ "review_notes": [
+  "rows_without_recommended_minimum",
+  "11_rows_flagged_for_extraction_check"
+ ]
+}

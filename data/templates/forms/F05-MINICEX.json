@@ -1,0 +1,288 @@
+{
+ "template_code": "F05-MINICEX",
+ "form_no": "05",
+ "printed_label": "PCP OBE-CBTP RTP-ACC Form #5 2019",
+ "title": "Mini-Clinical Evaluation Exercise (MINI-CEX)",
+ "kind": "assessment",
+ "source_file": "PCP_OBE_Form_05_CBTP_MINICEX_RTP-ACC_2020a.pdf",
+ "edition": "2020a",
+ "pages": 1,
+ "header_fields": [
+  {
+   "key": "resident_name",
+   "label": "NAME:",
+   "type": "auto_resident"
+  },
+  {
+   "key": "year_level",
+   "label": "YEARLEVEL:",
+   "type": "auto_year_level"
+  },
+  {
+   "key": "date",
+   "label": "Date:",
+   "type": "date",
+   "required": true
+  },
+  {
+   "key": "evaluation_type",
+   "label": "Evaluation",
+   "type": "choice",
+   "options": [
+    "Formative Evaluation",
+    "Summative Evaluation"
+   ],
+   "required": true
+  },
+  {
+   "key": "area_of_rotation",
+   "label": "Area of Rotation:",
+   "type": "auto_rotation",
+   "required": true
+  }
+ ],
+ "instructions": [],
+ "scales": {
+  "s10": {
+   "min": 1,
+   "max": 10,
+   "anchors": [
+    {
+     "from": 1,
+     "to": 4,
+     "label": "UNSATISFACTORY"
+    },
+    {
+     "from": 5,
+     "to": 7,
+     "label": "SATISFACTORY"
+    },
+    {
+     "from": 8,
+     "to": 10,
+     "label": "EXCELLENT"
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "key": "D1",
+   "title": "Medical Interviewing Skills / Professionalism",
+   "items": [
+    {
+     "key": "a",
+     "text": "Facilitates patient’s telling of story and applies patient-centered interviewing skills.",
+     "scale": "s10"
+    },
+    {
+     "key": "b",
+     "text": "Gathers pertinent, complete and accurate medical history.",
+     "scale": "s10"
+    },
+    {
+     "key": "c",
+     "text": "Shows respect, compassion and empathy.",
+     "scale": "s10"
+    },
+    {
+     "key": "d",
+     "text": "Able to summarize concisely information gathered during the interview.",
+     "scale": "s10"
+    }
+   ],
+   "scoring": {
+    "method": "sum_divided",
+    "divisor": 4,
+    "requires_all_items": true,
+    "label": "Over-all score / Performance: Add scores divided by 4:"
+   },
+   "fields": [
+    {
+     "key": "feedback",
+     "label": "Feedback:",
+     "type": "text"
+    }
+   ],
+   "signatures": [
+    {
+     "role": "evaluator",
+     "label": "Evaluator’s Name/Signature/Date"
+    },
+    {
+     "role": "resident",
+     "label": "Resident’s Name/ Signature/ Date",
+     "kind": "acknowledgement"
+    }
+   ]
+  },
+  {
+   "key": "D2",
+   "title": "Physical Examination Skills",
+   "items": [
+    {
+     "key": "a",
+     "text": "Attends to patient’s comfort and privacy.",
+     "scale": "s10"
+    },
+    {
+     "key": "b",
+     "text": "Performs efficient, gentle and logical sequence of PE techniques.",
+     "scale": "s10"
+    },
+    {
+     "key": "c",
+     "text": "Keeps the patient at ease and responsive to non-verbal cues.",
+     "scale": "s10"
+    },
+    {
+     "key": "d",
+     "text": "Able to summarize, interpret and correlate findings during physical examination.",
+     "scale": "s10"
+    }
+   ],
+   "scoring": {
+    "method": "sum_divided",
+    "divisor": 4,
+    "requires_all_items": true,
+    "label": "Over-all score / Performance: Add scores divided by 4:"
+   },
+   "fields": [
+    {
+     "key": "feedback",
+     "label": "Feedback:",
+     "type": "text"
+    }
+   ],
+   "signatures": [
+    {
+     "role": "evaluator",
+     "label": "Evaluator’s Name/Signature/Date"
+    },
+    {
+     "role": "resident",
+     "label": "Resident’s Name/ Signature/ Date",
+     "kind": "acknowledgement"
+    }
+   ]
+  },
+  {
+   "key": "D3",
+   "title": "Clinical Judgment",
+   "items": [
+    {
+     "key": "a",
+     "text": "Provides rational, logical formation of initial impression.",
+     "scale": "s10"
+    },
+    {
+     "key": "b",
+     "text": "Proposes at least 3 differential diagnosis based on salient features.",
+     "scale": "s10"
+    },
+    {
+     "key": "c",
+     "text": "Offers justification for cost effective and appropriate diagnostic studies.",
+     "scale": "s10"
+    },
+    {
+     "key": "d",
+     "text": "Able to correctly interpret diagnostic studies and come up with final diagnosis.",
+     "scale": "s10"
+    }
+   ],
+   "scoring": {
+    "method": "sum_divided",
+    "divisor": 4,
+    "requires_all_items": true,
+    "label": "Over-all score / Performance: Add scores divided by 4:"
+   },
+   "fields": [
+    {
+     "key": "feedback",
+     "label": "Feedback:",
+     "type": "text"
+    }
+   ],
+   "signatures": [
+    {
+     "role": "evaluator",
+     "label": "Evaluator’s Name/Signature/Date"
+    },
+    {
+     "role": "resident",
+     "label": "Resident’s Name/ Signature/ Date",
+     "kind": "acknowledgement"
+    }
+   ]
+  },
+  {
+   "key": "D4",
+   "title": "Management Acumen",
+   "items": [
+    {
+     "key": "a",
+     "text": "Explains the rationale for an appropriate therapeutic management.",
+     "scale": "s10"
+    },
+    {
+     "key": "b",
+     "text": "Obtains an informed consent for the diagnostic and therapeutic management.",
+     "scale": "s10"
+    },
+    {
+     "key": "c",
+     "text": "Counsels regarding management with care and empathy.",
+     "scale": "s10"
+    },
+    {
+     "key": "d",
+     "text": "Able to convey to patient his condition, management and prognosis.",
+     "scale": "s10"
+    }
+   ],
+   "scoring": {
+    "method": "sum_divided",
+    "divisor": 4,
+    "requires_all_items": true,
+    "label": "Over-all score / Performance: Add scores divided by 4:"
+   },
+   "fields": [
+    {
+     "key": "feedback",
+     "label": "Feedback:",
+     "type": "text"
+    }
+   ],
+   "signatures": [
+    {
+     "role": "evaluator",
+     "label": "Evaluator’s Name/Signature/Date"
+    },
+    {
+     "role": "resident",
+     "label": "Resident’s Name/ Signature/ Date",
+     "kind": "acknowledgement"
+    }
+   ]
+  }
+ ],
+ "composite": null,
+ "signatures": [
+  {
+   "role": "evaluator",
+   "label": "Evaluator’s Name/Signature/Date"
+  },
+  {
+   "role": "resident",
+   "label": "Resident’s Name/ Signature/ Date",
+   "kind": "acknowledgement"
+  }
+ ],
+ "flags": [
+  "The form prints a score per domain only; no overall Mini-CEX score is computed.",
+  "Each domain carries its own evaluator and resident signature lines; one signature applies to all completed domains of an attempt and is printed on each domain."
+ ],
+ "version": 1,
+ "review_status": "needs_review"
+}

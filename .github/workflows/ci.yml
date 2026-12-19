@@ -1,0 +1,97 @@
+name: CI
+
+# Every push: start a local Supabase stack (real Auth + PostgREST + Postgres, migrations and demo seed applied), run the
+# database tests in a separate throwaway database, compile the TypeScript front end, and drive the app end to end in a
+# real browser (phone and desktop). Logs and screenshots are copied to the `ci-results` branch.
+# On a green run of `main`, the static site is published to GitHub Pages (branch gh-pages) when the repository variables
+# SUPABASE_URL and SUPABASE_ANON_KEY are set.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write   # only to publish results to the ci-results branch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+
+      - name: Start local Supabase (applies migrations and the demo seed)
+        run: |
+          mkdir -p ci-logs
+          npx --yes supabase@2 start 2>&1 | sed -E 's/eyJ[A-Za-z0-9._-]+/[redacted]/g; s/(sb_[a-z]+_)[A-Za-z0-9_-]+/\1[redacted]/g' > ci-logs/supabase-start.log
+          npx --yes supabase@2 status -o env > /tmp/supabase.env
+          set -a; source /tmp/supabase.env; set +a
+          echo "API_URL=${API_URL}" >> "$GITHUB_ENV"
+          echo "ANON_KEY=${ANON_KEY:-$PUBLISHABLE_KEY}" >> "$GITHUB_ENV"
+
+      - name: Database tests (separate throwaway database on the same server)
+        env: { PGPASSWORD: postgres }
+        run: tests/run_local.sh -h 127.0.0.1 -p 54322 -U postgres 2>&1 | tee ci-logs/db-tests.log
+
+      - name: Compile the front end (TypeScript, strict)
+        run: npx --yes -p typescript@5.8 tsc -p web 2>&1 | tee ci-logs/tsc.log
+
+      - name: End-to-end tests against the real local Supabase API (phone + desktop)
+        run: |
+          printf "window.PORTFOLIO_CONFIG = { supabaseUrl: '%s', anonKey: '%s', demo: true };\n" "$API_URL" "$ANON_KEY" > web/config.js
+          (python3 -m http.server 3000 --bind 127.0.0.1 --directory web > ci-logs/static-server.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:3000/ && break; sleep 1; done
+          pip install --quiet playwright==1.52.0
+          python -m playwright install --with-deps chromium > ci-logs/playwright-install.log 2>&1
+          python tests/e2e/vertical_slice.py http://127.0.0.1:3000 2>&1 | tee ci-logs/e2e-vertical.log
+          python tests/e2e/modules.py http://127.0.0.1:3000 2>&1 | tee ci-logs/e2e-modules.log
+
+      - name: Publish logs and screenshots to the ci-results branch
+        if: always()
+        run: |
+          dest=/tmp/ci-results/${GITHUB_REF_NAME//\//-}
+          mkdir -p "$dest"; cp -r ci-logs "$dest/" 2>/dev/null || true; cp -r e2e-output "$dest/" 2>/dev/null || true
+          find "$dest" -name '*.log' -exec sed -i -E 's/eyJ[A-Za-z0-9._-]+/[redacted]/g; s/(sb_[a-z]+_)[A-Za-z0-9_-]+/\1[redacted]/g' {} +
+          echo "run ${GITHUB_RUN_NUMBER} · commit ${GITHUB_SHA} · ${{ job.status }}" > "$dest/RUN.txt"
+          cd /tmp/ci-results && git init -q && git checkout -q -b ci-results
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          git add -A && git commit -qm "CI results: ${GITHUB_REF_NAME} run ${GITHUB_RUN_NUMBER}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:ci-results
+
+  pages:
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # to push the built site to gh-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build and publish the static site
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          PRODUCTION_DATA: ${{ vars.PRODUCTION_DATA }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::notice::Set repository variables SUPABASE_URL and SUPABASE_ANON_KEY to publish the site."; exit 0; fi
+          npx --yes -p typescript@5.8 tsc -p web
+          demo=true; [ "$PRODUCTION_DATA" = "enabled" ] && demo=false
+          # The URL and anon key are public by design; row-level security and the database functions protect the data.
+          printf "window.PORTFOLIO_CONFIG = { supabaseUrl: '%s', anonKey: '%s', demo: %s };\n" "$SUPABASE_URL" "$SUPABASE_ANON_KEY" "$demo" > web/config.js
+          cd web && rm -rf src tsconfig.json && touch .nojekyll
+          git init -q -b gh-pages && git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          git add -A && git commit -qm "Deploy ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:gh-pages

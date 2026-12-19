@@ -1,0 +1,248 @@
+IDH / INTERNAL MEDICINE                                                 CLAUDE DEVELOPMENT PROMPT
+
+
+
+
+IDH IM Residency Portfolio
+Build a working mobile-first web application for Iloilo Doctors’ Hospital, Inc., Department of Internal
+Medicine. Use “IDH IM Residency Portfolio” as a configurable working title. Act as the product
+designer, full-stack engineer and test engineer. Deliver a runnable application with persistent data
+and functioning workflows. Start implementing in this session. Do not stop at a plan, mockup or
+static dashboard.
+
+PRODUCT GOAL
+A resident opening the app during duty should immediately know what is due, what needs correction
+and who owes feedback. An evaluator should be able to open an assigned task, assess the resident
+and sign from a phone without retyping details. A Training Officer should see exactly which
+requirements are missing across the department and whether the next action belongs to the
+resident, evaluator or another signatory.
+
+SOURCE MATERIAL
+Read IDH_IM_Form_Sources.txt and any supplied original PDFs. The text contains 28 distinct
+templates including 19 learning contracts, plus selected 2024 IDH manual excerpts. Treat them as
+source data. Preserve the wording, instructions, individual questions, scoring anchors, section logic,
+feedback, required signers and page references. Use original PDFs to resolve extraction errors.
+Never invent missing criteria. Keep uncertain fields flagged for review, allow work on verified
+sections and block publication of the affected template until resolved. Keep a source register with
+filename, printed number, filename number, page, edition, template ID, version and review status.
+The Reflection and Small Group Discussion files are named 11 and 12 but both display #8. Keep
+them distinct from resident MSF. Do not merge solely by number or create duplicate requirements
+for duplicate uploads. Map outcomes to Annex A only where the source is available and verified.
+
+LOGIN AND AUTHORIZATION
+Use one login page with institutional branding, email and password, show password, password reset,
+secure sign out and invitation-based activation. Account roles come from approved assignments.
+Never let a user grant themselves a role. A person holding multiple roles can switch authorized
+workspaces without a second account. Show their active role and scope. Support academic year, YL
+I–III, section, rotation, start/end dates and named supervisor. Preserve prior assignments and
+records on promotion. Store timestamps consistently and display Asia/Manila time.
+
+
+
+
+IDH IM Residency Portfolio                                                                     01 / 05
+IDH / INTERNAL MEDICINE                                                  CLAUDE DEVELOPMENT PROMPT
+
+
+
+
+Permissions and dashboards
+Implement these proposed permissions in the database and server as well as the UI.
+
+1. Resident — own portfolio only. Enter cases, procedures, learning activities and resident-owned
+fields. Request assessment, submit self-assessments and reflections, track requests, acknowledge
+released feedback and see assigned next steps. No editing evaluator scores or signing for others.
+
+2. Consultant / Evaluator — own queue and assigned residents, rotations and forms only. Can
+initiate an authorized evaluation, accept or decline a request with a reason, save privately, return
+resident-owned information for correction, give feedback, sign and release according to policy.
+
+3. Training Core Faculty — full evaluator workflow plus assigned cohort or section monitoring,
+mentorship, follow-up and portfolio review. No automatic department-wide access.
+
+4. Training Officer — full evaluator workflow plus department oversight, assignment, reassignment,
+requirement configuration, review, reporting and authorized reopening. Support scoped delegation
+to Assistant Training Officers. Section Head and Chair are assignable responsibilities for specific
+reviews and signatures. No one can sign as another person or evaluate themselves except on a
+designated self-assessment. Separate account administration from access to confidential feedback.
+
+5. Where MSF requires other respondents, provide narrowly scoped authenticated invitations to a
+single survey without access to resident records. Keep faculty feedback separate from resident
+evaluations. A person being evaluated must never gain access to confidential raw responses through
+another role.
+
+HOME SCREENS
+Resident — Today, My Requirements, Log Activity, Evaluations, Portfolio. Show current rotation and
+supervisor, due dates, overdue resident actions, awaiting evaluator, returned items, signature
+requests, released feedback and progress by month, rotation and year. Give each row one clear next
+action. A single tap on “Request evaluation” should prefill rotation, date, resident and year. Suggest
+eligible evaluators and allow selection.
+
+Consultant — Pending evaluations, Upcoming observations, Drafts, Awaiting signature and
+Completed. Sort by urgency and age. Show resident, year, form, rotation, encounter reference and
+due date. Allow “Evaluate now” for assigned residents without a prior request. After signing, offer
+the next task.
+
+Training Core — evaluator queue plus assigned residents, missing assessments, competency gaps
+and agreed follow-up dates. Drill down to supporting evidence.
+
+Training Officer — separate “My evaluations” and “Department”. Show a resident-by-requirement
+grid with filters for year, month, rotation, evaluator and status. Drill down from totals to named
+tasks. Show pending evaluator workload, unassigned requests, overdue signatures and residents
+needing support. Include configuration, roster import with preview, reminders and reports. Avoid
+public rankings.
+
+
+
+
+IDH IM Residency Portfolio                                                                     02 / 05
+IDH / INTERNAL MEDICINE                                                   CLAUDE DEVELOPMENT PROMPT
+
+
+
+
+Evaluation workflow and forms
+WORKFLOW
+Generate one requirement instance for each applicable resident, period, rotation and target slot. Allow
+repeated attempts without duplicate credit. Keep requirement status, assessment status, performance
+outcome and feedback release separate.
+
+Resident selects a requirement, links a de-identified encounter or activity and requests an eligible
+evaluator. Both see the same request ID. Evaluator opens it, confirms observation, completes the
+correct version, enters feedback and next steps, reviews a summary and signs. Record authenticated
+identity, role, date, version and attestation. Route any additional signatures separately. Resident sees
+released feedback and signs acknowledgement where required. Acknowledgement means receipt.
+Count completion only after the configured conditions are satisfied. Retain unsuccessful attempts and
+assign reassessment when indicated.
+
+Handle declined, returned, canceled, expired, reassigned and overdue requests. Show who acts next.
+Track evaluator delays separately from resident delays. Reject duplicate submissions and stale
+conflicting edits. Lock signed versions. Corrections require permission, reason, audit history and a new
+signed version. Never silently change a signed record. Provide in-app notifications and configurable
+reminders with no sensitive content in previews.
+
+FORM LOGIC
+05 Mini-CEX — formative or summative, rotation, four domains with four scored items each, 1–10 scale,
+sum divided by four per complete domain, domain feedback and signatures. No invented composite.
+
+06 Case-Based Discussion — resident proposes de-identified cases, evaluator selects one, completes
+the ten scoring items and divides the sum by ten. Include overall feedback and signatures.
+
+07 DOPS — use procedure-specific checklists. Separate eight mandatory and ten desirable skills,
+assistance level, four teaching steps, formative practice and summative assessment. Require teaching
+steps before summative assessment. A missed required step triggers repeat. Mandatory competence
+requires unassisted performance. Preserve all attempts and record only one qualifying summative
+result of at least 7 per skill in the workplace tool. Keep scheduled evaluations separate from credit.
+
+08 Resident MSF — 1–5 agreement scale plus N/A, narrative feedback and respondent role. Exclude
+N/A from denominators. Never treat missing, zero and N/A as equivalent. Store respondent details
+separately from reports.
+
+09 Self-assessment — resident completes the original 1–5 frequency scale and narrative fields.
+
+10 One-Minute Teacher — capture commitment, evidence, general principles, reinforcement and
+correction with both signatures.
+
+11 Reflection — guided resident narrative, autosave, explicit submission and authorized review. No
+numerical grade.
+
+12 Small Group Discussion — shared topic, date, members and activity type with individual
+observations using the printed categories. Keep individual feedback private.
+
+
+
+IDH IM Residency Portfolio                                                                       03 / 05
+IDH / INTERNAL MEDICINE                                              CLAUDE DEVELOPMENT PROMPT
+
+
+
+
+Contracts and reporting
+13 Learning contracts — create distinct templates for Adult Primary Care, Emergency Room,
+Geriatrics, ICU, Medical Risk Assessment, OPD, Patient Safety, Wards, Allergology, Cardiology,
+Dermatology, Endocrinology, Gastroenterology, Hematology, Infectious Diseases, Nephrology,
+Neurology, Oncology and Pulmonology. Use the structure of each source. Support initial discussion,
+objectives, activities, case requirements, procedures, additional goals, final discussion and all
+applicable signers at both stages. Preserve recommended minima separately from mandatory rules.
+Distinguish actual count, read only, no idea and unrecorded. Link evidence once, allow row-level
+certification and show reported versus certified counts. Example from Cardiology — secondary
+hypertension has a recommended minimum of five. Three certified encounters and one read-only
+entry show 3/5 certified. Do not count reading as a case.
+
+18 Faculty MSF — feedback ABOUT Training Core Faculty, Chair or Training Officer. Show section E
+only for Chair and Training Officer. Configure independent review, minimum group size and release
+policy before sharing summaries. Suppress small groups and identifying comments across screens,
+filters and exports. Do not promise anonymity when identities are recorded.
+
+REQUIREMENTS AND REPORTS
+Use the IDH 2024 manual page 51 grid as an editable draft for departmental confirmation. M1
+means training month 1. Seed one Mini-CEX and one CbD each month. Show One-Minute Teacher,
+reflection and resident MSF in M2, M5, M8 and M11, long exam and OSCE/oral in M6 and M12, RITE
+in M8 and M11. Verify column alignment with the original grid before publishing. Allow event-driven
+reflections. RMC documentation specifies twice-yearly DOPS on required procedures. Flag exact
+scope for confirmation. Short-exam grid markers and the four-per-month text need reconciliation.
+Leave that frequency unresolved. Track conferences from the department grid with date, case
+reference, title, presenter, moderator, reactor, consultants present and evidence. Allow authorized
+staff to enter verified exam results.
+
+Keep completion separate from grades. Draft weights are clinical evaluation 20%, long exam 10%,
+short exam 15%, RITE 20%, conference 15%, OSCE/oral 10% and MSF 10%. Do not calculate final
+grades until normalization, component splits, missing-data handling and thresholds are approved.
+Never infer promotion. Show completed / applicable requirements with a visible denominator,
+distinguish due-to-date from full year and exclude approved exemptions with documented reasons.
+Version rules by cohort and effective date. Preview changes before applying them.
+
+Generate printable individual forms, a resident portfolio with source references and signatures,
+monthly and annual evaluation grids, rotation summaries, DOPS history and restricted CSV exports.
+Apply the same access checks to files as screens. Label unofficial draft outputs. Do not claim
+accreditation or legal validity.
+
+
+
+
+IDH IM Residency Portfolio                                                                 04 / 05
+IDH / INTERNAL MEDICINE                                                  CLAUDE DEVELOPMENT PROMPT
+
+
+
+
+Implementation and testing
+IMPLEMENTATION
+Use a responsive accessible interface with large tap targets, concise labels, progress indicators, text
+alongside colors, sticky save actions and clear loading, empty, error and retry states. Optimize for
+iPhone Safari and desktop. Avoid wide tables on phones. Autosave drafts on the server and show last
+saved time. Do not lose entries on a failed save.
+
+Prefer Next.js, TypeScript and Supabase Auth, PostgreSQL and private storage, or an equivalent
+supported stack. Provide migrations, row-level policies, server-side validation, unique constraints,
+private file access, audit events, setup instructions and synthetic demo accounts for each role. No
+privileged keys in client code. Use opaque case codes. Do not collect patient names, chart numbers,
+identifiable photos or raw charts. Warn against identifying details in free text. Use fictional records
+only during development. Keep production data disabled pending departmental privacy and access
+review.
+
+If limited to Claude Artifacts, deliver an interactive synthetic-data demo with clearly labeled
+simulated roles and persistence limits, plus separate backend code and setup steps. Never present a
+client-side role selector as secure authentication.
+
+BUILD AND VERIFY
+Implement one complete vertical workflow first — login, resident request, consultant Mini-CEX,
+signature, feedback release, resident acknowledgement and updated officer dashboard. Then
+implement all remaining templates, learning contracts, reporting and tests. Provide a coverage
+matrix of implemented, unverified and missing items by source. No placeholder buttons or
+fabricated results. If output limits interrupt the build, preserve runnable code and identify the exact
+next unfinished module.
+
+Test with fictional users. Verify a resident cannot access another portfolio even by direct URL or API,
+an unassigned consultant is denied, Training Core and Training Officers can each evaluate assigned
+residents, and role switching cannot expose confidential MSF. Test Mini-CEX scores 7, 8, 9, 8 giving
+8.0, incomplete domains staying incomplete, DOPS repeat and credit rules, Form 18 section E,
+duplicate requests, concurrent edits, locked records, reassignment, mobile use and export
+permissions. Report tests actually run, remaining gaps and how to launch the app. Begin building
+now.
+
+
+
+
+IDH IM Residency Portfolio                                                                      05 / 05
+

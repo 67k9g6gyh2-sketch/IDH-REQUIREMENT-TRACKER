@@ -1,0 +1,36 @@
+name: Deploy database
+
+# Run by hand (Actions → Deploy database → Run workflow). Applies the migrations to the hosted Supabase project and
+# deploys the admin-invite Edge Function. Optionally loads the DEMO seed (fictional accounts) — never on a project that
+# holds real residents.
+# Needs: secrets SUPABASE_ACCESS_TOKEN and SUPABASE_DB_PASSWORD, variable SUPABASE_PROJECT_REF, and (for invitation
+# links) variable SITE_URL, e.g. https://<user>.github.io/IDH-IM-PORTFOLIO/
+on:
+  workflow_dispatch:
+    inputs:
+      load_demo_seed:
+        description: Load the demo seed (fictional accounts and data)
+        type: boolean
+        default: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      REF: ${{ vars.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Link and push migrations
+        run: |
+          npx --yes supabase@2 link --project-ref "$REF" -p "$SUPABASE_DB_PASSWORD"
+          if [ "${{ inputs.load_demo_seed }}" = "true" ]; then npx --yes supabase@2 db push --include-seed -p "$SUPABASE_DB_PASSWORD";
+          else npx --yes supabase@2 db push -p "$SUPABASE_DB_PASSWORD"; fi
+      - name: Deploy the invitation function
+        run: |
+          npx --yes supabase@2 functions deploy admin-invite --project-ref "$REF"
+          if [ -n "${{ vars.SITE_URL }}" ]; then npx --yes supabase@2 secrets set --project-ref "$REF" INVITE_REDIRECT_ORIGIN="${{ vars.SITE_URL }}"; fi

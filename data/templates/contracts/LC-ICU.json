@@ -1,0 +1,4088 @@
+{
+ "template_code": "LC-ICU",
+ "form_no": "13",
+ "title": "Learning Contract — Intensive Care Unit",
+ "area": "Intensive Care Unit",
+ "scope": "general",
+ "edition": "2024",
+ "source_file": "PCP_OBE_Form_13_LC_ICU_2024.pdf",
+ "printed_form_label": "PCP OBE-CBTP RTP-ACC Form # 13 2019",
+ "pages": 9,
+ "signoffs": [
+  {
+   "stage": "initial",
+   "date_label": "Date of initial discussion of this learning contract",
+   "signers": [
+    "Rotator",
+    "Training Officer",
+    "Section Chief"
+   ]
+  },
+  {
+   "stage": "final",
+   "date_label": "Date of final discussion / assessment / feedback / completion of learning contract",
+   "signers": [
+    "Rotator",
+    "Training Officer",
+    "Section Chief"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "type": "text",
+   "page": 1,
+   "text": "PCP OBE-CBTP IN INTERNAL MEDICINE"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "LEARNING CONTRACT"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Section of INTENSIVE CARE UNIT"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Institution: ILOILO DOCTORS’ HOSPITAL, INC."
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Name of Resident:"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Inclusive dates of rotation:"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Section Chief:"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Section Training Officer:"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "I. Expected general outcome of rotation: After the one month sub-specialty rotation in ICU during YL III, the medical resident is"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "expected to acquire the competences for YL III."
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "II.Expected specific outcomes of rotation or (intermediate competencies and corresponding contents):"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "I. Diagnose and initiate management on common but complicated substances / drugs causing toxicology and"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "poisoning and refer to appropriate subspecialists:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Substances / Drugs",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Caustic (Alkali / Acid)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.1"
+    },
+    {
+     "no": "2",
+     "label": "Drug overdose",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.2"
+    },
+    {
+     "no": "2.1",
+     "label": "Prescription Drugs (e.g. INH, Acetaminophen, etc.)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.3"
+    },
+    {
+     "no": "2.2",
+     "label": "Alcohol and Substance Abuse (e.g. Methamphetamine)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.4"
+    },
+    {
+     "no": "3",
+     "label": "Heavy Metal (e.g. Lead, Cyanide and Organophosphate",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.5"
+    },
+    {
+     "no": "4",
+     "label": "Fish, plant and chemical poisoning (red tide, cyanide, etc.)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.6"
+    },
+    {
+     "no": "5",
+     "label": "Snake, Marine Envenomation and Insect bites",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.7"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "5. II. DSinaagkneo, sMea arinnde iEnnitviaetneo mmaatnioang eamnde Innts oenct cboitmesm on but complicated m1e dical conditions/disea ses and refer to appropria te"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "subspecialists in Cardiovascular / Circulatory System:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Secondary Hypertension",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.1"
+    },
+    {
+     "no": "2",
+     "label": "Bradyarrhythmias (Sinus and AV nodal diseases)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.2"
+    },
+    {
+     "no": "3",
+     "label": "Supraventricular Tachyarrhythmias uncontrolled (Atrial fibrillation / Atrial flutter / Supraventricular tachycardia)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.3"
+    },
+    {
+     "no": "4",
+     "label": "Ventricular Tachyarrhythmias, uncontrolled (Ventribular tachycardia / fibrillation / Torsaded de pointes)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.4"
+    },
+    {
+     "no": "5",
+     "label": "Cardiomyopathies (Restrictive / Hypertrophic / Dilated / Myocarditis)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.5"
+    },
+    {
+     "no": "6",
+     "label": "Aortic Aneurysm",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.6"
+    },
+    {
+     "no": "7",
+     "label": "Valvular Heart Diseases",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.7"
+    },
+    {
+     "no": "8",
+     "label": "Pericardial Diseases (Constrictive pericarditis / Pericardial effusion)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.8"
+    },
+    {
+     "no": "9",
+     "label": "Peripheral Artery Disease (Acute / Critical Limb Ischemia)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.9"
+    },
+    {
+     "no": "10",
+     "label": "Mesenteric Artery Disease",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.10"
+    },
+    {
+     "no": "11",
+     "label": "Pulmonary Hypertension",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.11"
+    },
+    {
+     "no": "12",
+     "label": "Toxins and the heart",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.12"
+    },
+    {
+     "no": "13",
+     "label": "Trauma",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.13"
+    },
+    {
+     "no": "14",
+     "label": "Cardiovascular Manifestations of Connective Tissue Diseases (Takayasus Arteritis / Giant cell arteritis / SLE / Other vasculitides)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.14"
+    },
+    {
+     "no": "15",
+     "label": "Cardiac Diseases in Pregnancy",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.15"
+    },
+    {
+     "no": "16",
+     "label": "Congenital Heart Diseases in the Adult",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T2.16"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "16. III. CDoianggneonistael aHneda ritn Ditiisaetea smeas nina gtheem Aednut lto n common but complicated e2m ergency conditions an d refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "subspecialist in Cardiovascular / Circulatory System:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Acute Coronary Syndrome (STEMI Killip III-IV / NSTEMI – Killip III-IV)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.1"
+    },
+    {
+     "no": "2",
+     "label": "Sudden Cardiac Death",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.2"
+    },
+    {
+     "no": "3",
+     "label": "Arrhythmias (if complicated) – AFV with RVR / SVT / Ventricular tachycardia – fibrillation / Torsades de pointes / Symptomatic AV Block",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.3"
+    },
+    {
+     "no": "4",
+     "label": "Pericardial Tamponade",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T3.4"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "4. Pericardial Tamponade 1"
+  },
+  {
+   "type": "case_table",
+   "page": 2,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "5",
+     "label": "Acute Limb Ischemia",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T4.1"
+    }
+   ],
+   "continuation": true
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "5. IV. DAicaugten oLsime ba Insdc hineimtiiaat e management of common but complicated m1e dical conditions / dise ases and refer to"
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "appropriate subspecialist in Digestive System:"
+  },
+  {
+   "type": "case_table",
+   "page": 2,
+   "columns": [
+    "Medical Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Caustic Injury - Alkali / Acid",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.1"
+    },
+    {
+     "no": "2",
+     "label": "Gastroparesis (Chronic gastritis / H. pylori / portal hypertensive gastropathy / Stress)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.2"
+    },
+    {
+     "no": "3",
+     "label": "Peptic Ulcer Disease (ASA / NSAID / H. pylori negative / Complications – hemorrhage / penetration / perforation / obstruction)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.3"
+    },
+    {
+     "no": "4",
+     "label": "Acute / Chronic Pancreatitis, Complicated",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.4"
+    },
+    {
+     "no": "5",
+     "label": "Complicated Gallstone Disease",
+     "recommended_min": 4,
+     "raw_min": "4",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.5"
+    },
+    {
+     "no": "6",
+     "label": "Fulminant Hepatitis / Drug induced liver injury",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.6"
+    },
+    {
+     "no": "7",
+     "label": "Portal Hypertension - Esophageal / Gastric Varices",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.7"
+    },
+    {
+     "no": "8",
+     "label": "Hepatic Encephalophathy",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.8"
+    },
+    {
+     "no": "9",
+     "label": "Hepatorenal Syndrome",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.9"
+    },
+    {
+     "no": "10",
+     "label": "Hepatocellular Adenoma / Cavernous Hemangioma / Focal Nodular Hyperplasia / Hepatic cysts",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.10"
+    },
+    {
+     "no": "11",
+     "label": "Irritable Bowel Syndrome with Constipation / Diarrhea / Mixed Type",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.11"
+    },
+    {
+     "no": "12",
+     "label": "Intestinal Obstruction",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T5.12"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "12. V. DInitaegsntinoasle O abnsdtr uincittiioant e management of common but complicated em2 ergency conditions an d refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "subspecialist in Digestive System:"
+  },
+  {
+   "type": "case_table",
+   "page": 2,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Upper Bleeding: Non- Variceal / Variceal",
+     "recommended_min": null,
+     "raw_min": "1 each",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T6.1"
+    },
+    {
+     "no": "2",
+     "label": "Lower GI Bleeding: Diverticular Bleeding / Angiodysplasia",
+     "recommended_min": null,
+     "raw_min": "1 each",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T6.2"
+    },
+    {
+     "no": "3",
+     "label": "Caustic Injury of Esophagus: Acid / Alkali",
+     "recommended_min": null,
+     "raw_min": "1 each",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T6.3"
+    },
+    {
+     "no": "4",
+     "label": "Foreign Bodies Ingestion",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.4"
+    },
+    {
+     "no": "5",
+     "label": "Boerhaeve's Syndrome",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.5"
+    },
+    {
+     "no": "6",
+     "label": "Acute Abdomen: Perforated Viscus, Acute Appendicitis, Acute Necrotizing Pancreatitis, Acute Complicated Diverticulitis, Intestinal Obstruction, Toxic Megacolon, Intussusception, Volvulus, Mesenteric Ischemia/Infarction",
+     "recommended_min": null,
+     "raw_min": "1 each",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T6.6"
+    },
+    {
+     "no": "7",
+     "label": "Acute Hepatic Encephalopathy",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.7"
+    },
+    {
+     "no": "8",
+     "label": "Acute Liver Failure",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.8"
+    },
+    {
+     "no": "9",
+     "label": "Ascending Cholangitis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T6.9"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "9. VI. ADsicaegnndoinsge Canhdol ainnigtiiatitse management on common but complicated m1 edical conditions / dise ases and refer to"
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "appropriate subspecialists in Endocrine System:"
+  },
+  {
+   "type": "case_table",
+   "page": 2,
+   "columns": [
+    "Medical Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Hypoglycemia Diabetes (Severe)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.1"
+    },
+    {
+     "no": "",
+     "label": "Hypoglycemia in Non-diabetics (Moderate / Severe)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.2"
+    },
+    {
+     "no": "4",
+     "label": "Pancreatic and GIT tumors: Insulinoma / Glucagonoma / Somastatinoma / Gastrinoma / Syndromic Pancreatic Tumors (MEN 1) / Carcinoid Tumor",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.3"
+    },
+    {
+     "no": "5",
+     "label": "Type 1 diabetes mellitus",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.4"
+    },
+    {
+     "no": "6",
+     "label": "Gestational diabetes mellitus",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.5"
+    },
+    {
+     "no": "",
+     "label": "Diabetes Complications (Nephropathy / Retinopathy / Autonomic neuropathy / Foot complications",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.6"
+    },
+    {
+     "no": "",
+     "label": "Metabolic syndrome and related disorders (Polycystic ovary syndrome / Obesity / Lipoprotein abnormalities)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.7"
+    },
+    {
+     "no": "",
+     "label": "Hyperthyroidism (Moderate / Severe)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.8"
+    },
+    {
+     "no": "",
+     "label": "Hypothyroidism (Moderate / Severe)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.9"
+    },
+    {
+     "no": "",
+     "label": "Thyroid adenoma",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.10"
+    },
+    {
+     "no": "",
+     "label": "Bone and Mineral Metabolism",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T7.11"
+    },
+    {
+     "no": "19",
+     "label": "PTH related: Destruction of the parathyroid glands / Pseudohypoparathyroidism",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.12"
+    },
+    {
+     "no": "20",
+     "label": "Metabolic Bone Disease: Osteoporosis / Osteomalacia and Rickets / Osteopetrosis",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.13"
+    },
+    {
+     "no": "21",
+     "label": "Kidney stones",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.14"
+    },
+    {
+     "no": "",
+     "label": "Cushing Syndrome",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.15"
+    },
+    {
+     "no": "22",
+     "label": "ACTH independent (adrenal glucocorticoid overproduction): Adrenal Adenoma / Bilateral",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T7.16"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 2,
+   "text": "overproduction): Adrenal Adenoma / Bilateral"
+  },
+  {
+   "type": "case_table",
+   "page": 3,
+   "columns": [
+    "Medical Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "",
+     "label": "Micronodular Hyperplasia / Bilateral Macronodular Hyperplasia",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T8.1"
+    },
+    {
+     "no": "23",
+     "label": "Adrenal Incidentaloma",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T8.2"
+    },
+    {
+     "no": "",
+     "label": "Disorders of Posterior Pituitary Lobe Hormones (ADH insufficiency – Diabetes insipidus / SIADH)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T8.3"
+    },
+    {
+     "no": "",
+     "label": "Disorders of the Testis and Male Reproductinve organs (Andropause / Gynecomastia)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T8.4"
+    },
+    {
+     "no": "",
+     "label": "Disorders of the Ovaries and Female Reproductive organs (Menopause / Infertility)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T8.5"
+    },
+    {
+     "no": "",
+     "label": "Disorders of Growth and Development (Klinefelter’s / Turner’s)",
+     "recommended_min": null,
+     "raw_min": "0-1",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T8.6"
+    }
+   ],
+   "continuation": true
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "VII.T Durinaegrn’so)s e and initiate management on common but complicated emergency conditions and refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "subspecialists in Endocrine System:"
+  },
+  {
+   "type": "case_table",
+   "page": 3,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "DKA (severe)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.1"
+    },
+    {
+     "no": "2",
+     "label": "HHS (mod to severe)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.2"
+    },
+    {
+     "no": "3",
+     "label": "Severe or persistent hypoglycemia or hypoglycemia of insulinoma",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.3"
+    },
+    {
+     "no": "4",
+     "label": "Thyroid Emergencies (Thyroid storm / Myxedema)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.4"
+    },
+    {
+     "no": "5",
+     "label": "Hypercalcemic emergency",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.5"
+    },
+    {
+     "no": "6",
+     "label": "Hypocalcemia (severe)/tetany",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.6"
+    },
+    {
+     "no": "7",
+     "label": "Adrenal crisis (insufficiency)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.7"
+    },
+    {
+     "no": "8",
+     "label": "Diabetes Insipidus",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.8"
+    },
+    {
+     "no": "9",
+     "label": "Necrotizing fasciitis and other diabetic foot emergencies",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T9.9"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "9. VIIIN. eDciraogtinzoinsge faanscdii tiinsi taiantde o mthaenr adgiaebmeteicn tf oooft ceommemrgoenn cbieust complicated m3 edical conditions / dis eases and refer to"
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "appropriate subspecialist in Hematopoietic / Lymphoid System:"
+  },
+  {
+   "type": "case_table",
+   "page": 3,
+   "columns": [
+    "Medical Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Red cell disorders: Anemias (Anemia in the setting of renal / endocrine / liver diseases)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T10.1"
+    },
+    {
+     "no": "2",
+     "label": "Erythrocytosis / Polycythemia",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T10.2"
+    },
+    {
+     "no": "3",
+     "label": "Red cell disorders: Hemolytic anemias (Immune hemolytic anemia / Paroxysmal nocturnal hemoglobinuria)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T10.3"
+    },
+    {
+     "no": "4",
+     "label": "Bone marrow failure syndromes (Aplastic anemia / Pure red cell aplasia)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T10.4"
+    },
+    {
+     "no": "5",
+     "label": "Iron overload",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T10.5"
+    },
+    {
+     "no": "6",
+     "label": "Hematopoietic-Lymphoid Neoplasms (Polycytemia vera / Essential thrombocytosis / complications of cancer treatment)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T10.6"
+    },
+    {
+     "no": "7",
+     "label": "Hemostasis and Thrombosis (Hemophilias / Immune thrombocytopenia / DIC / Hemostatic problems in liver and renal disease / Heparin-induced thrombocytopenia / Thrombotic thrombocytopenia purpura / Hemolytic-uremic syndrome / Venous thromboembolism)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T10.7"
+    },
+    {
+     "no": "8",
+     "label": "Consultative hematology (Hematologic manifestations of systemic diseases, Hematologic complications/conditions in obstetrics, Preoperative evaluation in the presence of hematologic conditions)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T10.8"
+    },
+    {
+     "no": "9",
+     "label": "Transfusion medicine (Properties of blood components, Blood groups / Coombs test and RBC antibody identification)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T10.9"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "IX. iDdeiangtifnicoasteio an)n d initiate management of common but complicated emergency conditions and refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "subspecialist in Hematopoietic / Lymphoid System:"
+  },
+  {
+   "type": "case_table",
+   "page": 3,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Febrile neutropenia",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T11.1"
+    },
+    {
+     "no": "2",
+     "label": "Hyperviscosity syndromes",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T11.2"
+    },
+    {
+     "no": "3",
+     "label": "Disseminated intravascular coagulation",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T11.3"
+    },
+    {
+     "no": "4",
+     "label": "Overdosage of thrombolytic therapy",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T11.4"
+    },
+    {
+     "no": "5",
+     "label": "Massive blood transfusion",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T11.5"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "5. X. DMiaasgsnivoes eb loaondd tirnaintisaftues imona nagement on common but complicated m1e dical conditions/disease s and refer to"
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "appropriate subspecialists in Immune System and Allergy:"
+  },
+  {
+   "type": "case_table",
+   "page": 3,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Anaphylaxis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T12.1"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 3,
+   "text": "1. Anaphylaxis 1"
+  },
+  {
+   "type": "case_table",
+   "page": 4,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "2",
+     "label": "Drug Reactions",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T13.1"
+    },
+    {
+     "no": "3",
+     "label": "Food Reactions",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T13.2"
+    },
+    {
+     "no": "4",
+     "label": "Urticaria / Angioedema",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T13.3"
+    },
+    {
+     "no": "5",
+     "label": "Antiphospholipid Antibody Syndrome (APAS)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T13.4"
+    }
+   ],
+   "continuation": true
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "5. XI. ADnitaipghnoosspeh aonlipdi di nAitnitaibteo dmya Snyangdermomene t( AonP AcSo)m mon but complicated e1m ergency conditions and refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "subspecialists in Immune System and Allergy:"
+  },
+  {
+   "type": "case_table",
+   "page": 4,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Anaphylaxis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T14.1"
+    },
+    {
+     "no": "2",
+     "label": "Angioedema",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T14.2"
+    },
+    {
+     "no": "3",
+     "label": "ABO incompatibility",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T14.3"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "3. XII.A DBiOag inncoosme paantidb iilnityit iate management common but complicated med1 ical conditions / diseases and refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "subspecialists in Infectious Diseases:"
+  },
+  {
+   "type": "case_table",
+   "page": 4,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Central Nervous System Infection (subdural and epidural empyema / neurocysticercosis / toxoplasmosis)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.1"
+    },
+    {
+     "no": "2",
+     "label": "Pleuropulmonary and Bronchial Infections (Pneumonia – high risk / empyema / abscess / necrotizing pneumonia)",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.2"
+    },
+    {
+     "no": "3",
+     "label": "Cardiovascular infections (Myocarditis/ septic thrombophlebitis)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.3"
+    },
+    {
+     "no": "4",
+     "label": "Skin and soft tissue infections (Fascitis / Frounier’s gangrene)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.4"
+    },
+    {
+     "no": "5",
+     "label": "Bone and Joint Infections (Osteomyelitis / septic arthritis / reactive arthritis / prosthetic bone and joint infections)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.5"
+    },
+    {
+     "no": "",
+     "label": "Tropical Infections",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T15.6"
+    },
+    {
+     "no": "6",
+     "label": "Malaria (complicated)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.7"
+    },
+    {
+     "no": "7",
+     "label": "Enteric fever/typhoid fever with complications",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.8"
+    },
+    {
+     "no": "8",
+     "label": "Dengue fever - Severe",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.9"
+    },
+    {
+     "no": "9",
+     "label": "Leptospirosis (moderate-severe)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.10"
+    },
+    {
+     "no": "10",
+     "label": "Filariasis / Schistosomiasis / Paragonimiasis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.11"
+    },
+    {
+     "no": "11",
+     "label": "Other systemic infectious diseases (Severe sepsis/Septic shock / extrapulmonary tuberculosis / candidemia / other invasive fungal diseases / meningococcemia / HIV/ AIDS / FUO",
+     "recommended_min": 15,
+     "raw_min": "15",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.12"
+    },
+    {
+     "no": "12",
+     "label": "Sexually Transmitted Diseases (STDs) (Blood-borne infections (HBV, HCV, HPV, except HIV, HSV, Syphillis)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.13"
+    },
+    {
+     "no": "13",
+     "label": "Infections in the immunocompromised and special hosts",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.14"
+    },
+    {
+     "no": "14",
+     "label": "Nosocomial / Health-care associated infections",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.15"
+    },
+    {
+     "no": "15",
+     "label": "Bloodstream infections ( Bacteremia / Candidemia)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.16"
+    },
+    {
+     "no": "16",
+     "label": "Multi-drug (MDR)/PAN-drug Resistant (PDR) Organism",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.17"
+    },
+    {
+     "no": "17",
+     "label": "Adverse Events to antimicrobials",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.18"
+    },
+    {
+     "no": "18",
+     "label": "Multiple Infections in a Single Host (Recognition / choose appropriate and cost-effective antimicrobial)",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T15.19"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "XIIIc. hDoioasgen aopsper oapnrdia itnei taiantde c mosatn-eafgfeecmtiveen ta notfi mcoicmrombioanl) but complicated emergency conditions and refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "subspecialists in Infectious Diseases:"
+  },
+  {
+   "type": "case_table",
+   "page": 4,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Central Nervous System Infections (Meningitis / Tetanus / Brain abscess / Subdural / epidural empyema / Rabies / Lateral and Cavernous Sinus Thrombosis / ENT infections)",
+     "recommended_min": null,
+     "raw_min": "1 each",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T16.1"
+    },
+    {
+     "no": "2",
+     "label": "High-risk pneumonia / Necrotizing pneumonia",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.2"
+    },
+    {
+     "no": "3",
+     "label": "Cardiovascular infections ( Myocarditis / Pericarditis with effusion / Endocarditis / Perivalvular abscess / Septic thrombophlebitis)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.3"
+    },
+    {
+     "no": "4",
+     "label": "Gastrointestinal and Intraabdominal infections (Acute cholangitis / Acute bacterial peritonitis / necrotizing pancreatitis)",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.4"
+    },
+    {
+     "no": "5",
+     "label": "Genitourinary Tract Infections (UTI with sepsis / renal and perirenal abscess / PID)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.5"
+    },
+    {
+     "no": "6",
+     "label": "Skin and soft tissue infections ( Necrotizing fasciitis / Myositis and Myonecrosis / Pyomyositis / Fournier’s Gangrene)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.6"
+    },
+    {
+     "no": "7",
+     "label": "Bone and Joint Infection (Septic arthritis)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T16.7"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 4,
+   "text": "7. Bone and Joint Infection (Septic arthritis) 1"
+  },
+  {
+   "type": "case_table",
+   "page": 5,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "8",
+     "label": "Acute febrile illness (Complicated cerebral malaria / Dengue with warning signs / severe / Severe leptospirosis / Meningococcemia)",
+     "recommended_min": null,
+     "raw_min": "2 each",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T17.1"
+    },
+    {
+     "no": "9",
+     "label": "Infections in the immunocompromised and special hosts",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T17.2"
+    },
+    {
+     "no": "10",
+     "label": "Nosocomial infections",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T17.3"
+    },
+    {
+     "no": "11",
+     "label": "Other systemic infectious diseases ( Sepsis / septic shock / Extrapulmonary tuberculosis / Candidemia / Other invasice fungal diseases / HIV / AIDS / Emerging infections – SARS / Avian flu",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T17.4"
+    }
+   ],
+   "continuation": true
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "XIVE. mDeiarggninogs ein afencdt iionnitsia –te S mARanSa /g Aemviaenn tf loun common but complicated medical conditions/diseases and refer to"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "appropriate subspecialists in Integumentary System:"
+  },
+  {
+   "type": "case_table",
+   "page": 5,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Papulosquamous and Eczematous Dermatoses (Psoriasis / Lichen Planus / Atopic Dermatitis)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.1"
+    },
+    {
+     "no": "2",
+     "label": "Urticarias, Erythemas, and Purpuras (Urticaria and angioedema / Erythema multiforme / Stevens- Johnson Syndrome / Toxic epidermal necrolysis / drug reactions",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.2"
+    },
+    {
+     "no": "3",
+     "label": "Cutaneous Manifestations of Microvascular Occlusion Syndromes / Vasculitis / Pregnancy Dermatoses",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.3"
+    },
+    {
+     "no": "4",
+     "label": "Adnexal Diseases (Acne vulgaris / Rosacea)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.4"
+    },
+    {
+     "no": "5",
+     "label": "Lupus Erythematosus",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.5"
+    },
+    {
+     "no": "6",
+     "label": "Hair, Nails and Mucous Membranes",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.6"
+    },
+    {
+     "no": "7",
+     "label": "Infections, Infestations, and Bites (Bacterial / Mycobactrial / Fungal)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.7"
+    },
+    {
+     "no": "8",
+     "label": "Disorders due to Physical Agents (Photodermatologic Disorders / Environmental and Sports Related / Drug abuse / Foreign body reactions)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T18.8"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "XVa. bDuiaseg n/ oFsoere aignnd binoidtyia rteea mctaionnasg) ement of common but complicated emergency conditions and refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "subspecialist in Integumentary System:"
+  },
+  {
+   "type": "case_table",
+   "page": 5,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Meningococcemia",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T19.1"
+    },
+    {
+     "no": "2",
+     "label": "Angioedema",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T19.2"
+    },
+    {
+     "no": "3",
+     "label": "Stevens-Johnson Syndrome",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T19.3"
+    },
+    {
+     "no": "4",
+     "label": "Toxic Epidermal Necrolysis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T19.4"
+    },
+    {
+     "no": "5",
+     "label": "Necrotizing Fasciitis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T19.5"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "5. XVNI. eDciraogtinzoinsge F aansdc iiitnisi tiate management of common but complicated 1m edical conditions / disea ses and refer to"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "appropriate subspecialists in Musculo / Skeletal System:"
+  },
+  {
+   "type": "case_table",
+   "page": 5,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Inflammatory arthritis (RA, SPA)",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T20.1"
+    },
+    {
+     "no": "2",
+     "label": "Sero Negative Spondyloarthritis",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [],
+     "key": "T20.2"
+    },
+    {
+     "no": "3",
+     "label": "Psoriatic arthritis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T20.3"
+    },
+    {
+     "no": "4",
+     "label": "Inflammatory Bowel Disease",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T20.4"
+    },
+    {
+     "no": "5",
+     "label": "Ankylosing Spondylitis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T20.5"
+    },
+    {
+     "no": "6",
+     "label": "Acute Arthritides (Crystal related arthropathy / Reactive arthritides)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T20.6"
+    },
+    {
+     "no": "7",
+     "label": "Connective Tissue Diseases (SLE / Other CTDs)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T20.7"
+    },
+    {
+     "no": "8",
+     "label": "Infections (TB / Septic)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T20.8"
+    },
+    {
+     "no": "9",
+     "label": "Bone Diseases (Steroid induced osteoporosis)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T20.9"
+    },
+    {
+     "no": "10",
+     "label": "Systemic Vasculitides",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T20.10"
+    },
+    {
+     "no": "11",
+     "label": "Carpal Tunnel Syndrome",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T20.11"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "11. XVICI.a Drpiaagl Tnuonsnee al nSdy nindritoimatee management of common but complicated5 e mergency conditions an d refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "subspecialists in Musculo / Skeletal System:"
+  },
+  {
+   "type": "case_table",
+   "page": 5,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Septic Arthritis",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T21.1"
+    },
+    {
+     "no": "2",
+     "label": "Acute Low Back Pain",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T21.2"
+    },
+    {
+     "no": "3",
+     "label": "Acute Muscle Weakness",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T21.3"
+    },
+    {
+     "no": "4",
+     "label": "SLE with flare or other complications",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T21.4"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "4. XVSIIIL. ED iwaigthn folasree aonr do tihneitri actoem mplaicnaatigoenms ent of common but complicated3 medical conditions / dise ases and refer to"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "appropriate subspecialists in Nervous System:"
+  },
+  {
+   "type": "case_table",
+   "page": 5,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of",
+    "( # ) Actually done ( X ) Assist only",
+    "Certified Correct by Section Chief"
+   ],
+   "rows": [],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "text": "( X ) Assist only Section Chief"
+  },
+  {
+   "type": "case_table",
+   "page": 6,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of",
+    "( # ) Actually done ( X ) Assist only",
+    "Certified Correct by Section Chief"
+   ],
+   "rows": [
+    {
+     "no": "",
+     "label": "",
+     "recommended_min": null,
+     "raw_min": "Cases Encountered for Clinical Competence",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric",
+      "unexpected_filled_cells"
+     ],
+     "key": "T23.1"
+    },
+    {
+     "no": "1",
+     "label": "Cerebrovascular Diseases (Ischemic Stroke / Hemorrhagic Stroke / Intracranial Aneurysm / Seizures / Alzheimer’s Disease / Parkinson’s Disease / Amyotrophic Lateral Sclerosis)",
+     "recommended_min": null,
+     "raw_min": "5-10 each",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T23.2"
+    },
+    {
+     "no": "2",
+     "label": "Diseases of the Spinal Cord (Compressive / Vascular / Inflammatory / Infections / Developmental)",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T23.3"
+    },
+    {
+     "no": "3",
+     "label": "Head Injuries (Brain hemorrhage / Brain and Cord tumors)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T23.4"
+    },
+    {
+     "no": "4",
+     "label": "CNS Infections (Meningitis / Encephalitis / Brain abscess / Empyema)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T23.5"
+    },
+    {
+     "no": "5",
+     "label": "Nerve and Muscle Disorders (Peripheral neuropathies / Guillain-Barre Syndrome / Myasthenia Gravis / Muscular Dystrophies)",
+     "recommended_min": null,
+     "raw_min": "2-5",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T23.6"
+    }
+   ],
+   "continuation": true
+  },
+  {
+   "type": "text",
+   "page": 6,
+   "text": "XIXD. yDsitarogpnhoiesse) and initiate management of common but complicated and emergency conditions and refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 6,
+   "text": "subspecialists in Nervous System:"
+  },
+  {
+   "type": "case_table",
+   "page": 6,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Coma",
+     "recommended_min": null,
+     "raw_min": "5-10",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T24.1"
+    },
+    {
+     "no": "2",
+     "label": "Seizures",
+     "recommended_min": null,
+     "raw_min": "5-10",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T24.2"
+    },
+    {
+     "no": "3",
+     "label": "Paresis",
+     "recommended_min": null,
+     "raw_min": "5-10",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T24.3"
+    },
+    {
+     "no": "4",
+     "label": "Paralysis",
+     "recommended_min": null,
+     "raw_min": "5-10",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T24.4"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 6,
+   "text": "4. XXP. Dariaalgynsioss e and initiate management of common but complicated5 -m10e dical conditions / disea ses and refer to"
+  },
+  {
+   "type": "text",
+   "page": 6,
+   "text": "appropriate subspecialists in Oncology:"
+  },
+  {
+   "type": "case_table",
+   "page": 6,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Cancer of the Head and Neck",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T25.1"
+    },
+    {
+     "no": "2",
+     "label": "Lung Cancer",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T25.2"
+    },
+    {
+     "no": "3",
+     "label": "Cancer of the Breast",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T25.3"
+    },
+    {
+     "no": "4",
+     "label": "Cancers of the Gastrointestinal Tract",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T25.4"
+    },
+    {
+     "no": "5",
+     "label": "Genitourinary Cancers",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T25.5"
+    },
+    {
+     "no": "6",
+     "label": "Gynecologic Cancers",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T25.6"
+    },
+    {
+     "no": "7",
+     "label": "Sarcomas",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T25.7"
+    },
+    {
+     "no": "8",
+     "label": "Skin Cancers",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T25.8"
+    },
+    {
+     "no": "9",
+     "label": "Endocrine Cancers",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T25.9"
+    },
+    {
+     "no": "10",
+     "label": "Cancers of the Central Nervous System",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T25.10"
+    },
+    {
+     "no": "11",
+     "label": "Lymphoproliferative Malignancies",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T25.11"
+    },
+    {
+     "no": "12",
+     "label": "Immunosuppression-related Malignancies",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T25.12"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 6,
+   "text": "12. XXIIm. Dmiaugnonsouspep arensds iionnit-iraetlea tmeda Mnaagliegmnaenncti eosf common but complicated 1e mergency conditions an d refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 6,
+   "text": "subspecialists in Oncology:"
+  },
+  {
+   "type": "case_table",
+   "page": 6,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Oncologic Emergencies ( Pericardial effusions and tamponade / Spinal cord compression / Intestinal and biliary obstruction / Superior Vena Caval Syndrome)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T26.1"
+    },
+    {
+     "no": "2",
+     "label": "Metabolic Emergencies (Hypercalcemia / SIADH / Lactic acidosis / Hyper-hypoglycemia / Adrenal insufficiency)",
+     "recommended_min": null,
+     "raw_min": "3-5",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T26.2"
+    },
+    {
+     "no": "3",
+     "label": "Tumor-related Emergencies (Tumor lysis syndrome / Hemolytic-Uremic Syndrome / Neutropenia and infection / Pulmonary infiltrates / Hemorrhagic cystitis)",
+     "recommended_min": null,
+     "raw_min": "1-2",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T26.3"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 6,
+   "text": "XXPII.u Dlmiaognnaroys ien failntrdat einsi t/i aHteem moarrnhaaggeicm ceynstt itoisf )c ommon but complicated medical conditions/ diseases and refer to"
+  },
+  {
+   "type": "text",
+   "page": 6,
+   "text": "appropriate subspecialists in Respiratory System:"
+  },
+  {
+   "type": "case_table",
+   "page": 6,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "",
+     "label": "Obstructive lung diseases:",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T27.1"
+    },
+    {
+     "no": "1",
+     "label": "Asthma (Controlled / Complicated)",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T27.2"
+    },
+    {
+     "no": "2",
+     "label": "COPD (Quadrant C / D / Complicated, with co-morbidities or with respiratory failure)",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T27.3"
+    },
+    {
+     "no": "3",
+     "label": "Bronchiolitis, cystic fibrosis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T27.4"
+    },
+    {
+     "no": "4",
+     "label": "Pneumonia (community-acquired, health-care associated, hospital-acquired / Non-resolving / Multidrug resistant)",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T27.5"
+    },
+    {
+     "no": "5",
+     "label": "Pulmonary tuberculosis with other complications",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "item",
+     "flags": [],
+     "key": "T27.6"
+    },
+    {
+     "no": "",
+     "label": "Other pulmonary infections (Suppurative / Viral / Fungal / Epidemic )",
+     "recommended_min": null,
+     "raw_min": "2-3",
+     "kind": "item",
+     "flags": [
+      "minimum_not_numeric"
+     ],
+     "key": "T27.7"
+    },
+    {
+     "no": "6",
+     "label": "Diffuse interstitial lung diseases",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T27.8"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 6,
+   "text": "6. Diffuse interstitial lung diseases 2"
+  },
+  {
+   "type": "case_table",
+   "page": 7,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "7",
+     "label": "Pulmonary vascular diseases (Primary / Cor pulmonale / Vasculitides / Embolism)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.1"
+    },
+    {
+     "no": "",
+     "label": "Disorders of the pleura and mediastinum",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T28.2"
+    },
+    {
+     "no": "8",
+     "label": "Effusion (Massive / Recurrent / Complicated)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.3"
+    },
+    {
+     "no": "9",
+     "label": "Pneumothorax",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.4"
+    },
+    {
+     "no": "10",
+     "label": "Hemothorax",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.5"
+    },
+    {
+     "no": "11",
+     "label": "Pulmonary malignancies, primary and metastatic & masses",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.6"
+    },
+    {
+     "no": "12",
+     "label": "Respiratory failure (Acute / Chronic Respiratory Failure / ARDS)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.7"
+    },
+    {
+     "no": "13",
+     "label": "Acute lung injury (Radiation, inhalation and chest trauma",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.8"
+    },
+    {
+     "no": "14",
+     "label": "Invasive and non-invasive mechanical ventilation & monitoring",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.9"
+    },
+    {
+     "no": "15",
+     "label": "Neuromuscular and chest wall disorders",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.10"
+    },
+    {
+     "no": "16",
+     "label": "Pulmonary manifestations of systemic diseases",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.11"
+    },
+    {
+     "no": "17",
+     "label": "Diseases of the upper airway (Structural defects / Upper airway obstruction / vocal cord dysfunction / Sleep Disorders)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.12"
+    },
+    {
+     "no": "18",
+     "label": "ARDS & near drowning",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.13"
+    },
+    {
+     "no": "19",
+     "label": "Aspiration syndromes & foreign body aspiration",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.14"
+    },
+    {
+     "no": "20",
+     "label": "CO poisoning",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T28.15"
+    }
+   ],
+   "continuation": true
+  },
+  {
+   "type": "text",
+   "page": 7,
+   "text": "20. XX I I IC. DOi apgonisoosnein agn d initiate management of common but complicated1 emergency conditions a nd refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 7,
+   "text": "subspecialists in Respiratory System:"
+  },
+  {
+   "type": "case_table",
+   "page": 7,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Acute respiratory failure",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.1"
+    },
+    {
+     "no": "2",
+     "label": "Adult respiratory distress syndrome & drowning",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.2"
+    },
+    {
+     "no": "3",
+     "label": "Severe pneumonia",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.3"
+    },
+    {
+     "no": "4",
+     "label": "Upper airway obstruction",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.4"
+    },
+    {
+     "no": "5",
+     "label": "Massive pleural effusion & hemothorax",
+     "recommended_min": 4,
+     "raw_min": "4",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.5"
+    },
+    {
+     "no": "6",
+     "label": "Pneumothorax",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.6"
+    },
+    {
+     "no": "7",
+     "label": "Pulmonary embolism",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.7"
+    },
+    {
+     "no": "8",
+     "label": "Superior vena cava syndrome",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.8"
+    },
+    {
+     "no": "9",
+     "label": "Mediastinitis & Pneumomediastinum",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.9"
+    },
+    {
+     "no": "10",
+     "label": "Hypoventilation syndromes",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.10"
+    },
+    {
+     "no": "11",
+     "label": "Aspiration syndromes",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.11"
+    },
+    {
+     "no": "12",
+     "label": "Foreign body aspiration",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.12"
+    },
+    {
+     "no": "13",
+     "label": "Acute inhalation injury",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T29.13"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 7,
+   "text": "13. XXAIVc.u Dtei ainghnaolasteio ann idn jiunriyt iate management of common but complicated1 medical conditions / dis eases and refer to"
+  },
+  {
+   "type": "text",
+   "page": 7,
+   "text": "appropriate subspecialists in Urinary System:"
+  },
+  {
+   "type": "case_table",
+   "page": 7,
+   "columns": [
+    "Medical Conditions / Diseases",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Acute Kidney Injury (AKI) – Pre-Renal AKI – Hypovolemia / Cardio-Renal Syndrome / Hepatorenal Syndrome",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.1"
+    },
+    {
+     "no": "2",
+     "label": "Renal (Intrinsic) AKI ( ATN / GN / Vasculitis / Nephrotoxic nephritis )",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.2"
+    },
+    {
+     "no": "3",
+     "label": "Post Renal AKI - Bladder outlet obstruction / Ureteral obstruction/ Neurogenic bladder",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.3"
+    },
+    {
+     "no": "4",
+     "label": "CKD Stage 4 & 5",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.4"
+    },
+    {
+     "no": "5",
+     "label": "Secondary Hypertension ( Renal / Endocrine / Pregnancy Related)",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.5"
+    },
+    {
+     "no": "6",
+     "label": "Glomerular Syndrome ( Primary / Secondary)",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.6"
+    },
+    {
+     "no": "7",
+     "label": "Urinary Tract Infection – Complicated",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.7"
+    },
+    {
+     "no": "8",
+     "label": "Metabolic / Congenital Conditions Nephrocalcinosis: Medullary Sponge Kidneys / Polycystic Kidneys",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.8"
+    },
+    {
+     "no": "9",
+     "label": "UTI in Special Patients - Renal Transplants / Struvite Stones / With renal failure / UTI in Pregnancy/ Diabetes mellitus",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.9"
+    },
+    {
+     "no": "10",
+     "label": "Other infections of the Urinary Tract – (Abscess / TB / Fungal / Parasitic)",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.10"
+    },
+    {
+     "no": "11",
+     "label": "Urogenital Tumors – Renal Cell CA",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.11"
+    },
+    {
+     "no": "12",
+     "label": "Pregnancy-Related Renal Disorders - Pre-eclampsia / HELLP Syndrome / Chronic HPN / Gestational HPN / CKD / DM / Lupus Nephritis / Other autoimmune diseases",
+     "recommended_min": 2,
+     "raw_min": "2",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.12"
+    },
+    {
+     "no": "13",
+     "label": "Asymptomatic Urinary Abnormalities",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T30.13"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 7,
+   "text": "13. Asymptomatic Urinary Abnormalities 3"
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "XXV. Diagnose and initiate management of common but complicated emergency conditions and refer to appropriate"
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "subspecialists in Urinary System:"
+  },
+  {
+   "type": "case_table",
+   "page": 8,
+   "columns": [
+    "Emergency Conditions",
+    "Recommended Minimum Number of Cases Encountered for Clinical Competence",
+    "( # ) Actually done ( X ) Assist only (⊗ ) No idea",
+    "Certified Correct by Section Chief ( signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "1",
+     "label": "Uremia - Pulmonary Edema / Encephalopathy / Uremic Pericarditis",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T31.1"
+    },
+    {
+     "no": "2",
+     "label": "Anuria",
+     "recommended_min": 3,
+     "raw_min": "3",
+     "kind": "item",
+     "flags": [],
+     "key": "T31.2"
+    },
+    {
+     "no": "3",
+     "label": "Rhabdomyolysis",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T31.3"
+    },
+    {
+     "no": "4",
+     "label": "Dialysis related complications / Dialysis Dysequilibrium Syndrome",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T31.4"
+    },
+    {
+     "no": "5",
+     "label": "Kidney transplant complications – Fever / Graft pain / Sudden rise in creatinine / Oliguria/anuria",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T31.5"
+    },
+    {
+     "no": "6",
+     "label": "Acute Obstructive Uropathy (especially with infection)",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T31.6"
+    },
+    {
+     "no": "7",
+     "label": "Poisoning requiring renal replacement therapy",
+     "recommended_min": 1,
+     "raw_min": "1",
+     "kind": "item",
+     "flags": [],
+     "key": "T31.7"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "7. Poisoning requiring renal replacement therapy 1"
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "A. Teach nutrition to chronically ill and dialyzing patients especially on caloric intake, supplemental iron, and avoidance of"
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "high phosphorus and potassium food."
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "B. Study and analyze issues related to kidney transplantation especially on the aspect of compensation, altruism, and"
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "equity."
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "C. Assist patients in deciding to initiate dialysis and terminate dialysis."
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "D. Apply the KDOQI guidelines."
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "E. Conduct education sessions to relatives of patients on dialysis regarding preventing or slowing the progression of"
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "chronic kidney disease."
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "1. Duration of rotation: 1 month"
+  },
+  {
+   "type": "text",
+   "page": 8,
+   "text": "2. Schedule of teaching-learning activities and workplace assessment processes:"
+  },
+  {
+   "type": "table",
+   "page": 8,
+   "rows": [
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Mondays",
+     "Tuesdays",
+     "Wednesdays",
+     "Thursdays",
+     "Fridays",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "1st Week",
+     "",
+     "",
+     "Orientation ‘Discussion on",
+     "Department of Medicine",
+     "Conference",
+     "Rounds / answer referrals",
+     "Rounds / answer referrals",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "how the 'Learning Contract",
+     "Conference",
+     "",
+     "from other areas",
+     "with Attending Physician",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "will be accomplished",
+     "",
+     "Rounds / answer referrals",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Rounds / answer referrals",
+     "",
+     "from other areas",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "from other areas",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Rounds‘",
+     "Rounds",
+     "Rounds",
+     "Rounds",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "RCI with Attending",
+     "RCI with Attending",
+     "RCI with Attending",
+     "RCI with Attending",
+     "RCI with Attending Physician",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Physician",
+     "Physician",
+     "Physician",
+     "Physician",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "Layman's Forum",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2nd Week",
+     "",
+     "",
+     "Rounds / answer referrals",
+     "Department of Medicine",
+     "Conference",
+     "Rounds / answer referrals",
+     "Rounds / answer referrals",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "from other areas",
+     "Conference",
+     "",
+     "from other areas",
+     "with Attending Physician",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Rounds / answer referrals",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "from other areas",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Rounds",
+     "",
+     "Rounds",
+     "Rounds",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "RCI with Attending",
+     "RCI with Attending",
+     "RCI with Attending",
+     "RCI with Attending",
+     "RCI with Attending Physician",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Physician",
+     "Physician",
+     "Physician",
+     "Physician",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "Layman's Forum",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "3rd Week",
+     "",
+     "",
+     "CbD and/or Mini- CEX",
+     "Department of Medicine",
+     "Conference",
+     "Rounds / answer referrals",
+     "Rounds / answer referrals",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Rounds / answer referrals",
+     "Conference",
+     "",
+     "from other areas",
+     "with Attending Physician",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "from other areas",
+     "",
+     "Rounds / answer referrals",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "from other areas",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "Rounds",
+     "Rounds",
+     "Rounds",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "RCI with Attending",
+     "RCI with Attending",
+     "RCI with Attending",
+     "RCI with Attending",
+     "RCI with Attending Physician",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Physician",
+     "Physician",
+     "Physician",
+     "Physician",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "Layman's Forum",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "4th Week",
+     "",
+     "Rounds / answer referrals",
+     "Department of Medicine",
+     "Conference",
+     "Rounds / answer referrals",
+     "Rounds / answer referrals",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "from other areas",
+     "Conference",
+     "",
+     "from other areas",
+     "with Attending Physician",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Rounds / answer referrals",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "from other areas",
+     "",
+     "",
+     "Prepare and do",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "endorsement to next rotator",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Rounds",
+     "",
+     "Rounds",
+     "Rounds",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Completion of Learning",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "RCI with Attending",
+     "",
+     "RCI with Attending",
+     "RCI with Attending",
+     "",
+     "Contracts",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "Physician",
+     "",
+     "Physician",
+     "Physician",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "Layman's Forum",
+     "",
+     "",
+     "",
+     "Topics fulfilled/not fulfilled /",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Quiz",
+     "",
+     "completed/not completed",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Feedback",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Filling-up of MSF/Self-",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Assessment",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Submission of documents to",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Dept of Medicine",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "page": 9,
+   "text": "I. Additional cases, topics and procedures that the rotating resident is interested to acquire."
+  },
+  {
+   "type": "text",
+   "page": 9,
+   "text": "Date of initial discussion of this learning contract: _____________________"
+  },
+  {
+   "type": "text",
+   "page": 9,
+   "text": "Signed:"
+  },
+  {
+   "type": "text",
+   "page": 9,
+   "text": "Rotator Training Officer Section Chief"
+  },
+  {
+   "type": "text",
+   "page": 9,
+   "text": "Date of final discussion / assessment / feedback / completion of learning contract:___________"
+  },
+  {
+   "type": "text",
+   "page": 9,
+   "text": "Signed:"
+  },
+  {
+   "type": "text",
+   "page": 9,
+   "text": "Rotator Training Officer Section Chief"
+  }
+ ],
+ "review_status": "needs_review",
+ "review_notes": [
+  "rows_without_recommended_minimum",
+  "17_rows_flagged_for_extraction_check"
+ ]
+}

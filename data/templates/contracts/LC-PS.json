@@ -1,0 +1,263 @@
+{
+ "template_code": "LC-PS",
+ "form_no": "13",
+ "title": "Learning Contract — Patient Safety",
+ "area": "Patient Safety",
+ "scope": "general",
+ "edition": "2020",
+ "source_file": "PCP_OBE_Form_13_LC_PATIENT_SAFETY_2020.pdf",
+ "printed_form_label": "PCP OBE-CBTP RTP-ACC Form # 13 2019",
+ "pages": 1,
+ "signoffs": [
+  {
+   "stage": "initial",
+   "date_label": "Date of initial discussion of this learning contract",
+   "signers": [
+    "Rotator",
+    "Consultant in Charge",
+    "Section Chief"
+   ]
+  },
+  {
+   "stage": "final",
+   "date_label": "Date of final discussion / assessment / feedback / completion of learning contract",
+   "signers": [
+    "Rotator",
+    "Consultant in Charge",
+    "Section Chief"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "type": "text",
+   "page": 1,
+   "text": "PCP OBE-CBTP IN INTERNAL MEDICINE"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "LEARNING CONTRACT FOR PATIENT SAFETY"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Name of Resident: __________________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Inclusive dates of rotation: ____________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Chairman: _________________________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Training Officer: ____________________________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "I. Understand the principles behind each area of concern in patient safety and apply them in the"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "clinical settings:"
+  },
+  {
+   "type": "case_table",
+   "page": 1,
+   "columns": [
+    "Medical Problems",
+    "Recommended Minimum Number of Cases Encountered",
+    "(#) Actually encountered (X) Read only (⊗) No idea",
+    "Certified Correct (signed: initials)"
+   ],
+   "rows": [
+    {
+     "no": "",
+     "label": "Infection Control",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.1"
+    },
+    {
+     "no": "1",
+     "label": "Antibiotic / Antiviral Selection",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.2"
+    },
+    {
+     "no": "2",
+     "label": "Hand hygiene and aseptic techniques",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.3"
+    },
+    {
+     "no": "3",
+     "label": "Ways to minimize transmission of infection between patients",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.4"
+    },
+    {
+     "no": "4",
+     "label": "Risks associated with exposure to radiologic investigations and procedures",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.5"
+    },
+    {
+     "no": "",
+     "label": "Medication Safety",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.6"
+    },
+    {
+     "no": "5",
+     "label": "Medications commonly involved in prescribing and administration errors",
+     "recommended_min": 20,
+     "raw_min": "20",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.7"
+    },
+    {
+     "no": "6",
+     "label": "Safe prescription and administration of medications",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.8"
+    },
+    {
+     "no": "7",
+     "label": "Steps to follow in the reporting of medication errors / near misses in accordance with local requirements",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.9"
+    },
+    {
+     "no": "",
+     "label": "Practice of Hemovigilance",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.10"
+    },
+    {
+     "no": "8",
+     "label": "Steps in collecting, testing, processing, storage anduse of blood and blood products that could directly or indirectly influence the safety of patients.",
+     "recommended_min": 5,
+     "raw_min": "5",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.11"
+    },
+    {
+     "no": "",
+     "label": "Physical Environment",
+     "recommended_min": null,
+     "raw_min": "",
+     "kind": "subheading",
+     "flags": [],
+     "key": "T1.12"
+    },
+    {
+     "no": "9",
+     "label": "Evaluation of falls risk status (checklist)",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.13"
+    },
+    {
+     "no": "10",
+     "label": "Performance of risk factor checklist",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.14"
+    },
+    {
+     "no": "11",
+     "label": "Prevention of needle stick injury",
+     "recommended_min": 10,
+     "raw_min": "10",
+     "kind": "item",
+     "flags": [],
+     "key": "T1.15"
+    }
+   ],
+   "continuation": false
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "11. P revention of needle stick injury 10"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Additional cases, topics and procedures that the rotating resident is interested to acquire."
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Date of initial discussion of this learning contract:_____________________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Signed:"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Rotator Consultant in Charge Section Chief"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Date of final discussion / assessment / feedback / completion of learning contract:___________"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Signed:"
+  },
+  {
+   "type": "text",
+   "page": 1,
+   "text": "Rotator Consultant in Charge Section Chief"
+  }
+ ],
+ "review_status": "extracted_unverified",
+ "review_notes": []
+}

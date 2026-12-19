@@ -1,0 +1,15 @@
+{
+ "template_code": "F14-POMR",
+ "form_no": "14",
+ "printed_label": null,
+ "title": "Problem-Oriented Medical Record (IDH)",
+ "kind": "reference_only",
+ "source_file": "PCP_OBE_Form_14_CBTP_Problem_Oriented_Medical_Records.pdf",
+ "edition": "IDH",
+ "pages": 1,
+ "flags": [
+  "This IDH sheet collects patient name, address, birthdate, contact number and hospital number. The app must not collect these; it is listed in the register but not built."
+ ],
+ "version": 1,
+ "review_status": "excluded_patient_identifiers"
+}

@@ -1,0 +1,120 @@
+# IDH IM Residency Portfolio
+
+Phone-first web app for the Department of Internal Medicine, Iloilo Doctors’ Hospital, Inc.: PCP OBE-CBTP workplace
+assessments, learning contracts, multi-source feedback and the department requirement grid.
+
+> **Demo status.** Fictional data only. Not an official PCP document; no claim of accreditation or legal validity.
+> Production data stays disabled until the department completes its privacy and access review (see *Going live*).
+
+| Area | Status |
+|---|---|
+| Vertical slice: sign-in → resident request → consultant Mini-CEX → signature → release → acknowledgement → officer grid | Built and tested |
+| CbD, DOPS, One-Minute Teacher, Oral/OSCE, GR/CMC/M&M forms | Built (generic form engine); CbD and DOPS tested |
+| Reflection (Form 11), self-assessment (Form 9) | Built; reflection tested end to end |
+| Resident MSF (Form 8), faculty MSF (Form 18, section E rule) | Built and tested (confidentiality, minimum group size, N/A handling) |
+| 20 learning contracts (Form 13), reported vs certified counts | Built and tested (Cardiology example) |
+| Small Group Discussion (Form 12), conferences, exam-result screens, Annex A mapping, rotation summaries | **Not built** — see [docs/COVERAGE.md](docs/COVERAGE.md) |
+
+Full matrix: [docs/COVERAGE.md](docs/COVERAGE.md) · what was actually tested: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+
+## How it is built
+
+* **Front end** (`web/`): plain TypeScript compiled with `tsc` to ES modules. There is no framework and nothing to install
+  except TypeScript. It is a static site, so it can be hosted on GitHub Pages. The prompt preferred Next.js, but package
+  installs were blocked in the build environment, so this equivalent supported stack was used so that everything could
+  be compiled and tested there.
+* **Back end**: Supabase Auth and PostgreSQL. Tables live in schema `app`, which the REST API does not expose.
+  Clients can only call the functions in `public` (`/rest/v1/rpc/<name>`, body `{"p": {...}}`):
+  * write functions are `security definer` and check the caller explicitly;
+  * read functions are `security invoker`, so row-level security decides what comes back;
+  * every `app` table has RLS forced on;
+  * the browser holds no privileged key.
+* **Edge Function** `admin-invite` sends invitation emails with the service key, server-side only.
+* **Templates** are data. Wording, items, scales, anchors and signers come from the PDFs (`scripts/build_templates.py`,
+  `scripts/extract_contracts.py`). Doubtful fields carry review flags, and a template with open flags cannot be
+  *published*. In demo mode, unpublished templates may be used.
+
+```
+web/                      static app (src/*.ts → dist/*.js), print.html for printable forms and portfolios
+supabase/migrations/      schema, RLS, workflow, modules, generated reference data (templates, register, draft grid)
+supabase/seed.sql         DEMO accounts and fictional data
+supabase/functions/       admin-invite Edge Function
+data/                     extracted templates (JSON) and the source register
+scripts/                  extraction, reference-data generator, local dev server (Supabase API emulator)
+tests/                    SQL tests (tests/sql), browser tests (tests/e2e), local runner
+docs/                     coverage matrix, test report
+```
+
+## Demo accounts (fictional — demo databases only)
+
+Password for all: `Demo-Portfolio-2027!`
+
+| Email | Roles |
+|---|---|
+| res1@demo.idh.test … res4@demo.idh.test | Residents, YL I / II / III / II |
+| consultant@demo.idh.test | Consultant, Section Head (Cardiology); supervises Wards, evaluates Cardiology rotators |
+| consultant2@demo.idh.test | Consultant with no assignments (used to test denial) |
+| core@demo.idh.test | Training Core Faculty and consultant; mentor of res1 and res2 |
+| to@demo.idh.test | Training Officer and consultant (two workspaces, one account) |
+| chair@demo.idh.test | Chair and Training Core Faculty |
+| admin@demo.idh.test | Account administrator (no access to evaluations or MSF) |
+
+## Run it locally
+
+You need PostgreSQL 15+ (`psql`, a server you can create databases on), Python 3 and TypeScript (`tsc`).
+
+```bash
+tests/run_local.sh -h 127.0.0.1 -p 5432 -U postgres     # builds a throwaway DB, applies everything, runs the SQL tests
+SKIP_SQL_TESTS=1 tests/run_local.sh -h 127.0.0.1 -p 5432 -U postgres   # fresh demo DB without running the tests
+tsc -p web                                               # compile the front end
+python3 -I scripts/dev_server.py --web web --port 8787 --psql "-h 127.0.0.1 -p 5432 -U postgres -d portfolio_test"
+# open http://127.0.0.1:8787 and sign in with a demo account
+```
+
+`scripts/dev_server.py` stands in for the hosted Supabase API on your machine. It serves the site and handles sign-in
+and `/rest/v1/rpc/*` calls the way PostgREST does: every call runs as role `authenticated` with the JWT claims set, so
+the real RLS and function checks apply. Its tokens are local placeholders, so use it for testing only. CI runs the same
+browser tests against a real local Supabase stack.
+
+Browser tests (with the dev server running on a fresh demo DB): `python3 -I tests/e2e/vertical_slice.py http://127.0.0.1:8787`
+and `python3 -I tests/e2e/modules.py http://127.0.0.1:8787`.
+
+## Deploy (GitHub Pages + Supabase)
+
+1. **Repository.** Push this code to GitHub. CI (`.github/workflows/ci.yml`) runs on every push:
+   * starts a local Supabase stack;
+   * runs the SQL tests;
+   * compiles the front end;
+   * runs both browser suites against the real Supabase API.
+
+   Logs and screenshots go to the `ci-results` branch.
+2. **Supabase project** (region Singapore, `ap-southeast-1`). In Authentication settings:
+   * turn **off** public sign-ups;
+   * set the Site URL to the Pages address;
+   * add `<pages address>#/set-password` as a redirect URL.
+3. **Repository settings → Secrets and variables → Actions:**
+   * secrets `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD`;
+   * variables `SUPABASE_PROJECT_REF`, `SUPABASE_URL`, `SUPABASE_ANON_KEY` (public by design) and `SITE_URL`.
+4. **Actions → Deploy database → Run workflow.** This applies the migrations and deploys `admin-invite`. Tick
+   *Load the demo seed* only for a demo project.
+5. Turn on GitHub Pages from the `gh-pages` branch. Every green push to `main` republishes the site.
+
+## Going live (department decisions first)
+
+* Settings marked **proposed** need confirmation in Configuration:
+  * release policy;
+  * Mini-CEX credit rule;
+  * how MPL 7 is applied;
+  * DOPS qualifying rule;
+  * request expiry;
+  * MSF minimum group size;
+  * draft grade weights (no grade is ever calculated while `calculation_enabled` is false).
+* The **requirement grid** is a draft. It was seeded from the build prompt's description of the IDH 2024 manual p. 51
+  grid, which was not supplied. Check the column alignment first. DOPS scope and short-exam frequency are **unresolved**.
+* **Templates**: resolve the review flags (173 across the 33 templates), then publish each template.
+* Privacy: the app collects no patient names, chart or hospital numbers, photos or raw charts. It uses opaque case
+  codes, and free-text fields carry warnings. To enable real data:
+  * do it only after the departmental privacy and access review;
+  * set `environment.mode` to `production` (only published templates are then usable);
+  * set the repository variable `PRODUCTION_DATA=enabled`;
+  * load **no** demo seed.

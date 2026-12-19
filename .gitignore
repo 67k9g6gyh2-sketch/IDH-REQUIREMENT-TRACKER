@@ -1,0 +1,9 @@
+web/dist/
+e2e-output/
+node_modules/
+sources/pdf/
+sources/png/
+.env
+.env.*
+supabase/.temp/
+__pycache__/

@@ -1,0 +1,416 @@
+{
+ "template_code": "F18-MSF-FAC",
+ "form_no": "18",
+ "printed_label": "PCP OBE-CBTP RTP-ACC Form # 18 2019",
+ "title": "MULTI-SOURCE FEEDBACK (MSF) FOR TRAINING CORE FACULTY, CHAIR AND TRAINING OFFICER",
+ "kind": "survey_faculty",
+ "source_file": "PCP_OBE_Form_18_CBTP_MSF_Faculty_RTP-ACC_2024.pdf",
+ "edition": "2024",
+ "pages": 1,
+ "header_fields": [
+  {
+   "key": "subject_name",
+   "label": "NAME:",
+   "type": "auto_subject"
+  },
+  {
+   "key": "date",
+   "label": "Date:",
+   "type": "date"
+  }
+ ],
+ "instructions": [
+  "Directions: Below are set of questions that will assess the training core faculty’s performance in each of the given key areas that exemplify the roles, behaviors and characteristics of an effective teacher. A range of numbers (from 1 to 5) will follow each statement. Encircle the best answer that best describes your response to the following statements: 5 – Strongly Agree; 4 – Agree; 3 – Neutral; 2 – Disagree; 1 – Strongly Disagree",
+  "Item E is specific only for the Chair and Training Officer."
+ ],
+ "scales": {
+  "agree5": {
+   "min": 1,
+   "max": 5,
+   "labels": {
+    "5": "Strongly Agree",
+    "4": "Agree",
+    "3": "Neutral",
+    "2": "Disagree",
+    "1": "Strongly Disagree"
+   },
+   "na_label": "N/A"
+  }
+ },
+ "sections": [
+  {
+   "key": "A",
+   "title": "Facilitator",
+   "items": [
+    {
+     "key": "1",
+     "text": "Provides guidance to residents towards self-directed and life-long learning.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "A.1"
+    },
+    {
+     "key": "2",
+     "text": "Defines learning objectives for each learning activity.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "A.2"
+    },
+    {
+     "key": "3",
+     "text": "Utilizes appropriate teaching and learning strategies.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "A.3"
+    },
+    {
+     "key": "4",
+     "text": "Enhances critical thinking of residents.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "A.4"
+    }
+   ],
+   "fields": [
+    {
+     "key": "feedback",
+     "label": "Feedback:",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "key": "B",
+   "title": "Assessor",
+   "items": [
+    {
+     "key": "1",
+     "text": "Provides fair, timely, and adequate feedback on the performance of the residents.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "B.1"
+    },
+    {
+     "key": "2",
+     "text": "Acknowledges both strengths and weaknesses in the resident’s performance of duties.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "B.2"
+    },
+    {
+     "key": "3",
+     "text": "Regularly gives feedback on residents’ performance",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "B.3"
+    },
+    {
+     "key": "4",
+     "text": "Assesses the different learning domains (KSA) using appropriate evaluation tools.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "B.4"
+    },
+    {
+     "key": "5",
+     "text": "Provides for the opportunities to maximize learning.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "B.5"
+    }
+   ],
+   "fields": [
+    {
+     "key": "feedback",
+     "label": "Feedback:",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "key": "C",
+   "title": "Leader and Role Model",
+   "items": [
+    {
+     "key": "1",
+     "text": "Demonstrates professionalism in dealing with patients, colleagues, trainees and other staff.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "C.1"
+    },
+    {
+     "key": "2",
+     "text": "Shows enthusiasm, flexibility, patience and integrity in clinical practice and training.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "C.2"
+    },
+    {
+     "key": "3",
+     "text": "Inspires, motivates and encourages the residents and colleagues to strive better.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "C.3"
+    },
+    {
+     "key": "4",
+     "text": "Establishes harmonious relationship, teamwork and among colleagues.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "C.4"
+    },
+    {
+     "key": "5",
+     "text": "Offers time in the performance of assigned tasks.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "C.5"
+    }
+   ],
+   "fields": [
+    {
+     "key": "feedback",
+     "label": "Feedback:",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "key": "D",
+   "title": "Information provider",
+   "items": [
+    {
+     "key": "1",
+     "text": "Provides interactive and effective lectures",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.1"
+    },
+    {
+     "key": "1.1",
+     "text": "Format and content of the lecture materials:",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.1.1"
+    },
+    {
+     "key": "1.1.1",
+     "text": "Structured (objectives, outline, illustrations, concept maps, frequent summaries, take home message).",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.1.1.1"
+    },
+    {
+     "key": "1.1.2",
+     "text": "Simplifies complicated concepts.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.1.1.2"
+    },
+    {
+     "key": "1.1.3",
+     "text": "Updated contents including CPGs and journals.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.1.1.3"
+    },
+    {
+     "key": "1.1.4",
+     "text": "Slides are clear, not crowded, more illustrations than words.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.1.1.4"
+    },
+    {
+     "key": "1.2",
+     "text": "Delivery of the lecture:",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.1.2"
+    },
+    {
+     "key": "1.2.1",
+     "text": "Articulates clearly and enthusiastically.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.1.2.1"
+    },
+    {
+     "key": "1.2.2",
+     "text": "Able to hold the attention of the audience.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.1.2.2"
+    },
+    {
+     "key": "1.2.3",
+     "text": "Conscious of time limits allotted.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.1.2.3"
+    },
+    {
+     "key": "2",
+     "text": "Maximizes opportunities for learning and facilitates productive and quality resident-consultant interactions (RCI).",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.2"
+    },
+    {
+     "key": "3",
+     "text": "Adapts the ‘One -Minute Teacher’ to promote focused learning environment.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.3"
+    },
+    {
+     "key": "4",
+     "text": "Promotes critical thinking during RCI.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "D.4"
+    }
+   ],
+   "fields": [
+    {
+     "key": "feedback",
+     "label": "Feedback:",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "key": "E",
+   "title": "Planner (specific for the Chair & Training Officer)",
+   "items": [
+    {
+     "key": "1",
+     "text": "Develops a curriculum aligned with the PCP resident training program (curriculum) that is comprehensive, relevant and responsive to needs of residents and community/locality.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "E.1"
+    },
+    {
+     "key": "2",
+     "text": "Initiates periodic visits and analysis of the goals, objectives and needs of the training program.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "E.2"
+    },
+    {
+     "key": "3",
+     "text": "Creates a comprehensive (annual and monthly) schedules of residents’ rotation, teaching and learning activities and assessments (formative and summative).",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "E.3"
+    },
+    {
+     "key": "4",
+     "text": "Consults all stakeholders in the creation and planning of the comprehensive schedules (see E.3).",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "E.4"
+    },
+    {
+     "key": "5",
+     "text": "Communicates the comprehensive schedules to all stakeholders.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "E.5"
+    },
+    {
+     "key": "6",
+     "text": "Ensures the implementation of the comprehensive schedules.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "E.6"
+    },
+    {
+     "key": "7",
+     "text": "Monitors and encourages the training core faculty to carry out their tasks and responsibilities towards the residents.",
+     "has_scale": true,
+     "na_allowed": true,
+     "scale": "agree5",
+     "label": "E.7"
+    }
+   ],
+   "fields": [
+    {
+     "key": "feedback",
+     "label": "Feedback:",
+     "type": "text"
+    }
+   ],
+   "applies_to": [
+    "chair",
+    "training_officer"
+   ]
+  }
+ ],
+ "narrative": [
+  {
+   "key": "strengths",
+   "label": "I can identify the following characteristics and behavior in this faculty member that strengthens his/her teaching skills…"
+  },
+  {
+   "key": "improve",
+   "label": "In my opinion, the following aspects should be improved in this faculty member to make him/her a more effective teacher…"
+  }
+ ],
+ "respondent_fields": [
+  {
+   "key": "evaluator",
+   "label": "Evaluator(Optional):"
+  },
+  {
+   "key": "profession_position",
+   "label": "Profession/Position:"
+  },
+  {
+   "key": "date",
+   "label": "Date:"
+  }
+ ],
+ "scoring": {
+  "method": "mean_excluding_na"
+ },
+ "signatures": [],
+ "flags": [
+  "The form labels the evaluator's name optional, but this system records which signed-in account answered (to stop duplicate answers). Responses are therefore confidential, not anonymous."
+ ],
+ "version": 1,
+ "review_status": "needs_review"
+}
