@@ -1,0 +1,9 @@
+{
+  "_note": "Public by design: the project URL and anon key are in every copy of the web page anyway; row-level security and the database functions protect the data. Secrets (the Supabase access token) live only in GitHub Actions secrets.",
+  "project_ref": "jkoyyqjlrnximhhygfem",
+  "supabase_url": "https://jkoyyqjlrnximhhygfem.supabase.co",
+  "anon_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imprb3l5cWpscm54aW1oaHlnZmVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2Mzc4NDQsImV4cCI6MjExMzIxMzg0NH0.spwc_QzOLN_Ux8l8pCesq67MeSGkclCdoRtjP886i28",
+  "site_url": "https://67k9g6gyh2-sketch.github.io/IDH-REQUIREMENT-TRACKER/",
+  "demo_seed": true,
+  "production_data": false
+}

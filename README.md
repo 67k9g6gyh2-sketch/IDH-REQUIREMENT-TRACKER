@@ -97,23 +97,19 @@ To rebuild the form backgrounds and positions, put the source PDFs in `sources/p
 
 ## Deploy (GitHub Pages + Supabase)
 
-1. **Repository.** Push this code to GitHub. CI (`.github/workflows/ci.yml`) runs on every push:
-   * starts a local Supabase stack;
-   * runs the SQL tests;
-   * compiles the front end;
-   * runs both browser suites against the real Supabase API.
+The hosted project is **idh-im-residency-portfolio** (Singapore, ref `jkoyyqjlrnximhhygfem`). Its public settings are
+in `deploy/hosted.json`.
 
-   Logs and screenshots go to the `ci-results` branch.
-2. **Supabase project** (region Singapore, `ap-southeast-1`). In Authentication settings:
-   * turn **off** "Allow new users to sign up" but keep the **Email** provider enabled (sign-in and invitations use it);
-   * set the Site URL to the Pages address;
-   * add `<pages address>#/set-password` as a redirect URL.
-3. **Repository settings → Secrets and variables → Actions:**
-   * secrets `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD`;
-   * variables `SUPABASE_PROJECT_REF`, `SUPABASE_URL`, `SUPABASE_ANON_KEY` (public by design) and `SITE_URL`.
-4. **Actions → Deploy database → Run workflow.** This applies the migrations and deploys `admin-invite`. Tick
-   *Load the demo seed* only for a demo project.
-5. Turn on GitHub Pages from the `gh-pages` branch. Every green push to `main` republishes the site.
+1. **Database.** The workflow `.github/workflows/deploy-db.yml` applies the migrations through the Supabase Management
+   API and records them like the Supabase CLI. On a fresh demo project it also loads the demo seed, then sets Auth
+   (sign-up off, email provider on, site URL and redirect) and deploys `admin-invite`. It runs on every push to `main`
+   that touches the database, or by hand.
+   * It needs one repository secret, **`SUPABASE_ACCESS_TOKEN`**: Supabase dashboard → Account → Access Tokens →
+     Generate. Then in GitHub: Settings → Secrets and variables → Actions → New repository secret.
+2. **Site.** Every green CI run on `main` publishes `web/` to the `gh-pages` branch. Turn Pages on once: Settings → Pages
+   → Deploy from a branch → `gh-pages` / root. The site is then at https://67k9g6gyh2-sketch.github.io/IDH-REQUIREMENT-TRACKER/
+3. **Email.** Supabase's built-in mailer sends only to members of the Supabase organization and is rate-limited. To
+   invite residents and consultants by email, add custom SMTP (Authentication → Emails → SMTP settings).
 
 ## Going live (department decisions first)
 

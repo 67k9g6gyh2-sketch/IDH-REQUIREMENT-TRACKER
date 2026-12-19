@@ -1,36 +1,43 @@
 name: Deploy database
 
-# Run by hand (Actions → Deploy database → Run workflow). Applies the migrations to the hosted Supabase project and
-# deploys the admin-invite Edge Function. Optionally loads the DEMO seed (fictional accounts) — never on a project that
-# holds real residents.
-# Needs: secrets SUPABASE_ACCESS_TOKEN and SUPABASE_DB_PASSWORD, variable SUPABASE_PROJECT_REF, and (for invitation
-# links) variable SITE_URL, e.g. https://<user>.github.io/IDH-IM-PORTFOLIO/
+# Applies the migrations to the hosted Supabase project named in deploy/hosted.json, loads the DEMO seed on a fresh
+# demo project, sets the Auth settings, and deploys the admin-invite Edge Function.
+# Runs on every push to main that changes the database (and by hand: Actions → Deploy database → Run workflow).
+# Needs ONE secret: SUPABASE_ACCESS_TOKEN (Supabase dashboard → Account → Access Tokens). Without it the job only
+# prints a notice.
 on:
+  push:
+    branches: [main]
+    paths: ['supabase/**', 'deploy/**', 'scripts/deploy_db.py', '.github/workflows/deploy-db.yml']
   workflow_dispatch:
-    inputs:
-      load_demo_seed:
-        description: Load the demo seed (fictional accounts and data)
-        type: boolean
-        default: false
+
+concurrency:
+  group: deploy-db
+  cancel-in-progress: false
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
-    environment: production
+    runs-on: ubuntu-24.04
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-      REF: ${{ vars.SUPABASE_PROJECT_REF }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check for the access token
+        id: token
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::notice::Add the repository secret SUPABASE_ACCESS_TOKEN to deploy the database."; echo "ok=false" >> "$GITHUB_OUTPUT"
+          else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Apply migrations, demo seed and Auth settings
+        if: steps.token.outputs.ok == 'true'
+        run: python3 scripts/deploy_db.py
       - uses: actions/setup-node@v4
+        if: steps.token.outputs.ok == 'true'
         with: { node-version: 22 }
-      - name: Link and push migrations
+      - name: Deploy the invitation Edge Function
+        if: steps.token.outputs.ok == 'true'
         run: |
-          npx --yes supabase@2 link --project-ref "$REF" -p "$SUPABASE_DB_PASSWORD"
-          if [ "${{ inputs.load_demo_seed }}" = "true" ]; then npx --yes supabase@2 db push --include-seed -p "$SUPABASE_DB_PASSWORD";
-          else npx --yes supabase@2 db push -p "$SUPABASE_DB_PASSWORD"; fi
-      - name: Deploy the invitation function
-        run: |
-          npx --yes supabase@2 functions deploy admin-invite --project-ref "$REF"
-          if [ -n "${{ vars.SITE_URL }}" ]; then npx --yes supabase@2 secrets set --project-ref "$REF" INVITE_REDIRECT_ORIGIN="${{ vars.SITE_URL }}"; fi
+          REF=$(python3 -c "import json;print(json.load(open('deploy/hosted.json'))['project_ref'])")
+          SITE=$(python3 -c "import json;print(json.load(open('deploy/hosted.json'))['site_url'])")
+          npx --yes supabase@2 functions deploy admin-invite --project-ref "$REF" --use-api
+          npx --yes supabase@2 secrets set --project-ref "$REF" INVITE_REDIRECT_ORIGIN="$SITE"

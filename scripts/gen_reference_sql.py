@@ -135,6 +135,23 @@ settings = {
 for k, (v, st, note) in settings.items():
     out.append(f"insert into app.settings (key, value, status, note) values ({q(k)}, {dj(v)}, {q(st)}, {q(note)});")
 
-(ROOT / "supabase/migrations/20261219000600_reference_data.sql").write_text("\n".join(out) + "\n")
+# split into several migrations of at most ~150 KB each, so every part fits comfortably in one API call
+mig = ROOT / "supabase/migrations"
+for old in mig.glob("20261219000600_reference_data*.sql"):
+    old.unlink()
+for old in mig.glob("2026121900060[0-9]_reference_data*.sql"):
+    old.unlink()
+for old in mig.glob("202612190006[0-9][0-9]_reference_data*.sql"):
+    old.unlink()
+parts, cur, size = [], [], 0
+head = out[:4]
+for stmt in out[4:]:
+    if cur and size + len(stmt.encode()) > 150_000:
+        parts.append(cur); cur, size = [], 0
+    cur.append(stmt); size += len(stmt.encode()) + 1
+parts.append(cur)
+for n, part in enumerate(parts, start=1):
+    (mig / f"20261219000{600 + n:03d}_reference_data_part{n:02d}.sql").write_text("\n".join(head + part) + "\n")
+print("reference parts:", len(parts))
 (ROOT / "data/source_register.json").write_text(json.dumps(register, ensure_ascii=False, indent=1))
 print("templates:", len(forms) + len(contracts), "flags:", len(flag_rows), "register:", len(register))
